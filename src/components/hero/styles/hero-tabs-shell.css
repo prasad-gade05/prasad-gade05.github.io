@@ -575,34 +575,6 @@
   height: 10px;
 }
 
-.view-all-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding: 10px 16px;
-  background: transparent;
-  border: 1px solid var(--border-separator);
-  border-left: 4px solid var(--accent-cyan);
-  border-radius: 8px;
-  font-size: clamp(12px, 1.4vmin, 14px);
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-}
-
-.view-all-btn:hover {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-  background: rgba(88, 166, 255, 0.08);
-}
-
-.view-all-btn svg {
-  width: clamp(14px, 1.6vmin, 18px);
-  height: clamp(14px, 1.6vmin, 18px);
-}
-
 .projects-actions {
   display: flex;
   gap: 10px;
@@ -610,16 +582,16 @@
   flex-shrink: 0;
 }
 
+/* Both buttons are LITERALLY identical clones of the GitHub button — same CSS, same colors, same animations */
 .projects-actions .view-all-btn,
 .projects-actions .view-other-btn {
   flex: 1;
   min-width: 0;
   justify-content: center;
   gap: 6px;
-  /* Both buttons identical to GitHub button: filled amber pill, black text, same height */
   padding: 10px 16px;
-  background: var(--accent-amber);
-  border: 1px solid var(--accent-amber);
+  background: #d4a017;
+  border: 1px solid #d4a017;
   border-radius: 999px;
   font-size: clamp(12px, 1.4vmin, 14px);
   font-weight: 600;
@@ -635,13 +607,13 @@
 
 .projects-actions .view-all-btn:hover,
 .projects-actions .view-other-btn:hover {
-  background: #f59e0b;
-  border-color: #f59e0b;
+  background: #ee9e15;
+  border-color: #ee9e15;
   color: #000;
   box-shadow: 0 6px 0 #000, 0 8px 18px rgba(0, 0, 0, 0.55);
 }
 
-.projects-actions .view-all-btn,
+.projects-actions .view-all-btn:active,
 .projects-actions .view-other-btn:active {
   box-shadow: 0 2px 0 #000;
   transform: translateY(4px);
@@ -659,8 +631,8 @@
   color: #000;
 }
 
-.view-other-btn:focus-visible {
-  outline: 2px solid var(--accent-amber);
+.projects-actions .view-other-btn:focus-visible {
+  outline: 2px solid #d4a017;
   outline-offset: 2px;
 }
 
