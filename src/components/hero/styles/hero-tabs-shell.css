@@ -603,3 +603,64 @@
   height: clamp(14px, 1.6vmin, 18px);
 }
 
+.projects-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.projects-actions .view-all-btn,
+.projects-actions .view-other-btn {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  gap: 6px;
+  /* Both buttons identical to GitHub button: filled amber pill, black text, same height */
+  padding: 10px 16px;
+  background: var(--accent-amber);
+  border: 1px solid var(--accent-amber);
+  border-radius: 999px;
+  font-size: clamp(12px, 1.4vmin, 14px);
+  font-weight: 600;
+  color: #000;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  /* 3D black border/shadow matching GitHub button in all themes */
+  box-shadow: 0 6px 0 #000, 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+.projects-actions .view-all-btn:hover,
+.projects-actions .view-other-btn:hover {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #000;
+  box-shadow: 0 6px 0 #000, 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+
+.projects-actions .view-all-btn,
+.projects-actions .view-other-btn:active {
+  box-shadow: 0 2px 0 #000;
+  transform: translateY(4px);
+}
+
+.projects-actions .view-all-btn svg,
+.projects-actions .view-other-btn svg {
+  width: clamp(14px, 1.6vmin, 18px);
+  height: clamp(14px, 1.6vmin, 18px);
+}
+
+.projects-actions .view-all-btn span,
+.projects-actions .view-other-btn span {
+  font-weight: 600;
+  color: #000;
+}
+
+.view-other-btn:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+

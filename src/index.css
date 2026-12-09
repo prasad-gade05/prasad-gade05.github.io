@@ -27,6 +27,7 @@
   --accent-muted-blue: #3b588e;
   --accent-teal: #1de9b6;
   --accent-lime: #c6ff00;
+  --accent-amber: #f59e0b;  /* GitHub button fill */
   --accent-coral: #ff3d00;
   
   /* Gradients */
@@ -85,6 +86,7 @@
   --accent-teal: #0d9488;
   --accent-lime: #65a30d;
   --accent-coral: #ea580c;
+  --accent-amber: #f59e0b;
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, #007bb5 0%, #2563eb 100%);
@@ -139,6 +141,7 @@
   --accent-teal: #6EDCB1;
   --accent-lime: #FFD666;
   --accent-coral: #FF7B6B;
+  --accent-amber: #F59E0B;
 
   --gradient-primary: linear-gradient(135deg, #8B9FFF 0%, #FF7B6B 100%);
   --gradient-secondary: linear-gradient(135deg, #FF7B6B 0%, #FFD666 100%);
@@ -199,6 +202,7 @@
   --accent-teal: #5BB895;
   --accent-lime: #D4A017;
   --accent-coral: #E85D4A;
+  --accent-amber: #F59E0B;
 
   --gradient-primary: linear-gradient(135deg, #5C6FFF 0%, #E85D4A 100%);
   --gradient-secondary: linear-gradient(135deg, #E85D4A 0%, #D4A017 100%);

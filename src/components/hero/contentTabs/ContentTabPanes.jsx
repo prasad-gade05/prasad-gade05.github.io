@@ -17,13 +17,16 @@ const ContentTabPanes = ({
   onOpenMovies,
   onStartDoodle,
   onStartSmash,
+  onViewOther,
 }) => {
   const isSplit = activeTabs.length > 1;
 
   return (
     <div ref={contentRef} className={`tabs-content ${isSplit ? "split-view" : ""}`}>
       <AnimatePresence mode="sync">
-        {activeTabs.includes("projects") && <ProjectsPane key="projects" />}
+        {activeTabs.includes("projects") && (
+          <ProjectsPane key="projects" onViewOther={onViewOther} />
+        )}
         {activeTabs.includes("about") && <AboutPane key="about" isSplit={isSplit} />}
         {activeTabs.includes("skills") && <SkillsPane key="skills" isSplit={isSplit} />}
         {activeTabs.includes("experience") && <ExperiencePane key="experience" isSplit={isSplit} />}

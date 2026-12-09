@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import "../../components/hero/MoviesModal.css";
-import { movies, webShows } from "../../data/portfolioData";
+import "../../components/hero/OtherProjectsModal.css";
+import { movies, webShows, projects } from "../../data/portfolioData";
 import { splitGroups, tabs } from "./contentTabs/config";
 import ContentTabPanes from "./contentTabs/ContentTabPanes";
 import TabsHeader from "./contentTabs/TabsHeader";
@@ -9,10 +10,14 @@ import { useThemePicker } from "./contentTabs/useThemePicker";
 import { focusShortcutBoundaryTarget, moveShortcutFocus } from "../../utils/keyboardShortcuts";
 
 const MoviesModal = lazy(() => import("./MoviesModal"));
+const OtherProjectsModal = lazy(() => import("./OtherProjectsModal"));
+
+const FEATURED_PROJECT_COUNT = 9;
 
 const ContentTabs = ({ onOpenMinecraft, onStartDoodle, onStartSmash, onBlogsActiveChange, onShortcutApiReady }) => {
   const [activeTabs, setActiveTabs] = useState(["projects"]);
   const [isMoviesModalOpen, setIsMoviesModalOpen] = useState(false);
+  const [isOtherProjectsModalOpen, setIsOtherProjectsModalOpen] = useState(false);
   const contentRef = useRef(null);
   const pendingShortcutFocusRef = useRef(null);
   const {
@@ -28,14 +33,15 @@ const ContentTabs = ({ onOpenMinecraft, onStartDoodle, onStartSmash, onBlogsActi
 
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === "Escape" && isMoviesModalOpen) {
+      if (event.key === "Escape" && (isMoviesModalOpen || isOtherProjectsModalOpen)) {
         setIsMoviesModalOpen(false);
+        setIsOtherProjectsModalOpen(false);
       }
     };
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isMoviesModalOpen]);
+  }, [isMoviesModalOpen, isOtherProjectsModalOpen]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -94,13 +100,13 @@ const ContentTabs = ({ onOpenMinecraft, onStartDoodle, onStartSmash, onBlogsActi
     onShortcutApiReady?.({
       cycleTheme,
       focusShortcutBoundary,
-      isBlocked: isMoviesModalOpen,
+      isBlocked: isMoviesModalOpen || isOtherProjectsModalOpen,
       moveShortcutFocus: movePaneShortcutFocus,
       selectTabByIndex,
     });
 
     return () => onShortcutApiReady?.(null);
-  }, [cycleTheme, focusShortcutBoundary, isMoviesModalOpen, movePaneShortcutFocus, onShortcutApiReady, selectTabByIndex]);
+  }, [cycleTheme, focusShortcutBoundary, isMoviesModalOpen, isOtherProjectsModalOpen, movePaneShortcutFocus, onShortcutApiReady, selectTabByIndex]);
 
   return (
     <motion.div
@@ -127,6 +133,7 @@ const ContentTabs = ({ onOpenMinecraft, onStartDoodle, onStartSmash, onBlogsActi
         contentRef={contentRef}
         onOpenMinecraft={onOpenMinecraft}
         onOpenMovies={() => setIsMoviesModalOpen(true)}
+        onViewOther={() => setIsOtherProjectsModalOpen(true)}
         onStartDoodle={onStartDoodle}
         onStartSmash={onStartSmash}
       />
@@ -138,6 +145,13 @@ const ContentTabs = ({ onOpenMinecraft, onStartDoodle, onStartSmash, onBlogsActi
             onClose={() => setIsMoviesModalOpen(false)}
             movies={movies}
             shows={webShows}
+          />
+        )}
+        {isOtherProjectsModalOpen && (
+          <OtherProjectsModal
+            isOpen={isOtherProjectsModalOpen}
+            onClose={() => setIsOtherProjectsModalOpen(false)}
+            projects={projects.slice(FEATURED_PROJECT_COUNT)}
           />
         )}
       </Suspense>

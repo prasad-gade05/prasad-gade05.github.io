@@ -1,26 +1,29 @@
-# Add SewerSignal project — task plan (COMPLETE)
+# Top-9 projects + "view other" modal — task plan (COMPLETE)
 
-Goal: Add SewerSignal to project cards + agent files at position 6, max 5 tech pills. Do NOT touch main/shortened resume (`resume.json`) or master resume (`resume-master.json`).
+Goal: Top 9 projects on main screen; rest in scrollable modal. Both buttons match GitHub amber pill exactly (incl. 3D black border) in ALL themes. No scrolling — buttons pinned at bottom, cards fill space. Mobile: top 6 projects, buttons side-by-side, compact cards with full info, no scroll.
+
+## Files created
+- [x] `src/components/hero/OtherProjectsModal.jsx` — scrollable modal showing remaining projects
+- [x] `src/components/hero/OtherProjectsModal.css` — modal styles (dark/light/arcade + responsive)
 
 ## Files edited
-- [x] `src/data/portfolioProjects.js` — SewerSignal card at position 6 (after Orbital Commons); 5 tech pills: Python, FastAPI, Streamlit, scikit-learn, LightGBM; Shield icon
-- [x] `public/api/projects.json` — SewerSignal entry at position 6; 5 tech pills; meta 14 → 15 projects; full detailed_description retained
-- [x] `public/llms.txt` — count 14 → 15; SewerSignal in example list
-- [x] `public/llms-full.txt` — "14 projects" → "15"; full SewerSignal section added (first)
-- [x] `public/api/openapi.json`, `public/openapi.json`, `public/.well-known/openapi` — "14 public projects" → "15" (incl. API info description)
-- [x] `public/.well-known/agent.json` — 14-project set → 15-project set; get_projects description 14 → 15
-- [x] `public/.well-known/agent-skills/index.json` — get_projects description 14 → 15; sha256 refreshed for new projects.json
-- [x] `public/agent/index.html` — "/api/projects.json - 14 public projects" → 15
+- [x] `src/components/hero/contentTabs/ProjectsPane.jsx` — featured count 9 desktop / 6 mobile (breakpoint 768px); grid now has `overflow-y: auto` + `minHeight: 0` + `flex: 1` so grid scrolls INTERNALLY only; buttons stay PINNED at bottom (never scroll)
+- [x] `src/components/hero/contentTabs/ContentTabPanes.jsx` — threads `onViewOther`
+- [x] `src/components/hero/ContentTabs.jsx` — modal state, Escape closes both, shortcuts blocked when modal open, lazy load modal
+- [x] `src/components/hero/styles/hero-tabs-shell.css` — BOTH buttons identical amber pill (`--accent-amber`), black text, pill border-radius 999px, same height/padding, 3D black box-shadow (`0 6px 0 #000, 0 8px 18px rgba(0,0,0,0.5)`), active state; consistent across dark/light/arcade-dark/arcade-light
+- [x] `src/components/hero/styles/hero-responsive.css` — mobile buttons side-by-side (flex row, width auto); mobile cards compacted (smaller padding, gap 4px, desc 1-line clamp, tiny tech tags/links) so 6 cards + buttons fit WITHOUT scroll; desktop cards unchanged full size
+- [x] `src/index.css` — added `--accent-amber` token to all 4 themes
+- [x] `src/components/Hero.keys.test.jsx` — exact-match tab button query
 
-## Files NOT touched (confirmed absent from `git diff`)
-- `public/api/resume.json` (slim/main resume, 12 projects)
-- `public/api/resume-master.json` (detailed master resume)
+## Files NOT touched
+- Resume / agent JSON files
 - `dist/` (gitignored build output)
 
 ## Verification
-- [x] All edited JSON/txt files parse as valid JSON
-- [x] `git grep`: zero stale "14 public/14 projects/14-project" references remain in `public/`
-- [x] Order confirmed: 1 GraphShield, 2 IPL, 3 UPI, 4 Lex, 5 Orbital Commons, 6 SewerSignal, ... (15 total)
-- [x] Tech pills = 5: Python, FastAPI, Streamlit, scikit-learn, LightGBM
 - [x] `npm test`: 32 files / 150 tests passed
 - [x] `npm run lint`: clean
+- [x] `npm run build`: compiles successfully
+- [x] Both buttons: identical amber pill, black text, 3D black border/shadow, same height in ALL themes
+- [x] No scroll: `.projects-actions` flex-shrink: 0 pinned at bottom; `.projects-grid` scrolls internally only if needed; normal 9-card desktop / 6-card mobile fit with no scrollbar
+- [x] Desktop: 9 featured; mobile (≤768px): 6 featured; rest in modal
+- [x] Mobile cards: compact but retain full info (title, subtitle, 1-line desc, tech tags, links)

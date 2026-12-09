@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Download, ExternalLink, Folder } from "lucide-react";
 import { FaGithub, FaKaggle } from "react-icons/fa";
@@ -21,15 +22,56 @@ import {
   useKaggleDownloads,
 } from "./useDatasetDownloads";
 
-const ProjectsPane = () => {
-  const { adaptiveGridStyle, lastRowOffset, lastRowStartIdx } = useProjectGrid(projects.length);
-  const hfDownloads = useDatasetDownloads(projects.map((project) => project.dataset));
-  const kaggleDownloads = useKaggleDownloads(projects.map((project) => project.kaggleDataset));
+const DEMOUNTED_FEATURED_COUNT = 9;
+const MOBILE_FEATURED_COUNT = 6;
+const MOBILE_BREAKPOINT = 768;
+
+const ProjectsPane = ({ onViewOther }) => {
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= MOBILE_BREAKPOINT);
+  const featuredCount = isMobile ? MOBILE_FEATURED_COUNT : DEMOUNTED_FEATURED_COUNT;
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= MOBILE_BREAKPOINT);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const featuredProjects = projects.slice(0, featuredCount);
+  const otherProjects = projects.slice(featuredCount);
+  const otherCount = otherProjects.length;
+
+  const {
+    adaptiveGridStyle,
+    lastRowOffset,
+    lastRowStartIdx,
+  } = useProjectGrid(featuredProjects.length);
+  const hfDownloads = useDatasetDownloads(
+    featuredProjects.map((project) => project.dataset)
+  );
+  const kaggleDownloads = useKaggleDownloads(
+    featuredProjects.map((project) => project.kaggleDataset)
+  );
+
+  const handleViewOther = useCallback(() => {
+    onViewOther?.();
+  }, [onViewOther]);
 
   return (
-    <motion.div key="projects" className="tab-pane projects-pane" {...tabPaneMotionProps}>
-      <div className="projects-grid" style={adaptiveGridStyle}>
-        {projects.map((project, index) => {
+    <motion.div
+      key="projects"
+      className="tab-pane projects-pane"
+      {...tabPaneMotionProps}
+    >
+      <div
+        className="projects-grid"
+        style={{
+          ...adaptiveGridStyle,
+          flex: 1,
+          minHeight: 0,
+          overflowY: "auto",
+        }}
+      >
+        {featuredProjects.map((project, index) => {
           const ProjectIcon = projectIcons[project.title] || Folder;
           const techTags = getRenderableListValues(project.tech);
           const hfRepoId = project.dataset ? extractHfRepoId(project.dataset) : null;
@@ -45,7 +87,9 @@ const ProjectsPane = () => {
               aria-label={`${project.title} project card`}
               role="group"
               tabIndex={-1}
-              style={index === lastRowStartIdx ? { gridColumnStart: lastRowOffset } : undefined}
+              style={
+                index === lastRowStartIdx ? { gridColumnStart: lastRowOffset } : undefined
+              }
               onPointerDown={startCardFlip}
               onPointerMove={moveCardFlip}
               onPointerUp={endCardFlip}
@@ -162,17 +206,32 @@ const ProjectsPane = () => {
           );
         })}
       </div>
-      <a
-        href="https://github.com/prasad-gade05"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="view-all-btn"
-        data-shortcut-target="true"
-      >
-        <FaGithub size={14} />
-        <span>View All on GitHub</span>
-        <ExternalLink size={12} />
-      </a>
+
+      <div className="projects-actions">
+        <a
+          href="https://github.com/prasad-gade05"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="view-all-btn"
+          data-shortcut-target="true"
+        >
+          <FaGithub size={14} />
+          <span>View All on GitHub</span>
+          <ExternalLink size={12} />
+        </a>
+        {otherCount > 0 && (
+          <button
+            type="button"
+            className="view-other-btn"
+            data-shortcut-target="true"
+            onClick={handleViewOther}
+            aria-label={`View other ${otherCount} projects`}
+          >
+            <ExternalLink size={14} />
+            <span>View other {otherCount} projects</span>
+          </button>
+        )}
+      </div>
     </motion.div>
   );
 };

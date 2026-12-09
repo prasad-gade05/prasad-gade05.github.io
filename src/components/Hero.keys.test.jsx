@@ -39,7 +39,7 @@ describe("Hero key safety", () => {
     render(<Hero onStartDoodle={vi.fn()} />);
 
     for (const label of ["Projects", "About", "Experience", "Achievements", "Volunteer", "Blogs", "Hobbies"]) {
-      fireEvent.click(screen.getByRole("button", { name: new RegExp(label, "i") }));
+      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${label}$`, "i") }));
       await vi.runOnlyPendingTimersAsync();
     }
 

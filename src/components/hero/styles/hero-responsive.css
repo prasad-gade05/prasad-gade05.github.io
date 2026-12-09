@@ -150,39 +150,88 @@
   
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+
+  .projects-actions {
+    flex-direction: row;
     gap: 8px;
+    padding-top: 2px;
+  }
+
+  .projects-actions .view-all-btn,
+  .projects-actions .view-other-btn {
+    width: auto;
+    flex: 1;
+    padding: 9px 12px;
+    font-size: clamp(11px, 1.3vmin, 13px);
   }
   
   .project-header {
-    height: 40px;
+    height: 32px;
   }
   
   .project-body {
-    padding: 10px;
+    padding: 6px;
   }
   
   .project-title {
-    font-size: 13px;
+    font-size: 12px;
+    margin-bottom: 2px;
   }
   
   .project-subtitle {
-    font-size: 11px;
+    font-size: 9px;
+    margin-bottom: 3px;
   }
   
   .project-desc {
-    font-size: 10px;
-    -webkit-line-clamp: 2;
+    font-size: 8px;
+    -webkit-line-clamp: 1;
+    margin-bottom: 4px;
   }
   
   .project-tech {
-    gap: 4px;
+    gap: 2px;
+    margin-bottom: 4px;
   }
   
   .tech-tag {
-    font-size: 9px;
-    padding: 2px 6px;
+    font-size: 7px;
+    padding: 1px 4px;
   }
   
+  .project-card-links {
+    gap: 3px;
+  }
+
+  .project-card-link {
+    width: 20px;
+    height: 20px;
+  }
+
+  .project-card-link svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .project-dataset-downloads {
+    height: 20px;
+    padding: 0 5px;
+    font-size: 8px;
+  }
+
+  .project-dataset-downloads svg {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .project-badge {
+    font-size: 9px;
+    padding: 3px 8px;
+    top: 6px;
+    right: 6px;
+  }
   .skills-compact {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -376,37 +425,83 @@
   
   .projects-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    gap: 4px;
   }
-  
+
+  .projects-actions {
+    flex-direction: row;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .projects-actions .view-all-btn,
+  .projects-actions .view-other-btn {
+    width: auto;
+    flex: 1;
+    padding: 9px 12px;
+    font-size: clamp(11px, 1.3vmin, 13px);
+  }
+
   .project-header {
-    height: 35px;
+    height: 32px;
   }
   
   .project-body {
-    padding: 8px;
+    padding: 6px;
   }
   
   .project-title {
-    font-size: 12px;
+    font-size: 11.5px;
+    margin-bottom: 2px;
   }
   
   .project-subtitle {
-    font-size: 10px;
+    font-size: 9.5px;
+    margin-bottom: 3px;
   }
   
   .project-desc {
-    display: none;
+    font-size: 8px;
+    -webkit-line-clamp: 1;
+    margin-bottom: 4px;
   }
   
   .project-tech {
-    display: none;
+    gap: 2px;
+    margin-bottom: 4px;
+  }
+  
+  .tech-tag {
+    font-size: 7px;
+    padding: 1px 4px;
   }
   
   .project-card-links {
-    margin-top: 6px;
+    gap: 3px;
+    margin-top: 4px;
   }
-  
+
+  .project-card-link {
+    width: 20px;
+    height: 20px;
+  }
+
+  .project-card-link svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .project-dataset-downloads {
+    height: 20px;
+    padding: 0 5px;
+    font-size: 8px;
+  }
+
+  .project-dataset-downloads svg {
+    width: 8px;
+    height: 8px;
+  }
+
   .skills-compact {
     grid-template-columns: 1fr 1fr;
   }
