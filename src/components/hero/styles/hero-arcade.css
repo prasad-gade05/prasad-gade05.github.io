@@ -225,7 +225,9 @@
 }
 
 [data-theme='arcade-dark'] .view-all-btn,
-[data-theme='arcade-light'] .view-all-btn {
+[data-theme='arcade-light'] .view-all-btn,
+[data-theme='arcade-dark'] .view-other-btn,
+[data-theme='arcade-light'] .view-other-btn {
   border: var(--arcade-border);
   border-left: var(--arcade-border);
   border-radius: var(--arcade-radius-pill);
@@ -239,24 +241,30 @@
   font-size: clamp(11px, 1.2vmin, 13px);
 }
 
-[data-theme='arcade-dark'] .view-all-btn {
+[data-theme='arcade-dark'] .view-all-btn,
+[data-theme='arcade-dark'] .view-other-btn {
   background: var(--accent-green);
   color: #181818;
 }
 
-[data-theme='arcade-light'] .view-all-btn {
+[data-theme='arcade-light'] .view-all-btn,
+[data-theme='arcade-light'] .view-other-btn {
   background: var(--accent-green);
   color: #1a1a2e;
 }
 
 [data-theme='arcade-dark'] .view-all-btn:hover,
-[data-theme='arcade-light'] .view-all-btn:hover {
+[data-theme='arcade-light'] .view-all-btn:hover,
+[data-theme='arcade-dark'] .view-other-btn:hover,
+[data-theme='arcade-light'] .view-other-btn:hover {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0px 0px var(--border-separator);
 }
 
 [data-theme='arcade-dark'] .view-all-btn:active,
-[data-theme='arcade-light'] .view-all-btn:active {
+[data-theme='arcade-light'] .view-all-btn:active,
+[data-theme='arcade-dark'] .view-other-btn:active,
+[data-theme='arcade-light'] .view-other-btn:active {
   transform: translate(4px, 4px);
   box-shadow: 0px 0px 0px 0px transparent;
 }

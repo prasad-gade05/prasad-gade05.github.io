@@ -595,6 +595,7 @@
   border-radius: 999px;
   font-size: clamp(12px, 1.4vmin, 14px);
   font-weight: 600;
+  line-height: inherit;
   color: #000;
   transition: all 0.2s ease;
   cursor: pointer;
@@ -629,10 +630,5 @@
 .projects-actions .view-other-btn span {
   font-weight: 600;
   color: #000;
-}
-
-.projects-actions .view-other-btn:focus-visible {
-  outline: 2px solid #d4a017;
-  outline-offset: 2px;
 }
 
