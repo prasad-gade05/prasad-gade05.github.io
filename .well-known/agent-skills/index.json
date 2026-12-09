@@ -20,9 +20,9 @@
     {
       "name": "get_projects",
       "type": "api",
-      "description": "Get all 14 public projects with descriptions, tech stacks, metrics, and links to demos and source code",
+      "description": "Get all 15 public projects with descriptions, tech stacks, metrics, and links to demos and source code",
       "url": "https://prasadgade.dev/api/projects.json",
-      "sha256": "e3e8f1dc030a3864bb0ffedece8bcb1d94eb84420e9dd7c291bfaa8a0f99af76"
+      "sha256": "541ee63cb2b2fa508ad1deb499b81d03cc4bfabe2eccc0e70e4a4acf0db47f45"
     },
     {
       "name": "get_skills",
