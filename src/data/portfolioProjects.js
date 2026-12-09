@@ -24,6 +24,7 @@ export const projectIcons = {
   NutriSnap: Globe,
   "UPI Analytics": BarChart3,
   "Orbital Commons": Satellite,
+  SewerSignal: Shield,
 };
 
 export const projects = [
@@ -86,6 +87,16 @@ export const projects = [
     dataset: "https://huggingface.co/datasets/prasad-gade05/Satellite_Traffic_Conjunction_Risk",
     kaggleDataset:
       "https://www.kaggle.com/datasets/prasadgade/satellite-traffic-conjunction-risk",
+  },
+  {
+    title: "SewerSignal",
+    subtitle: "CDC Wastewater Early Warning for Hospital Surge Planning",
+    category: "ML",
+    stats: "31,631 Rows",
+    description:
+      "Leakage-safe time-series pipeline fusing CDC wastewater viral activity and weekly hospital respiratory data into a validated state×week×pathogen panel for California influenza A and COVID-19, with a rolling-origin backtest of 8 models, a leakage-safe forecast-origin protocol, and a Green/Yellow/Orange/Red surge-alert heuristic.",
+    tech: ["Python", "FastAPI", "Streamlit", "scikit-learn", "LightGBM"],
+    github: "https://github.com/prasad-gade05/SewerSignal",
   },
   {
     title: "Intrusion Detection",

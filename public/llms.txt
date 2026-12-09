@@ -55,5 +55,5 @@ Prasad writes a personal blog at prasadgade.dev. All written content is 100% hum
 
 ## Public Project Set
 
-- 14 public projects are exposed in the agent-facing layer, including GraphShield, a real-data graph ML research project on DGraphFin, Orbital Commons, a satellite traffic and conjunction-risk analytics platform, and Music Player, an offline Android music player.
+- 15 public projects are exposed in the agent-facing layer, including SewerSignal, a CDC wastewater early-warning system for hospital surge planning, GraphShield, a real-data graph ML research project on DGraphFin, Orbital Commons, a satellite traffic and conjunction-risk analytics platform, and Music Player, an offline Android music player.
 - Five older projects are intentionally excluded from public agent files and remain only in the private LaTeX source history.

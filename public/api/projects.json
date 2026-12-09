@@ -1,9 +1,9 @@
 {
   "meta": {
     "source": "prasadgade.dev",
-    "generated": "2026-08-22",
+    "generated": "2026-12-09",
     "version": "2.0",
-    "description": "14 public portfolio projects by Prasad Gade with descriptions, tech stacks, and links"
+    "description": "15 public portfolio projects by Prasad Gade with descriptions, tech stacks, metrics, and links"
   },
   "data": {
     "projects": [
@@ -93,6 +93,24 @@
         "demo": "https://space-analytics.streamlit.app/",
         "dataset": "https://huggingface.co/datasets/prasad-gade05/Satellite_Traffic_Conjunction_Risk",
         "kaggle_dataset": "https://www.kaggle.com/datasets/prasadgade/satellite-traffic-conjunction-risk"
+      },
+      {
+        "title": "SewerSignal",
+        "subtitle": "CDC Wastewater Early Warning for Hospital Surge Planning",
+        "category": "ML",
+        "stats": "31,631 Rows",
+        "description": "Leakage-safe time-series pipeline fusing CDC Wastewater Viral Activity Level and Weekly Hospital Respiratory Data into a validated state×week×pathogen panel for California influenza A and COVID-19, with rolling-origin backtesting of 8 models, a leakage-safe forecast-origin protocol, and a Green/Yellow/Orange/Red surge-alert heuristic.",
+        "detailed_description": [
+          "Built a leakage-safe time-series pipeline merging two CDC surveillance streams --- Wastewater Viral Activity Level (572,769 site-week rows, 1,790 wastewater sites, 53 states/territories, 2022-01-01 to 2026-10-10) and Weekly Hospital Respiratory Data (21,641 rows) --- into a validated 31,631-row state×week×pathogen panel for California influenza A and COVID-19, with SHA-256 snapshot versioning, a ≥5-reporting-site coverage rule, and no imputation of missing admissions.",
+          "Compared 8 models --- seasonal naive, Holt--Winters, SARIMAX A/B, LightGBM A/B, hybrid, and an inverse-validation-MAE ensemble (A = admissions-only, B = adds wastewater) --- under a chronological rolling-origin backtest (184 origins, 5,792 predictions; train 2022-04-09 to 2024-12-28 / validation 2025-01-04 to 2025-08-30 / test 2025-09-06 to 2026-10-10).",
+          "Held-out test (pooled horizons 1--4, n=222 per pathogen): ensemble MAE 81.7 (COVID-19) and 135.9 (influenza A) versus seasonal-naive 463.4/462.1 (MASE 0.176/0.294); wastewater ablation supported in only 7 of 48 paired test comparisons --- all COVID-19 horizons 1--2 --- via Diebold--Mariano, 2,000-replicate block-bootstrap CIs, and Holm correction; influenza A showed 0 of 24 supported, reported honestly as pathogen- and horizon-dependent rather than a universal benefit.",
+          "Enforced a forecast-origin leakage protocol with three labeled modes --- M1 current-week nowcast, M2 leakage-safe 1--4 week observed-data forecast, and M3 conditional wastewater-path scenario --- plus an automated future-data tamper test proving that changing all post-origin WVAL/admissions values leaves M2 predictions unchanged.",
+          "Built a wastewater anomaly detector (two-week WVAL-growth rule + Isolation Forest, 300 trees, contamination 0.05) and a Green/Yellow/Orange/Red surge-alert heuristic with bed/ICU occupancy escalation; retrospectively detected all 6 of 6 labeled influenza surge onsets (100% recall, 57% precision, F1 0.730, median 4-week lead) and 3 of 5 COVID-19 onsets; M3 scenarios are explicitly non-operational and cannot trigger alerts.",
+          "Shipped a FastAPI backend (13 REST endpoints: forecasts, nowcasts, decisions, anomalies, metrics, scenarios, model cards) and a 5-tab Streamlit dashboard with model comparison, scenario simulation, and downloadable reports; 27 passing pytest tests covering leakage, schema, metrics, decision rules, and API contracts, with clean ruff lint and type checks."
+        ],
+        "tech": ["Python 3.11", "FastAPI", "Streamlit", "scikit-learn", "LightGBM"],
+        "github": "https://github.com/prasad-gade05/SewerSignal",
+        "demo": null
       },
       {
         "title": "Intrusion Detection",
