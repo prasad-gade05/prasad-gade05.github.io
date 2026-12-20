@@ -6,7 +6,7 @@
     <description>100% human written thoughts on tech, data, building things, and whatever else catches my attention. No AI content. No fluff. Just honest writing.</description>
     <language>en-us</language>
     <ttl>60</ttl>
-    <lastBuildDate>Tue, 29 Sep 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0530</lastBuildDate>
     <managingEditor>prasadgade4405@gmail.com (Prasad Gade)</managingEditor>
     <webMaster>prasadgade4405@gmail.com (Prasad Gade)</webMaster>
     <atom:link href="https://prasadgade.dev/blogs/rss.xml" rel="self" type="application/rss+xml" />
@@ -15,6 +15,17 @@
       <title>Prasad Gade — Blog</title>
       <link>https://prasadgade.dev/?tab=blogs</link>
     </image>
+
+    <item>
+      <title>How Civilizations Forget Things They Never Stopped Repeating</title>
+      <link>https://prasadgade.dev/blogs/how-civilizations-forget-things-they-never-stopped-repeating/</link>
+      <guid isPermaLink="true">https://prasadgade.dev/blogs/how-civilizations-forget-things-they-never-stopped-repeating/</guid>
+      <description></description>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0530</pubDate>
+      <author>prasadgade4405@gmail.com (Prasad Gade)</author>
+      <category>Technical</category>
+      <enclosure url="https://prasadgade.dev/blogs/assets/how-civilizations-forget-things-they-never-stopped-repeating.png" type="image/png" length="5872233" />
+    </item>
 
     <item>
       <title>ML Research Hygiene Practices that Most Tutorials Skip</title>

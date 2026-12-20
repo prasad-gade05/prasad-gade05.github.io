@@ -285,6 +285,13 @@ Blog pipeline:
 
 ### Published Posts
 
+#### How Civilizations Forget Things They Never Stopped Repeating
+- URL: https://prasadgade.dev/blogs/how-civilizations-forget-things-they-never-stopped-repeating/
+- Date: December 20, 2026
+- Category: Technical
+- Read time: 1 min
+- Summary: 
+
 #### ML Research Hygiene Practices that Most Tutorials Skip
 - URL: https://prasadgade.dev/blogs/ml-research-hygiene-practices-that-most-tutorials-skip/
 - Date: September 29, 2026
