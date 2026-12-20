@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep-Time Memory — Interactive Blog Figures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      /* Matched to your site's Light Mode */
+      --bg: #fcfcfa;
+      --surface: #f6f6f7;
+      --surface-2: #eeeeef;
+      --callout-bg: #eef7fc;
+      --ink: #18181b;
+      --ink-2: #3f3f46;
+      --muted: #71717a;
+      --rule: #e4e4e7;
+      --grid: #e8e8eb;
+
+      /* Restrained pigments harmonized with your cerulean accent */
+      --accent: #0284c7;
+      --accent-soft: #63a9cc;
+      --terracotta: #bf3f34;
+      --terracotta-soft: #d97a70;
+      --sage: #1f7a68;
+      --ochre: #a8711e;
+      --plum: #6f456d;
+      --pewter: #71717a;
+
+      --wash-amber: rgba(168, 113, 30, 0.085);
+      --wash-danger: rgba(191, 63, 52, 0.075);
+      --wash-note: rgba(2, 132, 199, 0.085);
+
+      --serif: "Newsreader", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"],
+    html.dark {
+      /* Matched to your site's Dark Mode */
+      --bg: #101111;
+      --surface: #141719;
+      --surface-2: #1c2023;
+      --callout-bg: #0c1b20;
+      --ink: #ececef;
+      --ink-2: #c4c4ca;
+      --muted: #8a8a92;
+      --rule: #25282c;
+      --grid: #202327;
+
+      /* Luminous yet restrained pigments harmonized with your cyan accent */
+      --accent: #00c4e8;
+      --accent-soft: #5ea6b8;
+      --terracotta: #e06a5c;
+      --terracotta-soft: #c9867d;
+      --sage: #45b598;
+      --ochre: #d8a449;
+      --plum: #c38bbf;
+      --pewter: #8c8c94;
+
+      --wash-amber: rgba(216, 164, 73, 0.085);
+      --wash-danger: rgba(224, 106, 92, 0.095);
+      --wash-note: rgba(0, 196, 232, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 20px 88px;
+    }
+
+    /* Preview header (optional when embedding individual <figure> blocks) */
+    .masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .masthead .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .masthead h1 {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0 0 4px;
+    }
+
+    .masthead .deck {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 5px 11px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-family: var(--mono);
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 40px;
+    }
+
+    .toc a {
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--muted);
+      transition: color .15s;
+    }
+
+    .toc a:hover {
+      color: var(--accent);
+    }
+
+    .toc a span {
+      color: var(--accent);
+      margin-right: 4px;
+      font-weight: 600;
+    }
+
+    /* Seamless blog-native figure block matching your code/callout styling */
+    .fig {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 20px 22px 16px;
+      margin: 0 0 40px;
+    }
+
+    .fig-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .fig-head>div:first-child {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .kicker-line {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .kicker-line em {
+      color: var(--muted);
+      font-style: normal;
+      font-weight: 400;
+      margin-left: 5px;
+    }
+
+    .fig h2 {
+      font-family: var(--serif);
+      font-size: 1.42rem;
+      font-weight: 500;
+      margin: 0 0 4px;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .fig .sub {
+      font-size: 0.87rem;
+      color: var(--ink-2);
+      margin: 0;
+      max-width: 66ch;
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .seg .btn {
+      border: none;
+      border-right: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 4px 10px;
+      font-size: 0.68rem;
+    }
+
+    .seg .btn:last-child {
+      border-right: none;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: var(--sans);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      justify-content: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.73rem;
+      color: var(--ink-2);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 15px;
+      height: 2.5px;
+      display: inline-block;
+    }
+
+    .swatch-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .caption {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.73rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .caption strong {
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .caption .src {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+    }
+
+    /* Hairline KPI strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .kpi {
+      padding-top: 6px;
+      border-top: 2px solid var(--pewter);
+    }
+
+    .kpi.good {
+      border-top-color: var(--sage);
+    }
+
+    .kpi.bad {
+      border-top-color: var(--terracotta);
+    }
+
+    .kpi span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .kpi em {
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .kpi.good strong {
+      color: var(--sage);
+    }
+
+    .kpi.bad strong {
+      color: var(--terracotta);
+    }
+
+    /* 5x5 Matrix */
+    .grid-5x5 {
+      display: grid;
+      grid-template-columns: 76px repeat(5, 1fr);
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .grid-col-hdr {
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      padding: 6px 2px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .grid-row-hdr {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      padding-right: 10px;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .grid-row-hdr span {
+      font-family: var(--sans);
+      font-size: 0.63rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .cell {
+      border-radius: 3px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: default;
+      transition: transform .12s;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 76px;
+      border: 1px solid rgba(128, 128, 128, 0.12);
+    }
+
+    .cell:hover {
+      transform: translateY(-1px);
+      outline: 1.5px solid var(--accent);
+      outline-offset: -1.5px;
+    }
+
+    .cell .cw {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    .cell .cm {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin: 2px 0 1px;
+    }
+
+    .cell .cs {
+      font-family: var(--mono);
+      font-size: 0.61rem;
+      opacity: 0.86;
+    }
+
+    /* Tooltip */
+    #zm-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 8px 11px;
+      border-radius: 4px;
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      line-height: 1.4;
+      max-width: 245px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity .08s;
+    }
+
+    #zm-tooltip strong {
+      font-weight: 600;
+    }
+
+    @media (max-width: 720px) {
+      .fig {
+        padding: 15px 14px 13px;
+      }
+
+      .fig-head {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .kpi-strip {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .grid-5x5 {
+        grid-template-columns: 50px repeat(5, 1fr);
+        gap: 3px;
+      }
+
+      .cell {
+        min-height: 58px;
+        padding: 6px 2px;
+      }
+
+      .cell .cw {
+        font-size: 0.55rem;
+      }
+
+      .cell .cm {
+        font-size: 0.85rem;
+      }
+
+      .cell .cs {
+        font-size: 0.53rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="zm-tooltip"></div>
+  <div class="page">
+
+    <header class="masthead">
+      <div>
+        <div class="eyebrow">Interactive Figures · Deep-Time Memory</div>
+        <h1>Visuals Matched to Your Site</h1>
+        <div class="deck">Pure code embeds — synced to your exact light and dark themes.</div>
+      </div>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">☾ Dark</button>
+    </header>
+
+    <nav class="toc">
+      <a href="#fig-clock"><span>01</span>Clock-Error Tragedy</a>
+      <a href="#fig-diffusion"><span>02</span>Gossip vs. Marriage</a>
+      <a href="#fig-cargo"><span>03</span>Cargo-Cult Trap</a>
+      <a href="#fig-civil"><span>04</span>Civil War of Songs</a>
+      <a href="#fig-library"><span>05</span>Burned Library</a>
+      <a href="#fig-highlights"><span>06</span>Lab Highlights</a>
+      <a href="#fig-warning"><span>07</span>300-Yr Mirage</a>
+      <a href="#fig-tournament"><span>08</span>1,000-Yr Tournament</a>
+      <a href="#fig-grid"><span>09</span>5×5 Budget Map</a>
+      <a href="#fig-sobol"><span>10</span>Solo vs. Teamwork</a>
+    </nav>
+
+    <!-- 01. CLOCK ERROR -->
+    <figure class="fig" id="fig-clock">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line"> Single Run · Seed 109 · Forest</em></div>
+          <h2>They Were Still Singing When the Wall Rotted Away</h2>
+          <p class="sub">Forest never stopped repeating Olga's song. Its oral calendar simply hit Year 103 fifty-eight
+            years too early.</p>
+        </div>
+      </div>
+      <div class="svg-wrap"><svg id="svg-clock" viewBox="0 0 880 456"></svg></div>
+      <figcaption class="caption">
+        <span>Landing village: <strong>Forest</strong> · Outcome: <strong>Extinct on Day 17</strong> (Hill also
+          miscounted in Year 65).</span>
+        <span class="src">seed 109 · breach = 1.5 m</span>
+      </figcaption>
+    </figure>
+
+    <!-- 02. DIFFUSION VS INTERMARRIAGE -->
+    <figure class="fig" id="fig-diffusion">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line">Channel Split · n = 500 Paired Runs</em></div>
+          <h2>Shouting Warnings Across Fences Backfired</h2>
+          <p class="sub">Averaging beliefs pulled anxious villages down toward complacent neighbors. Moving real people
+            doubled the song-only gain.</p>
+        </div>
+      </div>
+      <div class="svg-wrap"><svg id="svg-diffusion" viewBox="0 0 900 332"></svg></div>
+      <figcaption class="caption">
+        <span>Divergence from baseline survival (<strong>50.4%</strong>) · Whiskers denote 95% Wilson confidence
+          intervals.</span>
+        <span class="src">paired SeedSequence ablation</span>
+      </figcaption>
+    </figure>
+
+    <!-- 03. CARGO CULT -->
+    <figure class="fig" id="fig-cargo">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line">Single Run · Seed 10 · Forest</em></div>
+          <h2>100% Obedience, 62% Empty Ceremony</h2>
+          <p class="sub">From outside, Forest stood behind a proud 3.9 m wall under a sacred taboo. Inside, it forgot
+            what made the wall work.</p>
+        </div>
+      </div>
+      <div class="svg-wrap"><svg id="svg-cargo" viewBox="0 0 880 352"></svg></div>
+      <div class="kpi-strip">
+        <div class="kpi"><span>No taboo (baseline)</span><strong>50.4%</strong></div>
+        <div class="kpi good"><span>Functional sacred taboo</span><strong>71.0%<em>+20.6 pp</em></strong></div>
+        <div class="kpi bad"><span>Taboo + cargo-cult drift</span><strong>38.2%<em>−12.2 pp</em></strong></div>
+      </div>
+      <figcaption class="caption">
+        <span>Outcome: <strong>Extinct on Day 43</strong> · KPI strip summarizes 500-run paired ablation (−32.8 pp
+          cliff).</span>
+        <span class="src">seed 10 · Felix song Yr 33</span>
+      </figcaption>
+    </figure>
+
+    <!-- 04. CIVIL WAR OF SONGS -->
+    <figure class="fig" id="fig-civil">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line">Single Run · Seed 218 · River</em></div>
+          <h2>The 96-Year Civil War of Songs</h2>
+          <p class="sub">Felix wrote the warning song in Year 1; Elin mocked it in Year 5. In Year 88 — as the last
+            Day-1 witness died — skepticism surged back.</p>
+        </div>
+      </div>
+      <div class="svg-wrap"><svg id="svg-civil" viewBox="0 0 890 370"></svg></div>
+      <figcaption class="caption">
+        <span>River kept a <strong>3.90 m</strong> wall while Harbor, Hill &amp; Forest fell at 0.00 m · Outcome:
+          <strong>Extinct on Day 44</strong>.</span>
+        <span class="src">seed 218 · raids Yr 75 &amp; 89</span>
+      </figcaption>
+    </figure>
+
+    <!-- 05. BURNED LIBRARY -->
+    <figure class="fig" id="fig-library">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line">Single Run · Seed 262 · Island Mean</em></div>
+          <h2>The Library Burned in Year 2 — Songs Caught the Fall</h2>
+          <p class="sub">One fire knocked 26 points off island-wide belief overnight. Ingrid and Willem carried memory
+            orally until rebuilding began.</p>
+        </div>
+      </div>
+      <div class="svg-wrap"><svg id="svg-library" viewBox="0 0 880 355"></svg></div>
+      <figcaption class="caption">
+        <span>Archive rebuilt between Years 20–30 · Landing: Hill · Outcome: <strong>680 survived</strong> (Harbor +
+          Forest).</span>
+        <span class="src">seed 262 · all 4 villages</span>
+      </figcaption>
+    </figure>
+
+    <!-- 06. HIGHLIGHTS STRIP -->
+    <figure class="fig" id="fig-highlights">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line">Ablation Summary · n = 500 Paired Runs</em></div>
+          <h2>The Biggest Human Twists at a Glance</h2>
+          <p class="sub">Fourteen standout shifts from the 67-condition laboratory, measured in percentage points
+            against the 50.4% baseline.</p>
+        </div>
+      </div>
+      <div class="svg-wrap"><svg id="svg-highlights" viewBox="0 0 900 422"></svg></div>
+      <figcaption class="caption">
+        <span>Green = higher survival, red = lower survival · Full 67-row matrix lives in repository appendix.</span>
+        <span class="src">baseline = 50.4% (252/500)</span>
+      </figcaption>
+    </figure>
+
+    <!-- 07. 300-YEAR MIRAGE -->
+    <figure class="fig" id="fig-warning">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line">Self-Audit · n = 200 / Horizon</em></div>
+          <h2>The 300-Year Miracle That Was Really Population Growth</h2>
+          <p class="sub">Uncapped growth flooded the island with 10,800–13,200 humans against 10,000 zombies. Cap it at
+            2,500 and the decay appears.</p>
+        </div>
+        <div class="seg">
+          <button class="btn active" id="w-both" onclick="setWarningMode('both')">Side by Side</button>
+          <button class="btn" id="w-unb" onclick="setWarningMode('unbounded')">Uncapped</button>
+          <button class="btn" id="w-bnd" onclick="setWarningMode('bounded')">K = 2,500</button>
+        </div>
+      </div>
+      <div class="svg-wrap"><svg id="svg-warning" viewBox="0 0 880 338"></svg></div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--sage)"></span>Sacred taboo</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--ink)"></span>Linear (baseline)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--terracotta)"></span>Bayesian
+          (recal.)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--plum)"></span>Bi-exponential
+          (Candia)</span>
+        <span class="legend-item"><span class="swatch-dot" style="background:var(--ink)"></span>Creator video
+          points</span>
+      </div>
+      <figcaption class="caption">
+        <span>Year-300 endpoints are exact report values; intermediate K=2,500 points are digitized closely from plotted
+          markers.</span>
+        <span class="src">quiet_weight = 0.42</span>
+      </figcaption>
+    </figure>
+
+    <!-- 08. 1,000-YEAR TOURNAMENT -->
+    <figure class="fig" id="fig-tournament">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line">Deep Time · 24 Villages × 1,000 Years</em></div>
+          <h2>Frequent Crises Breed Monoculture; Rare Ones Keep Diversity</h2>
+          <p class="sub">Adoption share of six memory institutions over a millennium, with drought cancellations and
+            peaceful habituation turned on.</p>
+        </div>
+        <div class="seg">
+          <button class="btn active" id="t-all" onclick="setTourMode('all')">All 3</button>
+          <button class="btn" id="t-40" onclick="setTourMode('40')">T=40</button>
+          <button class="btn" id="t-100" onclick="setTourMode('100')">T=100</button>
+          <button class="btn" id="t-250" onclick="setTourMode('250')">T=250</button>
+        </div>
+      </div>
+      <div class="svg-wrap"><svg id="svg-tournament" viewBox="0 0 880 308"></svg></div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--plum)"></span>Annual ritual</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--sage)"></span>Oral song</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--ochre)"></span>Written archive</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Stone monument</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--terracotta)"></span>Sacred taboo</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--pewter)"></span>None</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--ink)"></span>High instability</span>
+        <span class="legend-item"><span class="swatch"
+            style="border-top:2px dashed var(--ink);background:none;height:0"></span>Low</span>
+      </div>
+      <figcaption class="caption">
+        <span>Mean share across 10 seeds per regime · Population capped at K = 3,000.</span>
+        <span class="src">caveat: no ongoing ritual labor fee</span>
+      </figcaption>
+    </figure>
+
+    <!-- 09. 5x5 BUDGET MAP -->
+    <figure class="fig" id="fig-grid">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line">Portfolio Allocation · 500 Years · 1,000 py</em></div>
+          <h2>The 5×5 Optimal Strategy Map</h2>
+          <p class="sub">Switch views to reveal how the winning margin shrinks — and mortality drops — as disasters grow
+            rarer and calmer.</p>
+        </div>
+        <div class="seg">
+          <button class="btn active" id="g-winner" onclick="setGridMode('winner')">Winner</button>
+          <button class="btn" id="g-margin" onclick="setGridMode('margin')">Margin</button>
+          <button class="btn" id="g-deaths" onclick="setGridMode('deaths')">Mortality</button>
+        </div>
+      </div>
+      <div id="grid-container"></div>
+      <figcaption class="caption">
+        <span>At <strong>T=400, Instab=0.00</strong>, Defense (981) edges None (979) &amp; Ritual (978) — yet Ritual
+          cuts deaths <strong>2.6×</strong> (0.10 vs 0.26/kpy).</span>
+        <span class="src">n = 15 seeds / cell</span>
+      </figcaption>
+    </figure>
+
+    <!-- 10. SOBOL SOLO VS TEAMWORK -->
+    <figure class="fig" id="fig-sobol">
+      <div class="fig-head">
+        <div>
+          <div class="kicker-line">Global Sensitivity · N = 512 × 3 CRN Replicates</em></div>
+          <h2>Being Rich Doesn't Save You — It Only Amplifies Memory</h2>
+          <p class="sub">Soft blue = solo effect alone. Primary accent = total effect including interactions with every
+            other setting.</p>
+        </div>
+      </div>
+      <div class="svg-wrap"><svg id="svg-sobol" viewBox="0 0 890 398"></svg></div>
+      <figcaption class="caption">
+        <span>Top interaction: <strong>Base food × Belief decay (S2 = 0.123)</strong> · Base food solo effect = −0.060 ±
+          0.056 (zero).</span>
+        <span class="src">SALib 95% bootstrap CIs</span>
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const tip = document.getElementById("zm-tooltip");
+
+    const C = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const isDark = () =>
+      document.documentElement.getAttribute("data-theme") === "dark" ||
+      document.documentElement.classList.contains("dark");
+
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+    function txt(parent, x, y, content, attrs = {}) {
+      const t = el("text", { x, y, ...attrs }, parent);
+      t.textContent = content;
+      return t;
+    }
+    function txtHalo(parent, x, y, content, attrs = {}) {
+      return txt(parent, x, y, content, {
+        "paint-order": "stroke",
+        stroke: C("--surface"),
+        "stroke-width": 4.5,
+        "stroke-linejoin": "round",
+        ...attrs
+      });
+    }
+    function bindTip(node, html) {
+      node.style.cursor = "crosshair";
+      node.addEventListener("mousemove", e => {
+        tip.innerHTML = html;
+        tip.style.left = e.clientX + "px";
+        tip.style.top = e.clientY + "px";
+        tip.style.opacity = "1";
+      });
+      node.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+    }
+    function linePath(pts, xFn, yFn) {
+      return pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${xFn(x).toFixed(1)},${yFn(y).toFixed(1)}`).join(" ");
+    }
+    function areaPath(pts, xFn, yFn, baseVal) {
+      if (!pts.length) return "";
+      return `${linePath(pts, xFn, yFn)} L${xFn(pts[pts.length - 1][0]).toFixed(1)},${yFn(baseVal).toFixed(1)} L${xFn(pts[0][0]).toFixed(1)},${yFn(baseVal).toFixed(1)} Z`;
+    }
+    function clear(id) {
+      const s = document.getElementById(id);
+      if (!s) return null;
+      while (s.firstChild) s.removeChild(s.firstChild);
+      return s;
+    }
+
+    /* ---------- 01. CLOCK ERROR ---------- */
+    function drawClock() {
+      const svg = clear("svg-clock"); if (!svg) return;
+      const ink = C("--ink"), muted = C("--muted"), grid = C("--grid"), surf = C("--surface");
+      const blue = C("--accent"), ochre = C("--ochre"), plum = C("--plum"), red = C("--terracotta"), sage = C("--sage");
+      const belief = [[1, 73.5], [10, 71.1], [20, 70.9], [30, 73.1], [40, 73.5], [41, 73.6], [42, 14.6], [50, 12.8], [60, 10.2], [70, 8.0], [80, 5.6], [90, 3.8], [100, 2.1]];
+      const wall = [[1, 0.65], [10, 3.80], [20, 3.90], [30, 3.90], [40, 3.90], [41, 3.90], [42, 3.83], [50, 3.32], [60, 2.69], [70, 2.09], [80, 1.46], [90, 0.79], [100, 0.00]];
+      const oral = [[1, 3], [10, 35], [20, 59], [30, 88], [40, 93], [41, 97], [42, 103], [50, 111], [60, 124], [70, 128], [80, 139], [90, 151], [100, 157]];
+
+      const ml = 62, mr = 28, W = 880 - ml - mr;
+      const x = yr => ml + (yr / 100) * W;
+
+      const panels = [
+        { top: 38, h: 98, max: 100, ticks: [0, 50, 100], label: "BELIEF (0–100)", data: belief, col: blue, fmt: v => `${v.toFixed(1)}` },
+        { top: 174, h: 98, max: 4.5, ticks: [0, 1.5, 3, 4], label: "WALL (M)", data: wall, col: ochre, fmt: v => `${v.toFixed(2)} m` },
+        { top: 310, h: 98, max: 170, ticks: [0, 50, 100, 150], label: "ORAL YEAR", data: oral, col: plum, fmt: v => `Yr ${Math.round(v)}` }
+      ];
+
+      el("line", { x1: x(42), x2: x(42), y1: 24, y2: 408, stroke: plum, "stroke-width": 1.4, "stroke-dasharray": "4 3" }, svg);
+      txt(svg, x(42), 18, "YR 42  ·  ORAL CALENDAR READS 103", { "text-anchor": "middle", fill: plum, "font-size": 9.8, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.06em" });
+
+      el("line", { x1: x(1), x2: x(1), y1: 30, y2: 408, stroke: sage, "stroke-width": 1.2, "stroke-dasharray": "2 3" }, svg);
+      txtHalo(svg, x(1) + 6, 30, "Olga writes song (Yr 1)", { fill: sage, "font-size": 10, "font-style": "italic", "font-family": C("--serif") });
+
+      panels.forEach((p, idx) => {
+        const y = v => p.top + p.h - (v / p.max) * p.h;
+        p.ticks.forEach(t => {
+          el("line", { x1: ml, x2: ml + W, y1: y(t), y2: y(t), stroke: t === 0 ? C("--rule") : grid, "stroke-width": 1 }, svg);
+          txt(svg, ml - 9, y(t) + 3.5, String(t), { "text-anchor": "end", fill: muted, "font-size": 9.8, "font-family": C("--mono") });
+        });
+        txt(svg, 15, p.top + p.h / 2, p.label, { fill: muted, "font-size": 9, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em", transform: `rotate(-90 15 ${p.top + p.h / 2})`, "text-anchor": "middle" });
+
+        if (idx === 1) {
+          el("rect", { x: ml, y: y(1.5), width: W, height: y(0) - y(1.5), fill: C("--wash-danger") }, svg);
+          el("line", { x1: ml, x2: ml + W, y1: y(1.5), y2: y(1.5), stroke: red, "stroke-width": 1.1, "stroke-dasharray": "3 3" }, svg);
+          txtHalo(svg, x(36), y(0.72) + 3.5, "Zombies climb over (< 1.5 m)", { "text-anchor": "middle", fill: red, "font-size": 10, "font-style": "italic", "font-family": C("--serif") });
+        }
+        if (idx === 2) {
+          el("line", { x1: ml, x2: ml + W, y1: y(0), y2: y(100), stroke: muted, "stroke-width": 1.2, "stroke-dasharray": "2 3" }, svg);
+          el("line", { x1: ml, x2: ml + W, y1: y(100), y2: y(100), stroke: red, "stroke-width": 1.1, "stroke-dasharray": "4 3" }, svg);
+          txtHalo(svg, ml + W - 2, y(100) - 6, "Warning threshold (100 yr)", { "text-anchor": "end", fill: red, "font-size": 9.8, "font-style": "italic", "font-family": C("--serif") });
+          txtHalo(svg, x(72), y(44), "True year", { "text-anchor": "middle", fill: muted, "font-size": 9.8, "font-style": "italic", "font-family": C("--serif") });
+        }
+
+        el("path", { d: areaPath(p.data, x, y, 0), fill: p.col, opacity: isDark() ? 0.11 : 0.08 }, svg);
+        el("path", { d: linePath(p.data, x, y), fill: "none", stroke: p.col, "stroke-width": 2.2, "stroke-linejoin": "round" }, svg);
+
+        p.data.forEach(([yr, v]) => {
+          const hi = yr === 42 || yr === 100;
+          const d = el("circle", { cx: x(yr), cy: y(v), r: hi ? 4.1 : 2.7, fill: hi ? p.col : surf, stroke: p.col, "stroke-width": 1.6 }, svg);
+          bindTip(d, `<strong>Year ${yr}</strong><br>${p.label}: <strong>${p.fmt(v)}</strong>`);
+        });
+      });
+
+      txtHalo(svg, x(44.5), 108, "Belief falls 73.6 → 14.6 in one year", { fill: blue, "font-size": 10.6, "font-style": "italic", "font-family": C("--serif") });
+      txtHalo(svg, x(80), 261, "0.00 m at arrival", { "text-anchor": "end", fill: red, "font-size": 10, "font-style": "italic", "font-family": C("--serif") });
+
+      [0, 20, 40, 60, 80, 100].forEach(yr => txt(svg, x(yr), 426, `Yr ${yr}`, { "text-anchor": "middle", fill: muted, "font-size": 9.8, "font-family": C("--mono") }));
+      txt(svg, ml + W / 2, 446, "TRUE SIMULATION YEAR", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.1em" });
+    }
+
+    /* ---------- 02. DIFFUSION VS INTERMARRIAGE ---------- */
+    function drawDiffusion() {
+      const svg = clear("svg-diffusion"); if (!svg) return;
+      const ink = C("--ink"), muted = C("--muted"), grid = C("--grid"), surf = C("--surface");
+      const rows = [
+        { name: "Intermarriage (moving people)", val: 70.0, lo: 65.8, hi: 73.9, diff: +19.6, col: C("--sage") },
+        { name: "Song-only + replacement", val: 60.0, lo: 55.6, hi: 64.2, diff: +9.6, col: C("--accent") },
+        { name: "Song-only diffusion", val: 59.4, lo: 55.0, hi: 63.6, diff: +9.0, col: C("--accent-soft") },
+        { name: "Baseline (no exchange)", val: 50.4, lo: 46.0, hi: 54.8, diff: 0.0, col: C("--pewter") },
+        { name: "Song + belief diffusion", val: 31.4, lo: 27.5, hi: 35.6, diff: -19.0, col: C("--terracotta-soft") },
+        { name: "Belief-only diffusion", val: 27.6, lo: 23.9, hi: 31.7, diff: -22.8, col: C("--terracotta") },
+      ];
+
+      const ml = 232, mr = 26, mt = 30, W = 900 - ml - mr;
+      const x = v => ml + (v / 94) * W;
+      const baseX = x(50.4);
+
+      [10, 20, 30, 40, 50, 60, 70, 80].forEach(t => {
+        el("line", { x1: x(t), x2: x(t), y1: mt, y2: mt + rows.length * 42, stroke: grid, "stroke-width": 1 }, svg);
+        txt(svg, x(t), mt + rows.length * 42 + 17, `${t}%`, { "text-anchor": "middle", fill: muted, "font-size": 9.8, "font-family": C("--mono") });
+      });
+
+      rows.forEach((r, i) => {
+        const cy = mt + i * 42 + 21;
+        txt(svg, ml - 14, cy + 4, r.name, { "text-anchor": "end", fill: r.diff === 0 ? ink : C("--ink-2"), "font-size": 12, "font-weight": r.diff === 0 ? 600 : 500 });
+
+        if (r.diff !== 0) {
+          const bx = r.diff > 0 ? baseX : x(r.val);
+          const bar = el("rect", { x: bx, y: cy - 9, width: Math.abs(x(r.val) - baseX), height: 18, rx: 2, fill: r.col, opacity: 0.92 }, svg);
+          bindTip(bar, `<strong>${r.name}</strong><br>Survival: <strong>${r.val.toFixed(1)}%</strong> (${r.diff > 0 ? "+" : ""}${r.diff.toFixed(1)} pp)<br>95% CI: [${r.lo}%, ${r.hi}%]`);
+        } else {
+          const dot = el("circle", { cx: baseX, cy, r: 5, fill: r.col, stroke: surf, "stroke-width": 1.8 }, svg);
+          bindTip(dot, `<strong>Baseline</strong><br>Survival: <strong>50.4%</strong><br>95% CI: [46.0%, 54.8%]`);
+        }
+
+        el("line", { x1: x(r.lo), x2: x(r.hi), y1: cy, y2: cy, stroke: ink, "stroke-width": 1.2, opacity: 0.72 }, svg);
+        [r.lo, r.hi].forEach(e => el("line", { x1: x(e), x2: x(e), y1: cy - 4, y2: cy + 4, stroke: ink, "stroke-width": 1.2, opacity: 0.72 }, svg));
+
+        const lbl = r.diff === 0 ? "50.4%" : `${r.val.toFixed(1)}%  (${r.diff > 0 ? "+" : ""}${r.diff.toFixed(1)} pp)`;
+        txt(svg, r.diff >= 0 ? Math.max(x(r.hi), baseX) + 8 : x(r.lo) - 8, cy + 3.5, lbl, {
+          "text-anchor": r.diff >= 0 ? "start" : "end",
+          fill: r.diff === 0 ? muted : r.col,
+          "font-size": 10.3,
+          "font-weight": 600,
+          "font-family": C("--mono")
+        });
+      });
+
+      el("line", { x1: baseX, x2: baseX, y1: mt - 8, y2: mt + rows.length * 42 + 2, stroke: ink, "stroke-width": 1.4 }, svg);
+      txt(svg, baseX, mt - 13, "BASELINE 50.4%", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em" });
+      txt(svg, ml + W / 2, 322, "YEAR-100 SURVIVAL RATE", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.1em" });
+    }
+
+    /* ---------- 03. CARGO CULT ---------- */
+    function drawCargo() {
+      const svg = clear("svg-cargo"); if (!svg) return;
+      const ink = C("--ink"), muted = C("--muted"), grid = C("--grid"), surf = C("--surface");
+      const ochre = C("--ochre"), red = C("--terracotta"), sage = C("--sage"), plum = C("--plum");
+      const comp = [[1, 0], [4, 0], [5, 71], [10, 66], [20, 60], [30, 54], [33, 52.5], [40, 63], [50, 76], [60, 88], [70, 98], [72, 100], [80, 100], [90, 100], [100, 100]];
+      const drift = [[1, 0], [5, 0], [10, 6], [20, 15], [30, 23], [33, 25], [40, 30], [50, 37], [60, 43], [70, 48], [80, 53], [90, 58], [100, 62]];
+      const wall = [[1, 0.65], [5, 2.5], [10, 3.90], [20, 3.90], [30, 3.82], [40, 3.85], [50, 3.90], [60, 3.90], [70, 3.90], [80, 3.90], [90, 3.90], [100, 3.90]];
+
+      const panels = [
+        { x0: 54, w: 356, title: "OUTSIDE · WALL HEIGHT (M)", max: 4.7, ticks: [0, 1.5, 3, 4], unit: "m" },
+        { x0: 476, w: 376, title: "UNDERNEATH · COMPLIANCE VS. DRIFT (%)", max: 114, ticks: [0, 25, 50, 75, 100], unit: "%" }
+      ];
+      const top = 46, h = 240;
+
+      panels.forEach((p, idx) => {
+        const x = yr => p.x0 + (yr / 100) * p.w;
+        const y = v => top + h - (v / p.max) * h;
+        txt(svg, p.x0, 22, p.title, { fill: ink, "font-size": 9.8, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em" });
+        p.ticks.forEach(t => {
+          el("line", { x1: p.x0, x2: p.x0 + p.w, y1: y(t), y2: y(t), stroke: t === 0 ? C("--rule") : grid, "stroke-width": 1 }, svg);
+          txt(svg, p.x0 - 8, y(t) + 3.5, `${t}${p.unit}`, { "text-anchor": "end", fill: muted, "font-size": 9.5, "font-family": C("--mono") });
+        });
+        [0, 25, 50, 75, 100].forEach(yr => txt(svg, x(yr), top + h + 18, `Yr ${yr}`, { "text-anchor": "middle", fill: muted, "font-size": 9.5, "font-family": C("--mono") }));
+
+        el("line", { x1: x(5), x2: x(5), y1: top, y2: top + h, stroke: plum, "stroke-width": 1.1, "stroke-dasharray": "3 3" }, svg);
+        el("line", { x1: x(33), x2: x(33), y1: top, y2: top + h, stroke: sage, "stroke-width": 1.1, "stroke-dasharray": "3 3" }, svg);
+
+        if (idx === 0) {
+          el("line", { x1: p.x0, x2: p.x0 + p.w, y1: y(1.5), y2: y(1.5), stroke: red, "stroke-width": 1.1, "stroke-dasharray": "4 3" }, svg);
+          txtHalo(svg, p.x0 + p.w - 4, y(1.5) + 14, "Breach threshold (1.5 m)", { "text-anchor": "end", fill: red, "font-size": 9.8, "font-style": "italic", "font-family": C("--serif") });
+          el("path", { d: areaPath(wall, x, y, 0), fill: ochre, opacity: isDark() ? 0.14 : 0.10 }, svg);
+          el("path", { d: linePath(wall, x, y), fill: "none", stroke: ochre, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
+          wall.forEach(([yr, v]) => {
+            const d = el("circle", { cx: x(yr), cy: y(v), r: 3, fill: surf, stroke: ochre, "stroke-width": 1.6 }, svg);
+            bindTip(d, `<strong>Year ${yr}</strong><br>Wall height: <strong>${v.toFixed(2)} m</strong>`);
+          });
+          txtHalo(svg, x(64), y(3.9) - 10, "3.90 m — looks invincible", { "text-anchor": "middle", fill: ochre, "font-size": 10.6, "font-style": "italic", "font-family": C("--serif") });
+          txtHalo(svg, x(5) + 5, top + h - 8, "Taboo (Yr 5)", { fill: plum, "font-size": 9.2, "font-style": "italic", "font-family": C("--serif") });
+          txtHalo(svg, x(33) + 5, top + h - 8, "Felix song (Yr 33)", { fill: sage, "font-size": 9.2, "font-style": "italic", "font-family": C("--serif") });
+        } else {
+          el("path", { d: areaPath(drift, x, y, 0), fill: red, opacity: isDark() ? 0.16 : 0.11 }, svg);
+          el("path", { d: linePath(comp, x, y), fill: "none", stroke: plum, "stroke-width": 2.3, "stroke-linejoin": "round" }, svg);
+          el("path", { d: linePath(drift, x, y), fill: "none", stroke: red, "stroke-width": 2.3, "stroke-linejoin": "round" }, svg);
+          comp.forEach(([yr, v]) => {
+            const d = el("circle", { cx: x(yr), cy: y(v), r: 2.9, fill: surf, stroke: plum, "stroke-width": 1.5 }, svg);
+            bindTip(d, `<strong>Year ${yr}</strong><br>Taboo compliance: <strong>${v}%</strong>`);
+          });
+          drift.forEach(([yr, v]) => {
+            const d = el("circle", { cx: x(yr), cy: y(v), r: 2.9, fill: surf, stroke: red, "stroke-width": 1.5 }, svg);
+            bindTip(d, `<strong>Year ${yr}</strong><br>Ornamental drift: <strong>${v}%</strong>`);
+          });
+          txtHalo(svg, x(80), y(100) - 10, "100% compliant", { "text-anchor": "middle", fill: plum, "font-size": 10.6, "font-style": "italic", "font-family": C("--serif") });
+          txtHalo(svg, x(96), y(22), "62% empty ceremony", { "text-anchor": "end", fill: red, "font-size": 10.6, "font-style": "italic", "font-family": C("--serif") });
+        }
+      });
+      txt(svg, 450, 338, "SIMULATION YEAR", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.1em" });
+    }
+
+    /* ---------- 04. CIVIL WAR OF SONGS ---------- */
+    function drawCivil() {
+      const svg = clear("svg-civil"); if (!svg) return;
+      const ink = C("--ink"), muted = C("--muted"), grid = C("--grid"), surf = C("--surface");
+      const blue = C("--accent"), red = C("--terracotta"), sage = C("--sage");
+      const belief = [[1, 74.5], [5, 72.5], [10, 67.4], [20, 62.1], [30, 59.5], [40, 62.4], [50, 62.6], [60, 65.3], [70, 64.0], [80, 63.2], [88, 61.0], [90, 58.1], [100, 48.4]];
+      const counter = [[1, 0], [4, 0], [5, 26], [10, 24], [20, 20], [30, 16], [40, 13], [50, 11], [60, 9], [70, 7], [80, 6], [87, 5], [88, 40], [90, 38], [100, 31]];
+
+      const ml = 58, mr = 136, W = 890 - ml - mr;
+      const x = yr => ml + (yr / 100) * W;
+      const top = 56, h = 248;
+      const y = v => top + h - (v / 100) * h;
+
+      el("rect", { x: x(5), y: top, width: x(100) - x(5), height: h, fill: C("--wash-amber") }, svg);
+      txt(svg, x(46), top + 20, "96 years of competing songs in River", { "text-anchor": "middle", fill: C("--ochre"), "font-size": 11, "font-style": "italic", "font-family": C("--serif") });
+
+      [0, 25, 50, 75, 100].forEach(t => {
+        el("line", { x1: ml, x2: ml + W, y1: y(t), y2: y(t), stroke: t === 0 ? C("--rule") : grid, "stroke-width": 1 }, svg);
+        txt(svg, ml - 9, y(t) + 3.5, String(t), { "text-anchor": "end", fill: muted, "font-size": 9.8, "font-family": C("--mono") });
+      });
+
+      el("line", { x1: x(1), x2: x(1), y1: top - 28, y2: top + h, stroke: sage, "stroke-width": 1.2, "stroke-dasharray": "3 3" }, svg);
+      txt(svg, x(1) + 4, top - 28, "Felix writes song (Yr 1)", { fill: sage, "font-size": 10, "font-style": "italic", "font-family": C("--serif") });
+
+      el("line", { x1: x(5), x2: x(5), y1: top - 10, y2: top + h, stroke: red, "stroke-width": 1.2, "stroke-dasharray": "3 3" }, svg);
+      txt(svg, x(5) + 4, top - 10, "Elin mocks it (Yr 5)", { fill: red, "font-size": 10, "font-style": "italic", "font-family": C("--serif") });
+
+      el("line", { x1: x(88), x2: x(88), y1: top - 28, y2: top + h, stroke: red, "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
+      txt(svg, x(88) - 6, top - 28, "Yr 88: Boris & Josef revive", { "text-anchor": "end", fill: red, "font-size": 10, "font-style": "italic", "font-family": C("--serif") });
+      txt(svg, x(88) - 6, top - 13, "+ last witness dies", { "text-anchor": "end", fill: red, "font-size": 9.5, "font-style": "italic", "font-family": C("--serif") });
+
+      el("path", { d: areaPath(counter, x, y, 0), fill: red, opacity: isDark() ? 0.18 : 0.14 }, svg);
+      el("path", { d: linePath(counter, x, y), fill: "none", stroke: red, "stroke-width": 2.2, "stroke-linejoin": "round" }, svg);
+      el("path", { d: linePath(belief, x, y), fill: "none", stroke: blue, "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+
+      belief.forEach(([yr, v]) => {
+        const d = el("circle", { cx: x(yr), cy: y(v), r: 3, fill: surf, stroke: blue, "stroke-width": 1.6 }, svg);
+        bindTip(d, `<strong>Year ${yr} · River</strong><br>Mean belief: <strong>${v.toFixed(1)}</strong>`);
+      });
+      counter.forEach(([yr, v]) => {
+        const hi = yr === 88;
+        const d = el("circle", { cx: x(yr), cy: y(v), r: hi ? 4.3 : 2.8, fill: hi ? red : surf, stroke: red, "stroke-width": 1.5 }, svg);
+        bindTip(d, `<strong>Year ${yr} · River</strong><br>Counter-song strength: <strong>${v.toFixed(1)}/100</strong>`);
+      });
+
+      txtHalo(svg, x(88) - 8, y(40) - 6, "Peak: 40", { "text-anchor": "end", fill: red, "font-size": 9.5, "font-family": C("--mono"), "font-weight": 600 });
+      txt(svg, x(100) + 10, y(48.4) + 4, "Belief  48.4", { fill: blue, "font-size": 10.5, "font-weight": 600, "font-family": C("--mono") });
+      txt(svg, x(100) + 10, y(31) + 4, "Counter  31", { fill: red, "font-size": 10.5, "font-weight": 600, "font-family": C("--mono") });
+
+      txt(svg, 17, top + h / 2, "SCORE (0–100)", { fill: muted, "font-size": 9, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em", transform: `rotate(-90 17 ${top + h / 2})`, "text-anchor": "middle" });
+      [0, 20, 40, 60, 80, 100].forEach(yr => txt(svg, x(yr), top + h + 18, `Yr ${yr}`, { "text-anchor": "middle", fill: muted, "font-size": 9.8, "font-family": C("--mono") }));
+      txt(svg, ml + W / 2, 355, "SIMULATION YEAR  ·  FOOD RAIDS IN YR 75 & YR 89", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em" });
+    }
+
+    /* ---------- 05. BURNED LIBRARY ---------- */
+    function drawLibrary() {
+      const svg = clear("svg-library"); if (!svg) return;
+      const ink = C("--ink"), muted = C("--muted"), grid = C("--grid"), surf = C("--surface");
+      const blue = C("--accent"), ochre = C("--ochre"), red = C("--terracotta"), sage = C("--sage");
+      const belief = [[1, 70.8], [2, 44.7], [10, 34.6], [20, 29.2], [30, 29.1], [40, 29.9], [50, 30.6], [60, 31.5], [70, 26.6], [80, 26.7], [90, 26.2], [100, 25.3]];
+      const wall = [[1, 0.41], [2, 0.65], [10, 1.18], [20, 1.31], [30, 1.35], [40, 1.68], [50, 2.05], [60, 2.19], [70, 2.29], [80, 2.37], [90, 2.50], [100, 2.69]];
+
+      const ml = 54, W = 540, top = 48, h = 240;
+      const x = yr => ml + (yr / 100) * W;
+      const yB = v => top + h - (v / 82) * h;
+
+      el("rect", { x: x(2), y: top, width: x(25) - x(2), height: h, fill: C("--wash-danger") }, svg);
+      txt(svg, x(13.5), top + h - 10, "Archive burned", { "text-anchor": "middle", fill: red, "font-size": 9.5, "font-style": "italic", "font-family": C("--serif") });
+
+      [0, 20, 40, 60, 80].forEach(t => {
+        el("line", { x1: ml, x2: ml + W, y1: yB(t), y2: yB(t), stroke: t === 0 ? C("--rule") : grid, "stroke-width": 1 }, svg);
+        txt(svg, ml - 8, yB(t) + 3.5, String(t), { "text-anchor": "end", fill: muted, "font-size": 9.5, "font-family": C("--mono") });
+      });
+      el("line", { x1: x(2), x2: x(2), y1: top, y2: top + h, stroke: red, "stroke-width": 1.6, "stroke-dasharray": "4 3" }, svg);
+      txt(svg, x(2) + 5, top - 8, "Yr 2: Fire (−26 pts)", { fill: red, "font-size": 10, "font-style": "italic", "font-family": C("--serif") });
+      el("line", { x1: x(5), x2: x(5), y1: top + 16, y2: top + h, stroke: sage, "stroke-width": 1.1, "stroke-dasharray": "2 3" }, svg);
+      el("line", { x1: x(11), x2: x(11), y1: top + 16, y2: top + h, stroke: sage, "stroke-width": 1.1, "stroke-dasharray": "2 3" }, svg);
+      txtHalo(svg, x(11) + 6, top + 28, "Ingrid (Yr 5) & Willem (Yr 11) write songs", { fill: sage, "font-size": 10, "font-style": "italic", "font-family": C("--serif") });
+
+      el("path", { d: areaPath(belief, x, yB, 0), fill: blue, opacity: isDark() ? 0.12 : 0.08 }, svg);
+      el("path", { d: linePath(belief, x, yB), fill: "none", stroke: blue, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
+      belief.forEach(([yr, v]) => {
+        const d = el("circle", { cx: x(yr), cy: yB(v), r: 3, fill: surf, stroke: blue, "stroke-width": 1.6 }, svg);
+        const w = wall.find(p => p[0] === yr)[1];
+        bindTip(d, `<strong>Year ${yr} · Island mean</strong><br>Belief: <strong>${v.toFixed(1)}</strong> · Wall: <strong>${w.toFixed(2)} m</strong>`);
+      });
+
+      txt(svg, ml, 22, "ISLAND-WIDE MEAN BELIEF", { fill: ink, "font-size": 9.8, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em" });
+      [0, 20, 40, 60, 80, 100].forEach(yr => txt(svg, x(yr), top + h + 18, `Yr ${yr}`, { "text-anchor": "middle", fill: muted, "font-size": 9.5, "font-family": C("--mono") }));
+      txt(svg, ml + W / 2, 334, "SIMULATION YEAR  ·  REBUILT BY YR 30", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em" });
+
+      const rx = 640, rw = 212;
+      txt(svg, rx, 22, "YEAR-100 WALLS & FATE", { fill: ink, "font-size": 9.8, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em" });
+      [
+        { name: "Forest", wall: 3.90, pop: 237, ok: true, note: "Survived" },
+        { name: "River", wall: 3.90, pop: 360, ok: false, note: "Fell (song buffer)" },
+        { name: "Harbor", wall: 2.95, pop: 411, ok: true, note: "Survived" },
+        { name: "Hill", wall: 0.00, pop: 423, ok: false, note: "Hit first" },
+      ].forEach((v, i) => {
+        const cy = top + 18 + i * 59;
+        txt(svg, rx, cy, `${v.name} · ${v.pop}`, { fill: ink, "font-size": 11.2, "font-weight": 600 });
+        txt(svg, rx + rw, cy, `${v.wall.toFixed(2)} m`, { "text-anchor": "end", fill: v.ok ? sage : muted, "font-size": 10.5, "font-weight": 600, "font-family": C("--mono") });
+        el("rect", { x: rx, y: cy + 9, width: rw, height: 10, rx: 2, fill: grid }, svg);
+        if (v.wall > 0) el("rect", { x: rx, y: cy + 9, width: (v.wall / 4.0) * rw, height: 10, rx: 2, fill: v.ok ? sage : ochre }, svg);
+        el("line", { x1: rx + (1.5 / 4) * rw, x2: rx + (1.5 / 4) * rw, y1: cy + 6, y2: cy + 22, stroke: red, "stroke-width": 1.3, "stroke-dasharray": "2 2" }, svg);
+        txt(svg, rx, cy + 34, v.ok ? "✓ Survived (part of 680)" : `× ${v.note}`, { fill: v.ok ? sage : muted, "font-size": 9.8, "font-style": "italic", "font-family": C("--serif") });
+      });
+    }
+
+    /* ---------- 06. HIGHLIGHTS STRIP ---------- */
+    function drawHighlights() {
+      const svg = clear("svg-highlights"); if (!svg) return;
+      const ink = C("--ink"), muted = C("--muted"), grid = C("--grid");
+      const sage = C("--sage"), red = C("--terracotta"), pewter = C("--pewter");
+
+      const rows = [
+        ["Archive + Council + Raids", 94.2, +43.8, "Shared backup + regular meetups"],
+        ["Modern lifespans (80–90 yr)", 92.2, +41.8, "Original witnesses stay alive"],
+        ["Evacuate to 1 best fortress", 78.2, +27.8, "Abandon weak walls early"],
+        ["Central archive (no fire)", 72.4, +22.0, "One written library"],
+        ["Sacred taboo (functional)", 71.0, +20.6, "Duty beats fading belief"],
+        ["Archive with fire risk", 59.8, +9.4, "Single point of failure hurts"],
+        ["Stone walls (500 py cost)", 50.4, 0.0, "Too slow to finish in 100 yrs"],
+        ["Levee effect (complacency)", 43.0, -7.4, "Tall walls breed laziness"],
+        ["Taboo + cargo-cult drift", 38.2, -12.2, "Empty ceremony backfires"],
+        ["Telephone-game mutations", 35.0, -15.4, "Wrong specs / flee to coast"],
+        ["Singer loss (Henrich)", 34.6, -15.8, "Lose elders → song snaps"],
+        ["Forgetting 'how' to build", 31.0, -19.4, "Remember threat, lose craft"],
+        ["Echo chambers (Deffuant)", 28.8, -21.6, "Stubborn skeptic cliques"],
+        ["No songs at all (0 / 500)", 0.0, -50.4, "Complete extinction"],
+      ];
+
+      const ml = 218, mr = 24, mt = 28, rh = 25.5, W = 900 - ml - mr;
+      const x = d => ml + ((d + 78) / 146) * W;
+      const x0 = x(0);
+
+      [-60, -40, -20, 0, 20, 40].forEach(t => {
+        el("line", { x1: x(t), x2: x(t), y1: mt, y2: mt + rows.length * rh, stroke: grid, "stroke-width": 1 }, svg);
+        txt(svg, x(t), mt + rows.length * rh + 16, `${t > 0 ? "+" : ""}${t}`, { "text-anchor": "middle", fill: muted, "font-size": 9.5, "font-family": C("--mono") });
+      });
+
+      rows.forEach(([label, surv, diff, note], i) => {
+        const cy = mt + i * rh + rh / 2;
+        const col = diff > 0 ? sage : diff < 0 ? red : pewter;
+        if (i % 2 === 1) el("rect", { x: 10, y: cy - rh / 2, width: 880, height: rh, fill: C("--surface-2"), opacity: 0.5 }, svg);
+        txt(svg, ml - 12, cy + 3.5, label, { "text-anchor": "end", fill: C("--ink-2"), "font-size": 11.2, "font-weight": 500 });
+        const bar = el("rect", { x: diff >= 0 ? x0 : x(diff), y: cy - 5.5, width: Math.max(Math.abs(x(diff) - x0), diff === 0 ? 3 : 1), height: 11, rx: 1.5, fill: col, opacity: 0.92 }, svg);
+        bindTip(bar, `<strong>${label}</strong><br>Survival: <strong>${surv.toFixed(1)}%</strong> (${diff > 0 ? "+" : ""}${diff.toFixed(1)} pp)<br>${note}`);
+        const lbl = diff === 0 ? "0.0 pp (50.4%)" : `${diff > 0 ? "+" : ""}${diff.toFixed(1)} pp  (${surv.toFixed(1)}%)`;
+        txt(svg, diff >= 0 ? x(diff) + 7 : x(diff) - 7, cy + 3.5, lbl, { "text-anchor": diff >= 0 ? "start" : "end", fill: col, "font-size": 9.6, "font-weight": 600, "font-family": C("--mono") });
+      });
+
+      el("line", { x1: x0, x2: x0, y1: mt - 6, y2: mt + rows.length * rh, stroke: ink, "stroke-width": 1.4 }, svg);
+      txt(svg, x0, mt - 11, "BASELINE 50.4%", { "text-anchor": "middle", fill: ink, "font-size": 9, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em" });
+      txt(svg, ml + W / 2, 414, "SURVIVAL CHANGE VS. BASELINE (PERCENTAGE POINTS)", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.09em" });
+    }
+
+    /* ---------- 07. 300-YEAR MIRAGE ---------- */
+    let warningMode = "both";
+    function setWarningMode(m) {
+      warningMode = m;
+      ["both", "unb", "bnd"].forEach(k => document.getElementById("w-" + k).classList.toggle("active", (k === "both" && m === "both") || (k === "unb" && m === "unbounded") || (k === "bnd" && m === "bounded")));
+      drawWarning();
+    }
+    function drawWarning() {
+      const svg = clear("svg-warning"); if (!svg) return;
+      const ink = C("--ink"), muted = C("--muted"), grid = C("--grid"), surf = C("--surface");
+      const unb = {
+        taboo: [[10, 0], [25, 80], [50, 65.5], [75, 66.5], [100, 75.5], [150, 86], [200, 88], [300, 88]],
+        linear: [[10, 0], [25, 80], [50, 54.5], [75, 45], [100, 51.5], [150, 69], [200, 64.5], [300, 36.5]],
+        bayes: [[10, 0], [25, 7.5], [50, 14], [75, 27.5], [100, 48], [150, 74], [200, 85], [300, 95]],
+        biexp: [[10, 0], [25, 0], [50, 4.5], [75, 12], [100, 29], [150, 55], [200, 62], [300, 82]],
+      };
+      const bnd = {
+        taboo: [[10, 0], [25, 92], [50, 68], [75, 48], [100, 44], [150, 36], [200, 34], [300, 30]],
+        linear: [[10, 0], [25, 91.5], [50, 55.5], [75, 30], [100, 27.5], [150, 16], [200, 6.5], [300, 0]],
+        bayes: [[10, 0], [25, 15], [50, 15.5], [75, 22], [100, 27.5], [150, 26.5], [200, 20], [300, 12.5]],
+        biexp: [[10, 0], [25, 0], [50, 4], [75, 9.5], [100, 15], [150, 13], [200, 12.5], [300, 8]],
+      };
+      const creator = [[10, 0], [25, 36], [50, 52], [100, 49.6], [200, 62]];
+      const series = [
+        ["taboo", "Sacred taboo", C("--sage")],
+        ["linear", "Linear", ink],
+        ["bayes", "Bayesian", C("--terracotta")],
+        ["biexp", "Bi-exp (Candia)", C("--plum")],
+      ];
+
+      const panels = warningMode === "both"
+        ? [{ x0: 54, w: 372, title: "UNCAPPED GROWTH (MISLEADING)", data: unb, showCreator: true, note: "Pop hits 10.8k–13.2k vs. 10k zombies" },
+        { x0: 482, w: 372, title: "BOUNDED K = 2,500 (HONEST DECAY)", data: bnd, showCreator: false, note: "Yr 300: Taboo 30% · Linear 0%" }]
+        : warningMode === "unbounded"
+          ? [{ x0: 58, w: 790, title: "UNCAPPED POPULATION (POPULATION EXPLODES PAST 10K)", data: unb, showCreator: true, note: "Pop hits 10.8k–13.2k vs. 10k zombies" }]
+          : [{ x0: 58, w: 790, title: "BOUNDED CARRYING CAPACITY K = 2,500", data: bnd, showCreator: false, note: "Yr 300: Taboo 30% · Bayes 12.5% · Bi-exp 8% · Linear 0%" }];
+
+      const top = 44, h = 236;
+      panels.forEach(p => {
+        const x = yr => p.x0 + (yr / 300) * p.w;
+        const y = v => top + h - (v / 100) * h;
+        txt(svg, p.x0, 22, p.title, { fill: ink, "font-size": 9.8, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em" });
+        [0, 25, 50, 75, 100].forEach(t => {
+          el("line", { x1: p.x0, x2: p.x0 + p.w, y1: y(t), y2: y(t), stroke: t === 0 ? C("--rule") : grid, "stroke-width": 1 }, svg);
+          txt(svg, p.x0 - 8, y(t) + 3.5, `${t}%`, { "text-anchor": "end", fill: muted, "font-size": 9.5, "font-family": C("--mono") });
+        });
+        [10, 50, 100, 150, 200, 250, 300].forEach(yr => txt(svg, x(yr), top + h + 18, `${yr}`, { "text-anchor": "middle", fill: muted, "font-size": 9.5, "font-family": C("--mono") }));
+
+        series.forEach(([key, label, col]) => {
+          el("path", { d: linePath(p.data[key], x, y), fill: "none", stroke: col, "stroke-width": 2.2, "stroke-linejoin": "round" }, svg);
+          p.data[key].forEach(([yr, v]) => {
+            const d = el("circle", { cx: x(yr), cy: y(v), r: 3, fill: surf, stroke: col, "stroke-width": 1.6 }, svg);
+            bindTip(d, `<strong>${label} · Yr ${yr}</strong><br>Survival: <strong>${v.toFixed(1)}%</strong>`);
+          });
+        });
+
+        if (p.showCreator) {
+          el("path", { d: linePath(creator, x, y), fill: "none", stroke: muted, "stroke-width": 1.4, "stroke-dasharray": "2 4" }, svg);
+          creator.forEach(([yr, v]) => {
+            const d = el("circle", { cx: x(yr), cy: y(v), r: 4, fill: ink, stroke: surf, "stroke-width": 1.4 }, svg);
+            bindTip(d, `<strong>Creator video · Yr ${yr}</strong><br>Survival: <strong>${v.toFixed(1)}%</strong>`);
+          });
+        }
+
+        txtHalo(svg, p.x0 + p.w - 4, p.showCreator ? y(10) : y(84), p.note, { "text-anchor": "end", fill: ink, "font-size": 10.2, "font-style": "italic", "font-family": C("--serif") });
+      });
+      txt(svg, 455, 326, "WARNING HORIZON (YEARS)", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.1em" });
+    }
+
+    /* ---------- 08. 1,000-YEAR TOURNAMENT ---------- */
+    let tourMode = "all";
+    function setTourMode(m) {
+      tourMode = m;
+      ["all", "40", "100", "250"].forEach(k => document.getElementById("t-" + k).classList.toggle("active", k === m));
+      drawTournament();
+    }
+    function drawTournament() {
+      const svg = clear("svg-tournament"); if (!svg) return;
+      const ink = C("--ink"), muted = C("--muted"), grid = C("--grid");
+      const yrs = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+      const make = arr => arr.map((v, i) => [yrs[i], v]);
+
+      const data = {
+        "40": {
+          title: "T = 40 YR  ·  FREQUENT CRISES → MONOCULTURE",
+          hi: { ritual: [38, 49, 64, 74, 79, 80, 81, 81, 81, 81], stone: [17, 17, 16, 15, 13, 11, 11, 11, 11, 11], oral: [13, 15, 9, 4, 3, 3, 3, 4, 3, 3], archive: [13, 10, 6, 4, 3, 2, 2, 2, 2, 2], none: [10, 5, 3, 2, 1, 1, 1, 1, 1, 1], taboo: [6, 4, 2, 1, 1, 1, 1, 1, 1, 1] },
+          lo: { ritual: [38, 45, 49, 54, 62, 69, 70, 70, 70, 70], archive: [17, 18, 19, 18, 15, 13, 13, 13, 13, 13], stone: [17, 17, 17, 19, 16, 13, 13, 13, 13, 13], oral: [17, 17, 12, 8, 6, 4, 3, 3, 3, 3], taboo: [6, 3, 2, 0, 0, 0, 0, 0, 0, 0], none: [6, 1, 1, 1, 0, 0, 0, 0, 0, 0] }
+        },
+        "100": {
+          title: "T = 100 YR  ·  CENTENNIAL CRISES",
+          hi: { ritual: [20, 33, 54, 67, 69, 70, 70, 71, 71, 71], archive: [15, 16, 13, 13, 13, 12, 12, 12, 12, 12], oral: [18, 18, 12, 9, 9, 9, 8, 8, 8, 8], stone: [18, 17, 12, 6, 5, 5, 5, 5, 5, 5], none: [14, 9, 6, 5, 4, 4, 5, 5, 5, 5], taboo: [11, 7, 4, 1, 1, 1, 1, 1, 1, 1] },
+          lo: { ritual: [25, 37, 45, 57, 61, 63, 65, 66, 67, 69], oral: [20, 20, 18, 11, 10, 9, 9, 8, 8, 9], archive: [14, 12, 12, 11, 11, 11, 11, 11, 10, 9], stone: [17, 15, 13, 9, 8, 7, 6, 6, 6, 6], none: [13, 10, 8, 5, 5, 5, 5, 5, 5, 5], taboo: [11, 8, 5, 4, 4, 4, 4, 4, 4, 4] }
+        },
+        "250": {
+          title: "T = 250 YR  ·  RARE CRISES → DIVERSITY SURVIVES",
+          hi: { ritual: [18, 23, 25, 30, 31, 35, 35, 36, 36, 36], archive: [16, 15, 15, 17, 18, 21, 20, 20, 19, 20], stone: [17, 17, 17, 17, 16, 15, 15, 15, 15, 15], oral: [18, 21, 19, 17, 14, 12, 13, 13, 13, 13], none: [15, 13, 13, 12, 11, 10, 9, 9, 9, 9], taboo: [15, 13, 11, 10, 10, 8, 8, 8, 8, 8] },
+          lo: { ritual: [18, 23, 30, 34, 36, 40, 42, 43, 44, 45], oral: [18, 17, 17, 18, 17, 17, 17, 17, 16, 16], stone: [16, 15, 15, 14, 13, 12, 12, 12, 12, 12], archive: [16, 15, 14, 13, 13, 12, 12, 12, 11, 11], none: [15, 13, 13, 13, 12, 11, 10, 10, 10, 10], taboo: [14, 13, 10, 10, 10, 9, 9, 9, 9, 9] }
+        }
+      };
+      const colors = { ritual: C("--plum"), oral: C("--sage"), archive: C("--ochre"), stone: C("--accent"), taboo: C("--terracotta"), none: C("--pewter") };
+      const names = { ritual: "Annual ritual", oral: "Oral song", archive: "Written archive", stone: "Stone monument", taboo: "Sacred taboo", none: "No institution" };
+
+      const keys = tourMode === "all" ? ["40", "100", "250"] : [tourMode];
+      const gap = 30, ml = 48, mr = 20;
+      const pw = (880 - ml - mr - gap * (keys.length - 1)) / keys.length;
+      const top = 38, h = 218;
+
+      keys.forEach((k, idx) => {
+        const x0 = ml + idx * (pw + gap);
+        const x = yr => x0 + ((yr - 100) / 900) * pw;
+        const y = v => top + h - (v / 90) * h;
+
+        txt(svg, x0, 22, tourMode === "all" ? `T = ${k} YR` : data[k].title, { fill: ink, "font-size": 9.8, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.08em" });
+        el("line", { x1: x0, x2: x0 + pw, y1: 28, y2: 28, stroke: ink, "stroke-width": 1 }, svg);
+        [0, 20, 40, 60, 80].forEach(t => {
+          el("line", { x1: x0, x2: x0 + pw, y1: y(t), y2: y(t), stroke: t === 0 ? C("--rule") : grid, "stroke-width": 1 }, svg);
+          if (idx === 0) txt(svg, x0 - 7, y(t) + 3.5, `${t}%`, { "text-anchor": "end", fill: muted, "font-size": 9.5, "font-family": C("--mono") });
+        });
+        (tourMode === "all" ? [100, 400, 700, 1000] : [100, 250, 400, 550, 700, 850, 1000]).forEach(yr => {
+          txt(svg, x(yr), top + h + 17, String(yr), { "text-anchor": "middle", fill: muted, "font-size": 9.5, "font-family": C("--mono") });
+        });
+
+        Object.keys(colors).forEach(inst => {
+          [["hi", false], ["lo", true]].forEach(([reg, isDash]) => {
+            const pts = make(data[k][reg][inst]);
+            const p = el("path", { d: linePath(pts, x, y), fill: "none", stroke: colors[inst], "stroke-width": inst === "ritual" ? 2.6 : 1.45, "stroke-dasharray": isDash ? "4 3" : "none", opacity: inst === "ritual" ? 1 : 0.72 }, svg);
+            bindTip(p, `<strong>${names[inst]} (${reg === "hi" ? "High" : "Low"} instab.)</strong><br>T = ${k} yr · Yr 1000 share: <strong>${pts[pts.length - 1][1]}%</strong>`);
+          });
+        });
+      });
+      txt(svg, 455, 296, "YEAR", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.1em" });
+    }
+
+    /* ---------- 09. 5x5 BUDGET MAP ---------- */
+    let gridMode = "winner";
+    function setGridMode(m) {
+      gridMode = m;
+      ["winner", "margin", "deaths"].forEach(k => document.getElementById("g-" + k).classList.toggle("active", k === m));
+      drawGrid();
+    }
+    function lerpRGB(a, b, t) {
+      return `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`;
+    }
+    function drawGrid() {
+      const host = document.getElementById("grid-container"); if (!host) return;
+      const dark = isDark();
+      const Ts = ["25", "50", "100", "200", "400"];
+      const rows = [
+        ["1.00", "Chaos", [["ritual", 924, 158, 1.43, 847, "stone/written"], ["ritual", 974, 148, 0.80, 877, "stone/written"], ["ritual", 982, 149, 0.38, 911, "stone/written"], ["ritual", 992, 119, 0.21, 928, "balanced"], ["ritual", 980, 116, 0.14, 921, "balanced"]]],
+        ["0.75", "Rough", [["ritual", 926, 131, 1.44, 847, "stone/written"], ["ritual", 931, 109, 0.73, 896, "balanced"], ["ritual", 966, 107, 0.42, 903, "stone/written"], ["ritual", 996, 98, 0.19, 927, "balanced"], ["ritual", 997, 85, 0.10, 929, "balanced"]]],
+        ["0.50", "Medium", [["ritual", 930, 107, 1.41, 852, "balanced"], ["ritual", 936, 79, 0.76, 883, "stone/written"], ["ritual", 969, 62, 0.39, 917, "oral"], ["ritual", 981, 45, 0.20, 924, "balanced"], ["ritual", 983, 45, 0.12, 930, "balanced"]]],
+        ["0.25", "Mild", [["ritual", 895, 91, 1.48, 845, "stone/written"], ["ritual", 974, 107, 0.82, 892, "balanced"], ["ritual", 959, 30, 0.48, 909, "balanced"], ["ritual", 984, 32, 0.20, 929, "council"], ["ritual", 973, 14, 0.09, 922, "balanced"]]],
+        ["0.00", "Calm", [["ritual", 919, 85, 1.37, 858, "balanced"], ["ritual", 951, 38, 0.82, 872, "balanced"], ["ritual", 974, 28, 0.44, 911, "balanced"], ["ritual", 996, 21, 0.26, 921, "balanced"], ["defense", 981, 2, 0.26, 916, "none (979)"]]],
+      ];
+
+      const div = document.createElement("div");
+      div.className = "grid-5x5";
+      div.appendChild(document.createElement("div"));
+      Ts.forEach(t => {
+        const h = document.createElement("div");
+        h.className = "grid-col-hdr";
+        h.textContent = `T = ${t} yr`;
+        div.appendChild(h);
+      });
+
+      rows.forEach(([inst, tag, cells]) => {
+        const rh = document.createElement("div");
+        rh.className = "grid-row-hdr";
+        rh.innerHTML = `${inst}<span>${tag}</span>`;
+        div.appendChild(rh);
+
+        cells.forEach(([win, pop, margin, deaths, p10, runner], ci) => {
+          const c = document.createElement("div");
+          c.className = "cell";
+          if (gridMode === "winner") {
+            c.style.background = win === "ritual" ? (dark ? "#5f3f5d" : "#6f456d") : (dark ? "#8a5e1f" : "#a16c1e");
+            c.style.color = "#fafaf9";
+            c.innerHTML = `<div class="cw">${win}</div><div class="cm">${pop}</div><div class="cs">+${margin} vs #2</div>`;
+          } else if (gridMode === "margin") {
+            const t = Math.min(margin / 160, 1);
+            c.style.background = dark ? lerpRGB([28, 33, 38], [10, 165, 196], t) : lerpRGB([236, 238, 240], [2, 110, 168], t);
+            c.style.color = dark ? (t > 0.62 ? "#101111" : "#ececef") : (t > 0.50 ? "#fcfcfa" : "#18181b");
+            c.innerHTML = `<div class="cw">${win}</div><div class="cm">+${margin}</div><div class="cs">${runner}</div>`;
+          } else {
+            const t = Math.min(deaths / 1.5, 1);
+            c.style.background = dark ? lerpRGB([26, 56, 48], [186, 78, 66], t) : lerpRGB([224, 238, 233], [191, 63, 52], t);
+            c.style.color = dark ? "#ececef" : (t > 0.48 ? "#fcfcfa" : "#18181b");
+            c.innerHTML = `<div class="cw">deaths / kpy</div><div class="cm">${deaths.toFixed(2)}</div><div class="cs">p10 · ${p10}</div>`;
+          }
+          bindTip(c, `<strong>T = ${Ts[ci]} yr · Instability = ${inst}</strong><br>Winner: <strong>${win.toUpperCase()}</strong> (pop100 = ${pop})<br>Runner-up: ${runner} (+${margin})<br>Tail deaths: <strong>${deaths.toFixed(2)} / 1,000 py</strong> · p10 pop: ${p10}`);
+          div.appendChild(c);
+        });
+      });
+
+      host.innerHTML = "";
+      host.appendChild(div);
+    }
+
+    /* ---------- 10. SOBOL SOLO VS TEAMWORK ---------- */
+    function drawSobol() {
+      const svg = clear("svg-sobol"); if (!svg) return;
+      const ink = C("--ink"), muted = C("--muted"), grid = C("--grid");
+      const tot = C("--accent"), solo = C("--accent-soft");
+
+      const rows = [
+        ["Linear belief decay", 0.356, 0.114, 0.675, 0.097],
+        ["Zombie horde size", 0.098, 0.078, 0.388, 0.073],
+        ["Base food / farmer ★", -0.060, 0.056, 0.229, 0.052],
+        ["Song decay mult.", 0.015, 0.052, 0.207, 0.044],
+        ["Song forget prob / yr", 0.024, 0.052, 0.182, 0.050],
+        ["Warning horizon (yrs)", 0.021, 0.052, 0.181, 0.058],
+        ["Transmission fidelity", 0.005, 0.049, 0.173, 0.049],
+        ["Drought prob / yr", -0.014, 0.039, 0.134, 0.031],
+        ["Food spoilage rate", 0.008, 0.044, 0.132, 0.035],
+        ["Wall rot rate (m/yr)", 0.023, 0.037, 0.085, 0.026],
+      ];
+
+      const ml = 194, mr = 32, mt = 28, rh = 31, W = 890 - ml - mr;
+      const x = v => ml + ((v + 0.17) / 1.05) * W;
+      const x0 = x(0);
+
+      [-0.1, 0, 0.2, 0.4, 0.6, 0.8].forEach(t => {
+        el("line", { x1: x(t), x2: x(t), y1: mt, y2: mt + rows.length * rh, stroke: grid, "stroke-width": 1 }, svg);
+        txt(svg, x(t), mt + rows.length * rh + 17, t.toFixed(1), { "text-anchor": "middle", fill: muted, "font-size": 9.5, "font-family": C("--mono") });
+      });
+
+      rows.forEach(([name, s1, s1c, st, stc], i) => {
+        const cy = mt + i * rh + rh / 2;
+        const isFood = name.includes("★");
+        if (isFood) el("rect", { x: 8, y: cy - 15, width: 874, height: 30, fill: C("--wash-note") }, svg);
+        txt(svg, ml - 12, cy + 4, name, { "text-anchor": "end", fill: isFood ? tot : C("--ink-2"), "font-size": 11.4, "font-weight": isFood ? 600 : 500 });
+
+        const bT = el("rect", { x: x0, y: cy - 9.5, width: x(st) - x0, height: 8.5, rx: 1.5, fill: tot }, svg);
+        bindTip(bT, `<strong>${name}</strong><br>Total (incl. teamwork): <strong>${st.toFixed(3)} ± ${stc.toFixed(3)}</strong><br>Solo effect: <strong>${s1.toFixed(3)} ± ${s1c.toFixed(3)}</strong>`);
+
+        const bS = el("rect", { x: s1 >= 0 ? x0 : x(s1), y: cy + 1.5, width: Math.max(Math.abs(x(s1) - x0), 1), height: 8.5, rx: 1.5, fill: solo, opacity: 0.78 }, svg);
+        bindTip(bS, `<strong>${name}</strong><br>Solo effect: <strong>${s1.toFixed(3)} ± ${s1c.toFixed(3)}</strong><br>Total effect: <strong>${st.toFixed(3)} ± ${stc.toFixed(3)}</strong>`);
+
+        [[st, stc, cy - 5.2], [s1, s1c, cy + 5.8]].forEach(([val, ci, ly]) => {
+          el("line", { x1: x(val - ci), x2: x(val + ci), y1: ly, y2: ly, stroke: ink, "stroke-width": 1.1 }, svg);
+          [val - ci, val + ci].forEach(e => el("line", { x1: x(e), x2: x(e), y1: ly - 2.6, y2: ly + 2.6, stroke: ink, "stroke-width": 1.1 }, svg));
+        });
+
+        txt(svg, x(st + stc) + 8, cy - 1.5, st.toFixed(2), { fill: tot, "font-size": 9.8, "font-weight": 600, "font-family": C("--mono") });
+        if (isFood) txt(svg, x(st + stc) + 42, cy - 1.5, "← zero solo effect; all teamwork", { fill: tot, "font-size": 10.2, "font-style": "italic", "font-family": C("--serif") });
+      });
+
+      el("line", { x1: x0, x2: x0, y1: mt - 4, y2: mt + rows.length * rh, stroke: ink, "stroke-width": 1.4 }, svg);
+
+      el("rect", { x: 656, y: 288, width: 202, height: 50, rx: 4, fill: C("--surface"), stroke: C("--rule") }, svg);
+      el("rect", { x: 668, y: 299, width: 14, height: 8, rx: 1.5, fill: tot }, svg);
+      txt(svg, 689, 307, "Total (solo + teamwork)", { fill: ink, "font-size": 10.2, "font-weight": 500 });
+      el("rect", { x: 668, y: 317, width: 14, height: 8, rx: 1.5, fill: solo, opacity: 0.78 }, svg);
+      txt(svg, 689, 325, "Solo effect alone", { fill: ink, "font-size": 10.2, "font-weight": 500 });
+
+      txt(svg, ml + W / 2, 382, "SOBOL SENSITIVITY INDEX (SHARE OF SURVIVAL VARIANCE)", { "text-anchor": "middle", fill: ink, "font-size": 9.2, "font-weight": 600, "font-family": C("--mono"), "letter-spacing": "0.09em" });
+    }
+
+    /* ---------- SINGLE-FIGURE EMBED + PARENT THEME SYNC ---------- */
+    const FIG_PARAM = new URLSearchParams(location.search).get("fig");
+
+    if (FIG_PARAM) {
+      const target = document.getElementById("fig-" + FIG_PARAM);
+      if (target) {
+        document.querySelectorAll(".masthead, .toc, .fig").forEach(el => {
+          if (el !== target) el.style.display = "none";
+        });
+        const page = document.querySelector(".page");
+        page.style.padding = "0";
+        page.style.maxWidth = "100%";
+        target.style.margin = "0";
+        document.documentElement.style.background = "transparent";
+        document.body.style.background = "transparent";
+      }
+    }
+
+    function syncFromParent() {
+      try {
+        const pHtml = window.parent.document.documentElement;
+        const pBody = window.parent.document.body;
+        const dark =
+          pHtml.getAttribute("data-theme") === "dark" ||
+          pHtml.classList.contains("dark") ||
+          (pBody && (pBody.getAttribute("data-theme") === "dark" || pBody.classList.contains("dark")));
+        const html = document.documentElement;
+        html.setAttribute("data-theme", dark ? "dark" : "light");
+        html.classList.toggle("dark", dark);
+      } catch (_) {
+        /* cross-origin fallback: keep local toggle */
+      }
+    }
+
+    function sendHeight() {
+      if (!FIG_PARAM || window.parent === window) return;
+      const h = Math.ceil(document.body.scrollHeight);
+      window.parent.postMessage({ type: "zm-resize", fig: FIG_PARAM, height: h }, "*");
+    }
+
+    function renderAll() {
+      drawClock(); drawDiffusion(); drawCargo(); drawCivil(); drawLibrary();
+      drawHighlights(); drawWarning(); drawTournament(); drawGrid(); drawSobol();
+      sendHeight();
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = isDark() ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      html.classList.toggle("dark", next === "dark");
+      const btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = next === "dark" ? "☀ Light" : "☾ Dark";
+      renderAll();
+    }
+
+    // Auto-sync when your blog's own Dark/Light button is clicked
+    try {
+      if (window.parent && window.parent !== window) {
+        syncFromParent();
+        const obs = new MutationObserver(() => { syncFromParent(); renderAll(); });
+        obs.observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+        if (window.parent.document.body) {
+          obs.observe(window.parent.document.body, { attributes: true, attributeFilter: ["data-theme", "class"] });
+        }
+      }
+    } catch (_) { }
+
+    window.addEventListener("resize", sendHeight);
+    new MutationObserver(renderAll).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class"]
+    });
+
+    renderAll();
+
+    // Auto-redraws if your site's own theme switcher toggles `data-theme` or `.dark` on <html>
+    new MutationObserver(renderAll).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class"]
+    });
+
+    renderAll();
+  </script>
+</body>
+
+</html>
