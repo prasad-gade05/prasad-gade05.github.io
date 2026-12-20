@@ -135,4 +135,4 @@ Remember the warning in some way or other — either orally or via written recor
 
 Because knowing that a disaster is coming is not enough in the long term; actually remembering and taking it seriously is.
 
-> Inspired by [Zerry's Original simulation](). All of the simulations, results, and figures are available on [GitHub](https://github.com/prasad-gade05/zombie_simulator).
+> Inspired by [Zerry's Original simulation](https://www.youtube.com/watch?v=ZtyO4GhHOa0&t=2s). All of the simulations, results, and figures are available on [GitHub](https://github.com/prasad-gade05/zombie_simulator).
