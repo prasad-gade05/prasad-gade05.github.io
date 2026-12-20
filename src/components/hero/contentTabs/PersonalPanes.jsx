@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
+import { ErrorBoundary } from "../../common/ErrorBoundary";
 import { Gamepad2, Hammer, Headphones, Music, Pencil, Tv } from "lucide-react";
 import { FaSpotify } from "react-icons/fa";
 import { GiBookCover, GiCricketBat } from "react-icons/gi";
@@ -181,8 +182,10 @@ export const HobbiesPane = ({ isSplit, onOpenMinecraft, onOpenMovies, onStartDoo
 
 export const BlogsTabPane = () => (
   <motion.div key="blogs" className="tab-pane blogs-tab-pane" {...tabPaneMotionProps}>
-    <Suspense fallback={<div style={{ padding: "20px", color: "var(--text-muted)", fontSize: "13px" }}>Loading blogs...</div>}>
-      <BlogsPane />
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense fallback={<div style={{ padding: "20px", color: "var(--text-muted)", fontSize: "13px" }}>Loading blogs...</div>}>
+        <BlogsPane />
+      </Suspense>
+    </ErrorBoundary>
   </motion.div>
 );
