@@ -85,6 +85,22 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Embedded single-figure mode: hide scrollbars inside the iframe.
+       The parent blog page auto-resizes the iframe to fit the content,
+       so no scrolling should ever be needed. */
+    html.embed-mode,
+    html.embed-mode body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html.embed-mode::-webkit-scrollbar,
+    html.embed-mode body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     .page {
       max-width: 900px;
       margin: 0 auto;
@@ -259,6 +275,12 @@
     .svg-wrap {
       width: 100%;
       overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .svg-wrap::-webkit-scrollbar {
+      display: none;
     }
 
     svg {
@@ -1425,6 +1447,7 @@
         page.style.padding = "0";
         page.style.maxWidth = "100%";
         target.style.margin = "0";
+        document.documentElement.classList.add("embed-mode");
         document.documentElement.style.background = "transparent";
         document.body.style.background = "transparent";
       }
@@ -1495,6 +1518,20 @@
     });
 
     renderAll();
+
+    // In single-figure embed mode, keep the parent iframe sized to the
+    // figure even after web fonts swap in or the figure's own height
+    // changes (e.g. toggling a chart view) — this is what prevents the
+    // iframe from ever needing a scrollbar.
+    if (FIG_PARAM) {
+      const embedTarget = document.getElementById("fig-" + FIG_PARAM);
+      if (embedTarget && typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(sendHeight).observe(embedTarget);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderAll());
+      }
+    }
   </script>
 </body>
 

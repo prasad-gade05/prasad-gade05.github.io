@@ -273,6 +273,22 @@ A wins.
       progressBar.style.width = Math.min(progress, 100) + '%';
     }, { passive: true });
 
+    // Auto-size embedded chart iframes to their content height (the embed
+    // page posts a "zm-resize" message) so no inner scrollbar appears and
+    // nothing is clipped, whatever the viewport width.
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (!data || data.type !== 'zm-resize' || !data.fig || !Number.isFinite(data.height)) return;
+      document.querySelectorAll('iframe').forEach((frame) => {
+        if (event.source !== frame.contentWindow) return;
+        let fig = null;
+        try { fig = new URL(frame.src).searchParams.get('fig'); } catch (_) { return; }
+        if (fig === data.fig) {
+          frame.style.height = Math.ceil(data.height + 2) + 'px';
+        }
+      });
+    });
+
     (() => {
       const viewsEl = document.getElementById('blog-views');
       if (!viewsEl) return;

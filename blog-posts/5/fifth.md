@@ -26,7 +26,7 @@ Everyone gathered near the walls, looking over them at the ocean. Nothing — no
 
 Then the actual calendar hit 100 years, actual zombies walked out of the ocean, and their village vanished in **17 days**.
 
-<iframe src="/embeds/deep-time/charts.html?fig=clock" style="width:100%;height:595px;border:0;display:block;" loading="lazy" title="Clock-Error Tragedy"></iframe>
+<iframe src="/embeds/deep-time/charts.html?fig=clock" style="width:100%;height:595px;border:0;display:block;overflow:hidden;" loading="lazy" title="Clock-Error Tragedy"></iframe>
 
 ### Quite interesting, right? Now let me tell you _how did we get here_?
 
@@ -59,7 +59,7 @@ I was sure I had a bug, so I split sharing into pieces and ran the simulations a
 - **Song-only + allow stronger replacement:** **60.0%** (**+9.6 pp**)
 - **Intermarriage (move actual young adults):** **70.0%** (**+19.6 pp**)
 
-<iframe src="/embeds/deep-time/charts.html?fig=diffusion" style="width:100%;height:465px;border:0;display:block;" loading="lazy" title="Gossip vs. Intermarriage"></iframe>
+<iframe src="/embeds/deep-time/charts.html?fig=diffusion" style="width:100%;height:465px;border:0;display:block;overflow:hidden;" loading="lazy" title="Gossip vs. Intermarriage"></iframe>
 
 It was not a bug, but a lesson about **gossip**.
 
@@ -83,7 +83,7 @@ Until I turned on the **cargo-cult drift** — basically, over time, people slow
 
 In **seed 10**, Forest locked the taboo at Year 5; by Year 72, they had **100% compliance**. A villager named **Felix** had even written a song in Year 33. At Year 100, Forest looked undefeatable with a **3.9 m** tall wall, but **62%** of that work had been just ornamental, and Forest fell within **43 days**.
 
-<iframe src="/embeds/deep-time/charts.html?fig=cargo" style="width:100%;height:585px;border:0;display:block;" loading="lazy" title="Cargo-Cult Trap"></iframe>
+<iframe src="/embeds/deep-time/charts.html?fig=cargo" style="width:100%;height:760px;border:0;display:block;overflow:hidden;" loading="lazy" title="Cargo-Cult Trap"></iframe>
 
 #### 2. Diss track wars
 
@@ -91,7 +91,7 @@ What if people made counter-songs for the actual warning songs and started mocki
 
 In **seed 218**, **Felix** wrote a warning song in River in Year 1, and in Year 5 **Elin** wrote a diss track; these two dueled for **96 years**. River held out remarkably well — its wall stayed at **3.9 m** till Year 100, even while Harbour and River raided each other at Year 75 and 89. In **Year 88**, the last original Day 1 witness died, and **Josef** (in Harbour) and **Boris** (in River) revived the diss track. And its belief fell down from **62 to 48**. Result: River held out for **44 days** and then fell.
 
-<iframe src="/embeds/deep-time/charts.html?fig=civil" style="width:100%;height:515px;border:0;display:block;" loading="lazy" title="Civil War of Songs"></iframe>
+<iframe src="/embeds/deep-time/charts.html?fig=civil" style="width:100%;height:515px;border:0;display:block;overflow:hidden;" loading="lazy" title="Civil War of Songs"></iframe>
 
 #### 3. The burned library
 
@@ -101,11 +101,11 @@ With this, the survival rate jumped to **72.4%** (**+22.0 pp**). Pair it with an
 
 Add the risk of losing the library by fire or raids — that creates a central point of failure — and the rate dropped to **59.8%** (still better than baseline, as songs caught the fall). Look at **seed 262**: even though the library burned down in **Year 2** and the belief plunged down from **70.8 to 44.7**, songs from **Ingrid** (from River in Year 5) and **Willem** (from Forest in Year 11) saved them, and they had rebuilt the library too by Year 30 — which led to the survival of **680 people** at the end.
 
-<iframe src="/embeds/deep-time/charts.html?fig=library" style="width:100%;height:495px;border:0;display:block;" loading="lazy" title="Burned Library"></iframe>
+<iframe src="/embeds/deep-time/charts.html?fig=library" style="width:100%;height:495px;border:0;display:block;overflow:hidden;" loading="lazy" title="Burned Library"></iframe>
 
 ### Highlights from the simulations
 
-<iframe src="/embeds/deep-time/charts.html?fig=highlights" style="width:100%;height:555px;border:0;display:block;" loading="lazy" title="67-World Highlights"></iframe>
+<iframe src="/embeds/deep-time/charts.html?fig=highlights" style="width:100%;height:555px;border:0;display:block;overflow:hidden;" loading="lazy" title="67-World Highlights"></iframe>
 
 - **No songs at all:** **0.0%** (0/500 — zero chance of survival).
 - **Echo chambers** (only listen to people who already agree with you): **28.8%** (**−21.6 pp**) — stubborn skeptics slowly drag down the belief.
@@ -121,11 +121,11 @@ Add the risk of losing the library by fire or raids — that creates a central p
 
 After this, I took a different approach. I built a **24-village island**, capped the population to **3,000**, and ran the simulation for **1,000 years** with periodic recurring disasters striking roughly at **40, 100, or 250 years** (like floods, tsunamis, or plagues). Every village started with one of six habits: _none_, _oral song_, _sacred taboo_, _written archive_, _stone monument_, or an **annual ritual** (a yearly Remembrance Day bonfire or drill). Whenever a disaster hurt a village badly, it copied whatever habit worked best for its neighbors.
 
-<iframe src="/embeds/deep-time/charts.html?fig=tournament" style="width:100%;height:530px;border:0;display:block;" loading="lazy" title="1,000-Year Tournament"></iframe>
+<iframe src="/embeds/deep-time/charts.html?fig=tournament" style="width:100%;height:530px;border:0;display:block;overflow:hidden;" loading="lazy" title="1,000-Year Tournament"></iframe>
 
 Initially, annual rituals won every time. Then I added that starving villages skip the festival during droughts, and long stretches of peace slowly turn it into a stale holiday. Even then, rituals won **24/25 worlds** in a **5×5 strategy game** — the only exception being the calmest world imaginable.
 
-<iframe src="/embeds/deep-time/charts.html?fig=grid" style="width:100%;height:595px;border:0;display:block;" loading="lazy" title="5x5 Strategy Map"></iframe>
+<iframe src="/embeds/deep-time/charts.html?fig=grid" style="width:100%;height:660px;border:0;display:block;overflow:hidden;" loading="lazy" title="5x5 Strategy Map"></iframe>
 
 ### The secret to surviving
 
