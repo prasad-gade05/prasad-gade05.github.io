@@ -34,7 +34,9 @@ const BlogCard = ({ blog }) => {
   const handleCardClick = () => {
     // Stamp ?tab=blogs on current history entry so browser back returns to blogs tab
     window.history.replaceState({}, '', '/?tab=blogs');
-    window.location.href = `https://prasadgade.dev${blog.url}`;
+    // Relative URL: navigates on the current origin (localhost in dev,
+    // prasadgade.dev in production) instead of always going to production.
+    window.location.href = blog.url;
   };
 
   const handleCardKeyDown = (event) => {
