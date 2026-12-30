@@ -1648,7 +1648,8 @@
                     const dec = parseInt(node.dataset.dec || "0", 10);
                     const commas = node.dataset.commas === "1";
                     const dur = 680;
-                    const t0 = performance.now();
+                    let t0 = null;
+
                     const fmt = (val) => {
                         const s = dec > 0 ? val.toFixed(dec) : String(Math.round(val));
                         if (!commas) return s;
@@ -1656,10 +1657,15 @@
                         parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
                         return parts.join(".");
                     };
+
+                    node.textContent = `${prefix}${fmt(0)}${suffix}`;
+
                     function step(now) {
-                        const p = Math.min(1, (now - t0) / dur);
+                        if (!node.isConnected) return; // stop if user switched tabs mid-animation
+                        if (t0 === null) t0 = now;     // use rAF's own clock, never performance.now()
+                        const p = Math.max(0, Math.min(1, (now - t0) / dur));
                         const eased = 1 - Math.pow(1 - p, 3);
-                        node.textContent = `${prefix}${fmt(target * eased)}${suffix}`;
+                        node.textContent = `${prefix}${fmt(p >= 1 ? target : target * eased)}${suffix}`;
                         if (p < 1) requestAnimationFrame(step);
                     }
                     requestAnimationFrame(step);
