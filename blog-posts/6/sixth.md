@@ -84,4 +84,4 @@ Although not an analysis app, Phonebox is an open-source project which lets you 
 
 ## Why charts matter
 
-And finally, all of the analytics: just looking at charts and visuals simplify the data and tell a story which a thousand words couldn't tell gives a _different level of joy_. Take [my last blog](/blogs/how-civilizations-forget-things-they-never-stopped-repeating) for instance, the civilizations simulation — all of the interactive charts in the blog really connect the whole story together, and the interactive bits give readers reason to stay on the site longer.
+And finally, all of the analytics: just looking at charts and visuals simplify the data and tell a story which a thousand words couldn't tell gives a _different level of joy_. Take [my last blog](https://prasadgade.dev/blogs/how-civilizations-forget-things-they-never-stopped-repeating/) for instance, the civilizations simulation — all of the interactive charts in the blog really connect the whole story together, and the interactive bits give readers reason to stay on the site longer.

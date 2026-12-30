@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everything I Track (and the Stack Behind It) — Prasad Gade</title>
+
+  <!-- SEO -->
+  <meta name="description" content="In our day-to-day life, we knowingly or unknowingly create terabytes or even petabytes of data points. I just love recording, visualizing, and analyzing them. This is a showcase of all such..." />
+  <meta name="author" content="Prasad Gade" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://prasadgade.dev/blogs/everything-i-track-and-the-stack-behind-it/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://prasadgade.dev/blogs/everything-i-track-and-the-stack-behind-it/" />
+  <meta property="og:title" content="Everything I Track (and the Stack Behind It) — Prasad Gade" />
+  <meta property="og:description" content="In our day-to-day life, we knowingly or unknowingly create terabytes or even petabytes of data points. I just love recording, visualizing, and analyzing them. This is a showcase of all such analytics, tech scripts, and caveats that I use. If you know me, you are already aware that I am always glued to my computer screen, and if you know me a bit better, you..." />
+  <meta property="og:image" content="https://prasadgade.dev/blogs/assets/everything-i-track-(and-the-stack-behind-it).png" />
+  <meta property="og:site_name" content="Prasad Gade — Blog" />
+  <meta property="article:author" content="Prasad Gade" />
+  <meta property="article:published_time" content="2026-12-31" />
+  <meta property="article:section" content="Technical" />
+  <meta property="article:tag" content="Technical" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@prasad_gade05" />
+  <meta name="twitter:creator" content="@prasad_gade05" />
+  <meta name="twitter:title" content="Everything I Track (and the Stack Behind It) — Prasad Gade" />
+  <meta name="twitter:description" content="In our day-to-day life, we knowingly or unknowingly create terabytes or even petabytes of data points. I just love recording, visualizing, and analyzing them. This is a showcase of all such analytics, tech scripts, and caveats that I use. If you know me, you are already aware that I am always glued to my computer screen, and if you know me a bit better, you..." />
+  <meta name="twitter:image" content="https://prasadgade.dev/blogs/assets/everything-i-track-(and-the-stack-behind-it).png" />
+
+  <!-- RSS Feed -->
+  <link rel="alternate" type="application/rss+xml" title="Prasad Gade — Blog RSS" href="https://prasadgade.dev/blogs/rss.xml" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" as="image" href="/blogs/assets/everything-i-track-(and-the-stack-behind-it).png" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+  <script>
+    (function() {
+      var portfolioTheme = null;
+      var blogTheme = null;
+      try {
+        portfolioTheme = localStorage.getItem('portfolio-theme');
+        blogTheme = localStorage.getItem('blog-theme');
+      } catch (_) {}
+
+      var theme = null;
+      if (portfolioTheme) {
+        theme = portfolioTheme === 'light' || portfolioTheme === 'arcade-light' ? 'light' : 'dark';
+      }
+      if (!theme) theme = blogTheme;
+      if (theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+    })();
+  </script>
+  <script>(() => {
+    const schedule = (callback) => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(callback, { timeout: 2000 });
+        return;
+      }
+
+      window.setTimeout(callback, 1200);
+    };
+
+    const appendScript = (attributes) => {
+      const script = document.createElement('script');
+      Object.entries(attributes).forEach(([key, value]) => {
+        if (value === true) {
+          script.setAttribute(key, '');
+          return;
+        }
+
+        script.setAttribute(key, value);
+      });
+      document.head.appendChild(script);
+    };
+
+    schedule(() => {
+      appendScript({
+        async: true,
+        src: 'https://www.googletagmanager.com/gtag/js?id=G-382G6DQ243',
+      });
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-382G6DQ243');
+
+      appendScript({
+        async: true,
+        'data-goatcounter': 'https://prasadgade05.goatcounter.com/count',
+        src: '//gc.zgo.at/count.js',
+      });
+    });
+  })();</script>
+  <link rel="stylesheet" href="/blogs/blog.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Everything I Track (and the Stack Behind It)",
+  "image": "https://prasadgade.dev/blogs/assets/everything-i-track-(and-the-stack-behind-it).png",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "author": {
+    "@type": "Person",
+    "name": "Prasad Gade",
+    "url": "https://prasadgade.dev"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Prasad Gade",
+    "url": "https://prasadgade.dev"
+  },
+  "description": "In our day-to-day life, we knowingly or unknowingly create terabytes or even petabytes of data points. I just love recording, visualizing, and analyzing them. This is a showcase of all such analytics, tech scripts, and caveats that I use. If you know me, you are already aware that I am always glued to my computer screen, and if you know me a bit better, you...",
+  "url": "https://prasadgade.dev/blogs/everything-i-track-and-the-stack-behind-it/",
+  "keywords": [
+    "Technical",
+    "Blog"
+  ],
+  "wordCount": 1045,
+  "timeRequired": "PT5M"
+}
+  </script>
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <nav class="blog-nav" aria-label="Blog navigation">
+    <a href="https://prasadgade.dev/?tab=blogs" class="nav-logo" id="all-blogs-link">← All Blogs</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle theme">☀ Light</button>
+      <button class="share-btn" onclick="sharePost()" id="share-btn" aria-label="Share this post">⇪ Share</button>
+    </div>
+  </nav>
+
+  <main>
+    <article>
+      <header class="blog-header">
+        <div class="blog-categories">
+          <span class="category-tag">Technical</span>
+        </div>
+        <h1 class="blog-title">Everything I Track (and the Stack Behind It)</h1>
+        <div class="blog-meta">
+          <span class="author">Prasad Gade</span>
+          <span class="separator">·</span>
+          <time datetime="2026-12-31">December 31, 2026</time>
+          <span class="separator">·</span>
+          <span>5 min read</span>
+          <span class="separator">·</span>
+          <span id="blog-views" class="blog-views" hidden></span>
+        </div>
+        <div class="blog-thumbnail">
+          <img
+            src="/blogs/assets/everything-i-track-(and-the-stack-behind-it).png"
+            alt="Everything I Track (and the Stack Behind It) thumbnail"
+            width="1376"
+            height="768"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </header>
+
+      <div class="blog-content">
+<p><em>In our day-to-day life, we knowingly or unknowingly create terabytes or even petabytes of data points. I just love recording, visualizing, and analyzing them. This is a showcase of all such analytics, tech scripts, and caveats that I use.</em></p>
+<hr>
+<p>If you know me, you are already aware that I am always glued to my computer screen, and if you know me a bit better, you know that my niche professionally is digging through data and analyzing it. And it&#39;s not that I enjoy working with data because I chose it professionally or because I studied it academically; instead, an inclination to data led to these choices academically. Just looking at millions of data points that I generated every day — it just gives a sense of satisfaction and fulfillment, like just looking at it, and since I know the story behind it, that makes it more interesting to look at. For instance, looking at my screentime and seeing how there&#39;s no activity when I sleep as my laptop was off. Sounds simple, but it gives massive gratification when you actually look at the <strong>patterns over months</strong>. Looking at screen time spike up during exam season lol. My site getting increased traffic after I add something new or post a new blog. Looking at all of these data points and how they connect to each other and how they form a pattern gives a <em>different level of joy</em>.</p>
+<p>Having these data points comes with the actual work that you have to put behind in order to capture, store, and analyze. Thanks to some very hardworking open-source developers, many of the capturing and analyzing tools that I use are already available; some with specific requirements, not so much — that is where I, along with my fleet of AI agents, write scripts, dashboards, and sometimes even full-fledged apps to get the work done.</p>
+<p>Let me take you through all of them:</p>
+<h2>Open-source tools I use</h2>
+<h3><a href="https://github.com/ActivityWatch">ActivityWatch</a></h3>
+<p>By far one of my most favourite, and the one where I have spent quite a lot of time creating perfect categories, colors, etc.</p>
+<p>Open-source app for your PC which tracks your PC screentime, and not just that — it also tracks the apps you used, app titles, domains on the browser that you surfed, etc. It has a fully customizable category creator which allows you to set your own rules and categories for apps using <strong>regular expressions</strong>. Seeing where your entire day was spent on your laptop, or seeing what you did the entire month, really puts things into perspective.</p>
+<iframe src="/embeds/personal-analytics-stack/charts.html?fig=activity" style="width:100%;height:640px;border:0;display:block;overflow:hidden;" loading="lazy" title="ActivityWatch 2026 Breakdown"></iframe><h3>Google Analytics and <a href="https://github.com/arp242/goatcounter">GoatCounter</a></h3>
+<p>Both of these are used to track viewer traffic on websites; I use them on my portfolio site as well as all of my blog pages. It gives detailed diagnostics like traffic origin, user demographics such as country, browser, language, device used, etc. Really useful in knowing how much traffic your sites are driving.</p>
+<iframe src="/embeds/personal-analytics-stack/charts.html?fig=web" style="width:100%;height:620px;border:0;display:block;overflow:hidden;" loading="lazy" title="Website Traffic: GoatCounter and Google Analytics"></iframe><h3><a href="https://github.com/junhoyeo/tokscale">Tokscale</a></h3>
+<p>Yet another open-source tool that tracks your entire AI token usage across your desktop and gives detailed diagnostics. This one helps me compare my usage and decide which models to pay for based on my usage, model latency, etc. At a point, I was so obsessed with Tokscale that I created my own dashboard to see additional trends, patterns, and insights. As Tokscale allows you to export all the data as JSON, I simply export it and have created a single-page HTML app which takes this file and generates visuals. Some additional visuals that I have added are: <strong>free vs. paid model comparison</strong>, <strong>model family-wise diagnostics</strong>, <strong>models with best cache rates and least latency</strong>, just to name a few.</p>
+<iframe src="/embeds/personal-analytics-stack/charts.html?fig=tokscale" style="width:100%;height:730px;border:0;display:block;overflow:hidden;" loading="lazy" title="Tokscale AI Usage Diagnostics"></iframe><h3><a href="https://github.com/zhongyang219/TrafficMonitor">TrafficMonitor</a></h3>
+<p>This is a simple, small utility which lives on your desktop taskbar, shows live metrics such as CPU, memory usage, etc., and stores your daily internet traffic. This one also puts how much internet usage I have into perspective.</p>
+<iframe src="/embeds/personal-analytics-stack/charts.html?fig=traffic" style="width:100%;height:600px;border:0;display:block;overflow:hidden;" loading="lazy" title="TrafficMonitor Historical Internet Traffic"></iframe><h2>Apps I built</h2>
+<p>Then come apps which I have created using my AI agents, <em>obviously</em>.</p>
+<h3>Travel Analytics</h3>
+<p>Since I frequently travel between <strong>Mumbai and Nashik</strong>, I have created this app which ingests individual trips along with details such as timings, costs, etc., and creates a detailed dashboard. You won&#39;t believe how much this has helped me plan my commutes based on previous history.</p>
+<iframe src="/embeds/personal-analytics-stack/charts.html?fig=travel" style="width:100%;height:610px;border:0;display:block;overflow:hidden;" loading="lazy" title="Mumbai to Nashik Travel Analytics"></iframe><h3>Expense Tracker</h3>
+<p>Now living away from home comes with a cost — and I mean it <em>literally</em>!! You see your UPI account get drained more than you expect. To see how much I spend and where, I created this desktop app which gives in-depth diagnostics for spending. Helps maintain discipline in spending as well.</p>
+<iframe src="/embeds/personal-analytics-stack/charts.html?fig=expense" style="width:100%;height:600px;border:0;display:block;overflow:hidden;" loading="lazy" title="Expense Tracker Spending Breakdown"></iframe><h3>Finance Portfolio</h3>
+<p>Tracks all of my investments, fetches live interest rates in the markets, live share prices, and shows me my entire financial portfolio in one consolidated place, up-to-date and interactive.</p>
+<h3><a href="https://github.com/prasad-gade05/Habit-Tracker">Habit Tracker</a>, <a href="https://github.com/prasad-gade05/attendance">Attendance Tracker</a>, and <a href="https://github.com/prasad-gade05/nutrition_tracker">Nutrition Tracker</a></h3>
+<p>Each built because no app was available for my specific requirements. Best part of building my own apps is that <strong>I own my data</strong>. Habit tracker built to track everyday habits and see how consistent I am, attendance tracker to calculate how many lectures I can bunk in the future to maintain minimum attendance criteria, and nutrition tracker to track nutrients in each of my meals.</p>
+<h3>Everyday App &amp; Sleep Tracker</h3>
+<p><strong>Everyday app:</strong> A consolidated app that incorporates the habit tracker, mood tracker — basically an app which lets you log your every day and rate how it went, basically a little everyday log. <strong>Sleep tracker:</strong> a simple app that tracks my sleep.</p>
+<iframe src="/embeds/personal-analytics-stack/charts.html?fig=everyday" style="width:100%;height:630px;border:0;display:block;overflow:hidden;" loading="lazy" title="Everyday Mood Calendar and Sleep Length"></iframe><h3><a href="https://github.com/ersinkoc/phonebox">Phonebox</a></h3>
+<p>Although not an analysis app, Phonebox is an open-source project which lets you turn your old Android phone into a live dashboard showcasing live metrics from your desktop. I incorporated several of my analytics into this as well, such as Tokscale, expense tracker, screentime via ActivityWatch, and travel analytics. Hooking outputs of one app to another also has its own fun.</p>
+<iframe src="/embeds/personal-analytics-stack/charts.html?fig=phonebox" style="width:100%;height:540px;border:0;display:block;overflow:hidden;" loading="lazy" title="Phonebox Live Telemetry Architecture"></iframe><h2>Why charts matter</h2>
+<p>And finally, all of the analytics: just looking at charts and visuals simplify the data and tell a story which a thousand words couldn&#39;t tell gives a <em>different level of joy</em>. Take <a href="/blogs/how-civilizations-forget-things-they-never-stopped-repeating">my last blog</a> for instance, the civilizations simulation — all of the interactive charts in the blog really connect the whole story together, and the interactive bits give readers reason to stay on the site longer.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="blog-footer">
+    <p class="human-written-note">All written content is 100% human written · Thumbnail generated by AI</p>
+    <div class="footer-links">
+      <a href="https://prasadgade.dev" rel="noopener noreferrer">Portfolio</a>
+      <a href="https://prasadgade.dev/?tab=blogs" rel="noopener noreferrer" id="footer-all-blogs-link">All Blogs</a>
+      <a href="https://github.com/prasad-gade05" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:prasadgade4405@gmail.com">Mail</a>
+    </div>
+  </footer>
+
+  <script>
+    const progressBar = document.getElementById('reading-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(progress, 100) + '%';
+    }, { passive: true });
+
+    // Auto-size embedded chart iframes to their content height (the embed
+    // page posts a "zm-resize" message) so no inner scrollbar appears and
+    // nothing is clipped, whatever the viewport width.
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (!data || data.type !== 'zm-resize' || !data.fig || !Number.isFinite(data.height)) return;
+      document.querySelectorAll('iframe').forEach((frame) => {
+        if (event.source !== frame.contentWindow) return;
+        let fig = null;
+        try { fig = new URL(frame.src).searchParams.get('fig'); } catch (_) { return; }
+        if (fig === data.fig) {
+          frame.style.height = Math.ceil(data.height + 2) + 'px';
+        }
+      });
+    });
+
+    (() => {
+      const viewsEl = document.getElementById('blog-views');
+      if (!viewsEl) return;
+      fetch('https://prasadgade05.goatcounter.com/counter/' + encodeURIComponent(location.pathname) + '.json')
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => {
+          if (data && typeof data.count === 'string' && data.count) {
+            viewsEl.textContent = data.count + ' views';
+            viewsEl.hidden = false;
+          }
+        })
+        .catch(() => {});
+    })();
+
+    const THEME_KEY = 'blog-theme';
+    const PORTFOLIO_THEME_KEY = 'portfolio-theme';
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('theme-btn');
+    const allBlogsLinks = [
+      document.getElementById('all-blogs-link'),
+      document.getElementById('footer-all-blogs-link'),
+    ].filter(Boolean);
+    let portfolioTheme = null;
+
+    const resolvePortfolioTheme = (theme) => {
+      if (portfolioTheme === 'arcade-dark' || portfolioTheme === 'arcade-light') {
+        return theme === 'light' ? 'arcade-light' : 'arcade-dark';
+      }
+      return theme;
+    };
+
+    const syncAllBlogsLinks = () => {
+      const href = 'https://prasadgade.dev/?tab=blogs&theme=' + encodeURIComponent(portfolioTheme || 'dark');
+      allBlogsLinks.forEach((link) => {
+        link.href = href;
+      });
+    };
+
+    const applyTheme = (theme) => {
+      html.setAttribute('data-theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
+      portfolioTheme = resolvePortfolioTheme(theme);
+      syncAllBlogsLinks();
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+        localStorage.setItem(PORTFOLIO_THEME_KEY, portfolioTheme);
+      } catch (_) {}
+    };
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+    })();
+    portfolioTheme = (() => {
+      try { return localStorage.getItem(PORTFOLIO_THEME_KEY); } catch (_) { return null; }
+    })();
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme((portfolioTheme === 'light' || portfolioTheme === 'arcade-light' ? 'light' : portfolioTheme ? 'dark' : null) || savedTheme || (systemDark ? 'dark' : 'light'));
+
+    const toggleTheme = () => {
+      const current = html.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    };
+
+    const shareBtn = document.getElementById('share-btn');
+    const sharePost = () => {
+      const url = 'https://prasadgade.dev/blogs/everything-i-track-and-the-stack-behind-it/';
+      navigator.clipboard.writeText(url).then(() => {
+        shareBtn.textContent = '✓ Copied!';
+        shareBtn.classList.add('copied');
+        setTimeout(() => {
+          shareBtn.textContent = '⇪ Share';
+          shareBtn.classList.remove('copied');
+        }, 2200);
+      }).catch(() => {
+        const el = document.createElement('textarea');
+        el.value = url;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        shareBtn.textContent = '✓ Copied!';
+        setTimeout(() => { shareBtn.textContent = '⇪ Share'; }, 2200);
+      });
+    };
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderBlogMath()"></script>
+  <script>
+    function renderBlogMath() {
+      if (typeof renderMathInElement === 'undefined') return;
+      renderMathInElement(document.querySelector('.blog-content') || document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false,
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option']
+      });
+    }
+  </script>
+</body>
+</html>
