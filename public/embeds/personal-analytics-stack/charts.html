@@ -1,0 +1,3554 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Personal Analytics Stack — Interactive Figures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --anim-scale: 1.75;
+
+            --bg: #fcfcfa;
+            --surface: #f6f6f7;
+            --surface-2: #eeeeef;
+            --callout-bg: #eef7fc;
+            --ink: #18181b;
+            --ink-2: #3f3f46;
+            --muted: #71717a;
+            --rule: #e4e4e7;
+            --grid: #e8e8eb;
+
+            --accent: #0284c7;
+            --accent-soft: #63a9cc;
+            --terracotta: #bf3f34;
+            --terracotta-soft: #d97a70;
+            --sage: #1f7a68;
+            --ochre: #a8711e;
+            --plum: #6f456d;
+            --pewter: #71717a;
+
+            --wash-amber: rgba(168, 113, 30, 0.085);
+            --wash-danger: rgba(191, 63, 52, 0.075);
+            --wash-note: rgba(2, 132, 199, 0.085);
+
+            /* Mood sequential ramp (light) */
+            --mood-0: #e5b8b0;
+            --mood-1: #efe7c8;
+            --mood-2: #c9dfd6;
+            --mood-3: #6fb29f;
+            --mood-4: #1f7a68;
+            --mood-0-ink: #4a1e18;
+            --mood-1-ink: #473c1a;
+            --mood-2-ink: #1c3d34;
+            --mood-3-ink: #102a23;
+            --mood-4-ink: #fcfcfa;
+
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --serif: "Newsreader", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+            --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        [data-theme="dark"],
+        html.dark {
+            --bg: #101111;
+            --surface: #141719;
+            --surface-2: #1c2023;
+            --callout-bg: #0c1b20;
+            --ink: #ececef;
+            --ink-2: #c4c4ca;
+            --muted: #8a8a92;
+            --rule: #25282c;
+            --grid: #202327;
+
+            --accent: #00c4e8;
+            --accent-soft: #5ea6b8;
+            --terracotta: #e06a5c;
+            --terracotta-soft: #c9867d;
+            --sage: #45b598;
+            --ochre: #d8a449;
+            --plum: #c38bbf;
+            --pewter: #8c8c94;
+
+            --wash-amber: rgba(216, 164, 73, 0.085);
+            --wash-danger: rgba(224, 106, 92, 0.095);
+            --wash-note: rgba(0, 196, 232, 0.09);
+
+            /* Mood sequential ramp (dark) */
+            --mood-0: #6b3b34;
+            --mood-1: #5a4c2a;
+            --mood-2: #244740;
+            --mood-3: #2d7d69;
+            --mood-4: #45b598;
+            --mood-0-ink: #f6e6e3;
+            --mood-1-ink: #f3ead3;
+            --mood-2-ink: #dcece7;
+            --mood-3-ink: #f2fbf8;
+            --mood-4-ink: #0d1d19;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            transition: background-color 220ms ease, color 220ms ease;
+        }
+
+        html.embed-mode,
+        html.embed-mode body {
+            background: transparent;
+            overflow: hidden;
+            scrollbar-width: none;
+        }
+
+        html.embed-mode::-webkit-scrollbar,
+        html.embed-mode body::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        .page {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 24px 72px;
+        }
+
+        html.embed-mode .page {
+            max-width: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Standalone masthead & TOC */
+        .masthead {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 20px;
+        }
+
+        .masthead-kicker {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .masthead h1 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            margin: 0 0 8px;
+        }
+
+        .masthead p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--ink-2);
+            max-width: 60ch;
+        }
+
+        .theme-btn {
+            flex-shrink: 0;
+            border: 1px solid var(--rule);
+            background: var(--surface);
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            padding: 7px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: border-color 180ms ease, background-color 180ms ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--ink-2);
+        }
+
+        .toc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            margin-bottom: 32px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .toc a {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 160ms ease;
+        }
+
+        .toc a:hover {
+            color: var(--accent);
+        }
+
+        .toc a b {
+            color: var(--ink);
+            font-weight: 500;
+            margin-right: 4px;
+        }
+
+        html.embed-mode .masthead,
+        html.embed-mode .toc {
+            display: none !important;
+        }
+
+        /* Editorial figure card */
+        .fig {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 22px 24px 18px;
+            margin: 0 0 28px;
+            transition: background-color 220ms ease, border-color 220ms ease;
+        }
+
+        .fig::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--ink);
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform calc(560ms * var(--anim-scale)) var(--ease);
+        }
+
+        .fig.is-visible::before {
+            transform: scaleX(1);
+        }
+
+        .fig.fast-anim {
+            --anim-scale: 1.0;
+        }
+
+        .fig.instant,
+        .fig.instant::before,
+        .fig.instant * {
+            transition: none !important;
+            animation: none !important;
+        }
+
+        .fig-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .fig-head>div:first-child {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .kicker-line {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin: 0 0 5px;
+            line-height: 1.3;
+        }
+
+        .fig h2 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 1.42rem;
+            line-height: 1.18;
+            letter-spacing: -0.015em;
+            color: var(--ink);
+            margin: 0 0 5px;
+        }
+
+        .sub {
+            margin: 0;
+            font-size: 0.87rem;
+            line-height: 1.45;
+            color: var(--ink-2);
+            max-width: 66ch;
+        }
+
+        /* Segmented control */
+        .seg {
+            display: inline-flex;
+            flex-shrink: 0;
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            background: var(--bg);
+            padding: 2px;
+            gap: 2px;
+            align-self: flex-start;
+        }
+
+        .seg button {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.69rem;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .seg button:hover {
+            color: var(--ink);
+        }
+
+        .seg button.active {
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        /* Hairline Economist-style KPI strip */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 0 0 18px;
+        }
+
+        .kpi {
+            border-top: 2px solid var(--rule);
+            padding: 8px 0 2px;
+            opacity: 0;
+            transform: translateY(6px);
+            transition:
+                opacity calc(380ms * var(--anim-scale)) var(--ease) calc(var(--delay, 0ms) * var(--anim-scale)),
+                transform calc(380ms * var(--anim-scale)) var(--ease) calc(var(--delay, 0ms) * var(--anim-scale));
+        }
+
+        .kpi.accent {
+            border-top-color: var(--accent);
+        }
+
+        .kpi.sage {
+            border-top-color: var(--sage);
+        }
+
+        .kpi.terracotta {
+            border-top-color: var(--terracotta);
+        }
+
+        .kpi.ochre {
+            border-top-color: var(--ochre);
+        }
+
+        .fig.is-visible .kpi {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .kpi-label {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 3px;
+        }
+
+        .kpi-val {
+            font-family: var(--serif);
+            font-size: 1.55rem;
+            font-weight: 500;
+            line-height: 1.1;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kpi-note {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        /* Thin stacked mix bar (Tokscale) */
+        .mix-wrap {
+            margin: 0 0 18px;
+        }
+
+        .mix-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .mix-bar {
+            display: flex;
+            width: 100%;
+            height: 14px;
+            border-radius: 2px;
+            overflow: hidden;
+            background: var(--surface-2);
+            border: 1px solid var(--rule);
+        }
+
+        .mix-seg {
+            height: 100%;
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform calc(540ms * var(--anim-scale)) var(--ease) calc(var(--delay, 0ms) * var(--anim-scale)), opacity 160ms ease;
+            cursor: default;
+        }
+
+        .mix-seg:hover {
+            opacity: 0.85;
+        }
+
+        .fig.is-visible .mix-seg {
+            transform: scaleX(1);
+        }
+
+        .mix-labels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            margin-top: 6px;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            color: var(--ink-2);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .mix-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 1.5px;
+            margin-right: 5px;
+            vertical-align: -1px;
+        }
+
+        /* Chart stage */
+        .chart-stage {
+            position: relative;
+            width: 100%;
+        }
+
+        .chart-stage svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        /* Legend below charts */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 16px;
+            margin: 12px 0 4px;
+            font-family: var(--sans);
+            font-size: 0.74rem;
+            color: var(--ink-2);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .swatch.line {
+            width: 14px;
+            height: 2.5px;
+            border-radius: 1px;
+        }
+
+        .swatch.dashed {
+            width: 14px;
+            height: 0;
+            border-top: 2px dashed var(--muted);
+            background: transparent;
+        }
+
+        .swatch.hollow {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 2px solid var(--sage);
+            background: var(--surface);
+        }
+
+        /* Mood Calendar Grid */
+        .mood-wrap {
+            padding: 4px 0 2px;
+        }
+
+        .mood-dow {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .mood-dow span {
+            text-align: center;
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .cell {
+            position: relative;
+            height: 44px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 5px 7px;
+            font-family: var(--mono);
+            font-variant-numeric: tabular-nums;
+            cursor: default;
+            opacity: 0;
+            transform: scale(0.92);
+            transition:
+                opacity calc(320ms * var(--anim-scale)) var(--ease) calc(var(--delay, 0ms) * var(--anim-scale)),
+                transform calc(320ms * var(--anim-scale)) var(--ease) calc(var(--delay, 0ms) * var(--anim-scale)),
+                background-color 260ms ease,
+                border-color 200ms ease,
+                color 220ms ease;
+        }
+
+        .fig.is-visible .cell {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .cell.pad {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .cell.empty {
+            background: transparent;
+            border: 1px dashed var(--rule);
+            color: var(--muted);
+        }
+
+        .cell.today {
+            box-shadow: inset 0 0 0 1.5px var(--ink);
+        }
+
+        .cell:not(.pad):hover {
+            border-color: var(--ink);
+            z-index: 2;
+        }
+
+        .cell-num {
+            font-size: 0.68rem;
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .cell-tag {
+            font-size: 0.56rem;
+            letter-spacing: 0.04em;
+            opacity: 0.85;
+            line-height: 1;
+        }
+
+        .mood-dist {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px 16px;
+            margin-top: 12px;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            color: var(--ink-2);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .mood-dist .item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: background-color 150ms ease;
+        }
+
+        .mood-dist .item:hover {
+            background: var(--surface-2);
+        }
+
+        .mood-dist .sq {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            border: 1px solid var(--rule);
+        }
+
+        .mood-grid.has-filter .cell:not(.match):not(.pad) {
+            opacity: 0.22;
+        }
+
+        /* Phonebox detail strip */
+        .node-detail {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-top: 1px solid var(--rule);
+            background: var(--bg);
+            border-radius: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px 14px;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: var(--ink-2);
+        }
+
+        .node-detail strong {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Footer caption */
+        .caption {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 14px;
+            padding-top: 11px;
+            border-top: 1px solid var(--rule);
+            font-size: 0.75rem;
+            line-height: 1.45;
+            color: var(--muted);
+        }
+
+        .caption .note {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .caption .src {
+            flex-shrink: 0;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .replay-btn {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            padding: 1px 4px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: color 150ms ease, background-color 150ms ease;
+        }
+
+        .replay-btn:hover {
+            color: var(--accent);
+            background: var(--surface-2);
+        }
+
+        /* Motion primitives (defined once) */
+        .anim-axis-y {
+            transform-box: view-box;
+            transform: scaleY(0);
+            transition: transform calc(420ms * var(--anim-scale)) var(--ease);
+        }
+
+        .fig.is-visible .anim-axis-y {
+            transform: scaleY(1);
+        }
+
+        .anim-bar {
+            transform-box: view-box;
+            transition:
+                transform calc(520ms * var(--anim-scale)) var(--ease) calc(var(--delay, 0ms) * var(--anim-scale)),
+                opacity 180ms ease;
+        }
+
+        .anim-bar.bar-x {
+            transform: scaleX(0);
+        }
+
+        .anim-bar.bar-y {
+            transform: scaleY(0);
+        }
+
+        .fig.is-visible .anim-bar.bar-x {
+            transform: scaleX(1);
+        }
+
+        .fig.is-visible .anim-bar.bar-y {
+            transform: scaleY(1);
+        }
+
+        .anim-line {
+            stroke-dasharray: var(--len, 1000);
+            stroke-dashoffset: var(--len, 1000);
+            transition: stroke-dashoffset calc(900ms * var(--anim-scale)) var(--ease) calc(var(--delay, 80ms) * var(--anim-scale)), opacity 180ms ease;
+        }
+
+        .fig.is-visible .anim-line {
+            stroke-dashoffset: 0;
+        }
+
+        .anim-dash {
+            opacity: 0;
+            transition: opacity calc(500ms * var(--anim-scale)) var(--ease) calc(var(--delay, 260ms) * var(--anim-scale));
+        }
+
+        .fig.is-visible .anim-dash {
+            opacity: 1;
+        }
+
+        .anim-area {
+            opacity: 0;
+            transition: opacity calc(650ms * var(--anim-scale)) var(--ease) calc(var(--delay, 240ms) * var(--anim-scale));
+        }
+
+        .fig.is-visible .anim-area {
+            opacity: 1;
+        }
+
+        .anim-dot {
+            transform-box: view-box;
+            opacity: 0;
+            transform: scale(0.35);
+            transition:
+                opacity calc(280ms * var(--anim-scale)) var(--ease) calc(var(--delay, 180ms) * var(--anim-scale)),
+                transform calc(340ms * var(--anim-scale)) var(--ease) calc(var(--delay, 180ms) * var(--anim-scale));
+        }
+
+        .fig.is-visible .anim-dot {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .anim-fade {
+            opacity: 0;
+            transition: opacity calc(380ms * var(--anim-scale)) var(--ease) calc(var(--delay, 120ms) * var(--anim-scale));
+        }
+
+        .fig.is-visible .anim-fade {
+            opacity: 1;
+        }
+
+        /* Row & curve focus dimming */
+        .has-row-focus .data-row {
+            opacity: 0.3;
+        }
+
+        .has-row-focus .data-row.is-active {
+            opacity: 1;
+        }
+
+        .data-row {
+            transition: opacity 160ms ease;
+            cursor: default;
+        }
+
+        .has-focus .focus-item {
+            opacity: 0.22;
+        }
+
+        .has-focus .focus-item.is-active {
+            opacity: 1;
+        }
+
+        .focus-item {
+            transition: opacity 180ms ease;
+            cursor: pointer;
+        }
+
+        /* Turning-point ripple (strictly 2 iterations) */
+        @keyframes pulseRing {
+            0% {
+                r: 5;
+                opacity: 0.85;
+                stroke-width: 2;
+            }
+
+            100% {
+                r: 19;
+                opacity: 0;
+                stroke-width: 0.8;
+            }
+        }
+
+        .pulse-ring {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .fig.is-visible .pulse-ring {
+            animation: pulseRing 1.3s var(--ease) calc(620ms * var(--anim-scale)) 2 forwards;
+        }
+
+        /* Floating tooltip */
+        #tooltip {
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 9999;
+            pointer-events: none;
+            background: var(--ink);
+            color: var(--bg);
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            line-height: 1.4;
+            padding: 8px 10px;
+            border-radius: 4px;
+            max-width: 260px;
+            opacity: 0;
+            transform: translate3d(-9999px, -9999px, 0);
+            transition: opacity 120ms ease;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #tooltip.show {
+            opacity: 0.96;
+        }
+
+        #tooltip .tt-title {
+            font-family: var(--mono);
+            font-size: 0.67rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            margin-bottom: 3px;
+            opacity: 0.88;
+        }
+
+        #tooltip .tt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        #tooltip .tt-val {
+            font-family: var(--mono);
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 720px) {
+            .fig {
+                padding: 18px 16px 15px;
+            }
+
+            .fig-head {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .seg {
+                width: 100%;
+                overflow-x: auto;
+            }
+
+            .seg button {
+                flex: 1;
+                text-align: center;
+                padding: 6px 8px;
+            }
+
+            .caption {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .kpi-strip {
+                gap: 10px;
+            }
+
+            .kpi-val {
+                font-size: 1.25rem;
+            }
+
+            .mood-grid {
+                gap: 4px;
+            }
+
+            .cell {
+                height: 38px;
+                padding: 4px 5px;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .kpi-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .kpi-strip .kpi:last-child {
+                grid-column: span 2;
+            }
+
+            .cell-tag {
+                display: none;
+            }
+
+            .cell {
+                height: 34px;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.001ms !important;
+                transition-delay: 0ms !important;
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+            }
+
+            .fig::before {
+                transform: scaleX(1) !important;
+            }
+
+            .kpi,
+            .cell,
+            .anim-fade,
+            .anim-dash,
+            .anim-area,
+            .anim-dot {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .anim-bar.bar-x,
+            .mix-seg {
+                transform: scaleX(1) !important;
+            }
+
+            .anim-bar.bar-y,
+            .anim-axis-y {
+                transform: scaleY(1) !important;
+            }
+
+            .anim-line {
+                stroke-dashoffset: 0 !important;
+            }
+
+            .pulse-ring {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header class="masthead">
+            <div>
+                <div class="masthead-kicker">Interactive Figures · Personal Analytics Stack · 2026</div>
+                <h1>Every Data Stream on One Desk</h1>
+                <p>Eight pure-SVG interactive exhibits built from ActivityWatch, GoatCounter, Google Analytics,
+                    Tokscale, TrafficMonitor, Travel Analytics, Expense Tracker, Everyday/Sleep, and Phonebox snapshots.
+                    Embed any figure solo via <code>?fig=id</code>.</p>
+            </div>
+            <button type="button" class="theme-btn" id="themeToggle">☾ Dark Mode</button>
+        </header>
+
+        <nav class="toc" aria-label="Figures index">
+            <a href="#fig-activity"><b>01</b>ActivityWatch</a>
+            <a href="#fig-web"><b>02</b>Web Traffic</a>
+            <a href="#fig-tokscale"><b>03</b>Tokscale AI</a>
+            <a href="#fig-traffic"><b>04</b>TrafficMonitor</a>
+            <a href="#fig-travel"><b>05</b>Travel Analytics</a>
+            <a href="#fig-expense"><b>06</b>Expense Tracker</a>
+            <a href="#fig-everyday"><b>07</b>Mood &amp; Sleep</a>
+            <a href="#fig-phonebox"><b>08</b>Phonebox Map</a>
+        </nav>
+
+        <!-- FIG 01: ACTIVITYWATCH -->
+        <figure class="fig" id="fig-activity">
+            <div class="fig-head">
+                <div>
+                    <div class="kicker-line">Fig. 01 · ActivityWatch · 2026 Full Year</div>
+                    <h2>1,815 Hours on One Laptop</h2>
+                    <p class="sub">Switch between the category tree, top executables, and regex-weighted productivity
+                        scores across an entire year of desktop logs.</p>
+                </div>
+                <div class="seg" role="tablist" aria-label="ActivityWatch view">
+                    <button type="button" class="active" data-mode="categories">Categories</button>
+                    <button type="button" data-mode="apps">Top Apps</button>
+                    <button type="button" data-mode="score">Score Balance</button>
+                </div>
+            </div>
+            <div class="kpi-strip" data-kpis></div>
+            <div class="chart-stage" data-stage></div>
+            <div class="legend" data-legend></div>
+            <figcaption class="caption">
+                <span class="note" data-note></span>
+                <span class="src"><span>ActivityWatch v0.14.3 · 2026</span></span>
+            </figcaption>
+        </figure>
+
+        <!-- FIG 02: WEB TRAFFIC -->
+        <figure class="fig" id="fig-web">
+            <div class="fig-head">
+                <div>
+                    <div class="kicker-line">Fig. 02 · GoatCounter &amp; Google Analytics · 2026</div>
+                    <h2>1,075 Visits Across Two Trackers</h2>
+                    <p class="sub">GoatCounter path, device, referrer, and country breakdowns (Apr 14 – Dec 30)
+                        alongside annual Google Analytics totals.</p>
+                </div>
+                <div class="seg" role="tablist" aria-label="Web analytics view">
+                    <button type="button" class="active" data-mode="pages">Pages</button>
+                    <button type="button" data-mode="devices">Devices &amp; OS</button>
+                    <button type="button" data-mode="referrers">Referrers</button>
+                    <button type="button" data-mode="geo">Geography</button>
+                </div>
+            </div>
+            <div class="kpi-strip" data-kpis></div>
+            <div class="chart-stage" data-stage></div>
+            <div class="legend" data-legend></div>
+            <figcaption class="caption">
+                <span class="note" data-note></span>
+                <span class="src"><span>GoatCounter + GA4 · Dec 30, 2026</span></span>
+            </figcaption>
+        </figure>
+
+        <!-- FIG 03: TOKSCALE -->
+        <figure class="fig" id="fig-tokscale">
+            <div class="fig-head">
+                <div>
+                    <div class="kicker-line">Fig. 03 · Tokscale · 78 Models · 1,122 Sessions</div>
+                    <h2>4.5 Billion Tokens, Mostly Free and Cached</h2>
+                    <p class="sub">Cache reads account for 91.7% of all volume while free models absorb roughly
+                        two-thirds of the tokens.</p>
+                </div>
+                <div class="seg" role="tablist" aria-label="Tokscale view">
+                    <button type="button" class="active" data-mode="volume">Top Models</button>
+                    <button type="button" data-mode="cost">Cost Share</button>
+                    <button type="button" data-mode="efficiency">Cache vs. Latency</button>
+                </div>
+            </div>
+            <div class="kpi-strip" data-kpis></div>
+            <div class="mix-wrap" data-mix></div>
+            <div class="chart-stage" data-stage></div>
+            <div class="legend" data-legend></div>
+            <figcaption class="caption">
+                <span class="note" data-note></span>
+                <span class="src"><span>Tokscale CLI + Web · Dec 30, 2026</span></span>
+            </figcaption>
+        </figure>
+
+        <!-- FIG 04: TRAFFICMONITOR -->
+        <figure class="fig" id="fig-traffic">
+            <div class="fig-head">
+                <div>
+                    <div class="kicker-line">Fig. 04 · TrafficMonitor · Dec 2025 – Dec 2026</div>
+                    <h2>2.24 TB Across a Single Year</h2>
+                    <p class="sub">Download and upload traffic on a linear scale — exposing the true 4.25× swing between
+                        the July dip and December peak.</p>
+                </div>
+                <div class="seg" role="tablist" aria-label="TrafficMonitor view">
+                    <button type="button" class="active" data-mode="monthly">Monthly</button>
+                    <button type="button" data-mode="quarterly">Quarterly</button>
+                </div>
+            </div>
+            <div class="kpi-strip" data-kpis></div>
+            <div class="chart-stage" data-stage></div>
+            <div class="legend" data-legend></div>
+            <figcaption class="caption">
+                <span class="note" data-note></span>
+                <span class="src"><span>TrafficMonitor · 13-month log</span></span>
+            </figcaption>
+        </figure>
+
+        <!-- FIG 05: TRAVEL ANALYTICS -->
+        <figure class="fig" id="fig-travel">
+            <div class="fig-head">
+                <div>
+                    <div class="kicker-line">Fig. 05 · Travel Analytics · Mumbai ⇄ Nashik</div>
+                    <h2>Two Cabs Ate 81% of the Travel Budget</h2>
+                    <p class="sub">Seven trips and 19 legs between October 19 and December 17, 2026 — comparing cost,
+                        speed, mode share, and transfer delays.</p>
+                </div>
+                <div class="seg" role="tablist" aria-label="Travel view">
+                    <button type="button" class="active" data-mode="scatter">Cost vs. Time</button>
+                    <button type="button" data-mode="modes">Mode Share</button>
+                    <button type="button" data-mode="hubs">Hub Waits</button>
+                </div>
+            </div>
+            <div class="kpi-strip" data-kpis></div>
+            <div class="chart-stage" data-stage></div>
+            <div class="legend" data-legend></div>
+            <figcaption class="caption">
+                <span class="note" data-note></span>
+                <span class="src"><span>Custom Travel Dashboard · 7 trips</span></span>
+            </figcaption>
+        </figure>
+
+        <!-- FIG 06: EXPENSE TRACKER -->
+        <figure class="fig" id="fig-expense">
+            <div class="fig-head">
+                <div>
+                    <div class="kicker-line">Fig. 06 · Expense Tracker · 2026 All Time</div>
+                    <h2>Where the Money Went — With and Without Tuition</h2>
+                    <p class="sub">One annual education payment drives 69% of yearly spend. Strip it out to see everyday
+                        living costs.</p>
+                </div>
+                <div class="seg" role="tablist" aria-label="Expense view">
+                    <button type="button" class="active" data-mode="all">All Spend</button>
+                    <button type="button" data-mode="everyday">Excl. Education</button>
+                </div>
+            </div>
+            <div class="kpi-strip" data-kpis></div>
+            <div class="chart-stage" data-stage></div>
+            <div class="legend" data-legend></div>
+            <figcaption class="caption">
+                <span class="note" data-note></span>
+                <span class="src"><span>Custom Expense Tracker · 363 days</span></span>
+            </figcaption>
+        </figure>
+
+        <!-- FIG 07: EVERYDAY & SLEEP -->
+        <figure class="fig" id="fig-everyday">
+            <div class="fig-head">
+                <div>
+                    <div class="kicker-line">Fig. 07 · Everyday App &amp; Sleep Tracker · Dec 2026</div>
+                    <h2>A Month of Moods and a Week of Sleep</h2>
+                    <p class="sub">25 logged mood days in December 2026 (every low dip rebounded the next day), paired
+                        with a 6-day sleep length curve.</p>
+                </div>
+                <div class="seg" role="tablist" aria-label="Everyday view">
+                    <button type="button" class="active" data-mode="mood">Mood Calendar</button>
+                    <button type="button" data-mode="sleep">Sleep Length</button>
+                </div>
+            </div>
+            <div class="kpi-strip" data-kpis></div>
+            <div class="chart-stage" data-stage></div>
+            <div class="legend" data-legend></div>
+            <figcaption class="caption">
+                <span class="note" data-note></span>
+                <span class="src"><span>Everyday + Sleep Apps · Dec 30, 2026</span></span>
+            </figcaption>
+        </figure>
+
+        <!-- FIG 08: PHONEBOX -->
+        <figure class="fig" id="fig-phonebox">
+            <div class="fig-head">
+                <div>
+                    <div class="kicker-line">Fig. 08 · Phonebox · Live Desk Telemetry Snapshot</div>
+                    <h2>How All the Pieces Meet on One Old Phone</h2>
+                    <p class="sub">Hover or tap any source module to inspect the feed wired into the Android dashboard
+                        at 20:37 on December 30, 2026.</p>
+                </div>
+            </div>
+            <div class="chart-stage" data-stage></div>
+            <div class="node-detail" data-detail>
+                <strong>Selected feed</strong>
+                <span>Hover or click a module on the left to inspect its live metrics and connection.</span>
+            </div>
+            <figcaption class="caption">
+                <span class="note" data-note>Snapshot captured from the running Phonebox dashboard showing real host
+                    sensors, ActivityWatch daily share, and Tokscale token readout.</span>
+                <span class="src"><span>Phonebox · 20:37 IST, Dec 30, 2026</span></span>
+            </figcaption>
+        </figure>
+    </div>
+
+    <div id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const NS = "http://www.w3.org/2000/svg";
+            const PARAMS = new URLSearchParams(window.location.search);
+            const FIG_PARAM = PARAMS.get("fig");
+            const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const ROOT = document.documentElement;
+
+            /* ---------------- Data (strictly from uploaded screenshots & PDFs) ---------------- */
+            const DATA = {
+                activity: {
+                    totalH: 1815.6058,
+                    categories: [
+                        { label: "Work", h: 709.9544, exact: "709h 57m 16s", color: "--sage", pct: 39.1 },
+                        { label: "Media", h: 568.0122, exact: "568h 0m 44s", color: "--terracotta", pct: 31.3 },
+                        { label: "Desktop", h: 230.0878, exact: "230h 5m 16s", color: "--pewter", pct: 12.7 },
+                        { label: "Browsing", h: 226.3239, exact: "226h 19m 26s", color: "--accent", pct: 12.5 },
+                        { label: "Communications", h: 62.6336, exact: "62h 38m 1s", color: "--plum", pct: 3.4 },
+                        { label: "Job", h: 8.1236, exact: "8h 7m 25s", color: "--sage", pct: 0.4 },
+                        { label: "Finance", h: 6.5936, exact: "6h 35m 37s", color: "--ochre", pct: 0.4 },
+                        { label: "Uncategorized", h: 3.0436, exact: "3h 2m 37s", color: "--muted", pct: 0.2 },
+                        { label: "Shopping", h: 0.8322, exact: "49m 56s", color: "--ochre", pct: 0.05 }
+                    ],
+                    apps: [
+                        { label: "brave.exe", h: 1311.2311, exact: "1,311h 13m 52s", note: "Browser hosts AI tools, streaming, browsing & messaging", color: "--accent" },
+                        { label: "WindowsTerminal.exe", h: 118.2464, exact: "118h 14m 47s", note: "CLIs, Tokscale, coding agents", color: "--sage" },
+                        { label: "explorer.exe", h: 93.7539, exact: "93h 45m 14s", note: "Desktop shell & file navigation", color: "--pewter" },
+                        { label: "msedge.exe", h: 58.8889, exact: "58h 53m 20s", note: "Secondary browser / PDFs", color: "--accent-soft" },
+                        { label: "javaw.exe", h: 37.1608, exact: "37h 9m 39s", note: "Java apps & desktop tooling", color: "--plum" }
+                    ],
+                    scores: [
+                        { label: "AI Platforms", sub: "Work › AI Tools", v: 1292.5 },
+                        { label: "Study (AI)", sub: "AI Platforms", v: 1022.2 },
+                        { label: "Study", sub: "Work", v: 779.9 },
+                        { label: "OpenCode", sub: "AI Assistants", v: 365.9 },
+                        { label: "Learning", sub: "Work", v: 310.9 },
+                        { label: "Portfolio", sub: "Work", v: 309.0 },
+                        { label: "VS Code", sub: "Programming", v: 284.3 },
+                        { label: "Google Services", sub: "Work", v: 253.2 },
+                        { label: "Terminal", sub: "Desktop", v: 252.2 },
+                        { label: "MS Office", sub: "Work", v: 170.0 },
+                        { label: "Social Media", sub: "Media", v: -113.2 },
+                        { label: "Games", sub: "Media", v: -401.5 },
+                        { label: "Video", sub: "Media", v: -414.8 },
+                        { label: "Streaming", sub: "Media", v: -2366.2 }
+                    ]
+                },
+                web: {
+                    gcTotal: 1075,
+                    pages: [
+                        { label: "/", sub: "Portfolio home", v: 675 },
+                        { label: "introduction-blogging-journey", sub: "Blog post", v: 128 },
+                        { label: "ml-research-hygiene-practices", sub: "Blog post", v: 83 },
+                        { label: "agent-readiness-on-websites", sub: "Blog post", v: 72 },
+                        { label: "the-philosophy-behind-my-site", sub: "Blog post", v: 63 },
+                        { label: "how-civilizations-forget...", sub: "Latest post (Dec 20)", v: 54 }
+                    ],
+                    os: [
+                        { label: "Android", v: 586, color: "--sage" },
+                        { label: "Windows", v: 333, color: "--accent" },
+                        { label: "iOS", v: 85, color: "--plum" },
+                        { label: "Linux", v: 55, color: "--ochre" },
+                        { label: "macOS", v: 14, color: "--pewter" },
+                        { label: "Unknown", v: 2, color: "--muted" }
+                    ],
+                    browsers: [
+                        { label: "Chrome", v: 974, color: "--accent" },
+                        { label: "Safari", v: 86, color: "--plum" },
+                        { label: "Firefox", v: 15, color: "--ochre" }
+                    ],
+                    sizes: [
+                        { label: "Phones", v: 676, color: "--sage" },
+                        { label: "Monitors", v: 351, color: "--accent" },
+                        { label: "Monitors > HD", v: 28, color: "--accent-soft" },
+                        { label: "Tablets / large", v: 19, color: "--ochre" },
+                        { label: "Unknown", v: 1, color: "--muted" }
+                    ],
+                    referrers: [
+                        { label: "(unknown / direct)", v: 470, color: "--pewter" },
+                        { label: "Other referrers", v: 299, color: "--muted" },
+                        { label: "l.instagram.com", v: 120, color: "--terracotta" },
+                        { label: "ig (Instagram)", v: 64, color: "--terracotta-soft" },
+                        { label: "Google", v: 59, color: "--sage" },
+                        { label: "com.linkedin.android", v: 40, color: "--accent" },
+                        { label: "www.linkedin.com", v: 23, color: "--accent-soft" }
+                    ],
+                    geo: [
+                        { label: "India", v: 964, color: "--accent" },
+                        { label: "United States", v: 77, color: "--sage" },
+                        { label: "Other countries", v: 15, color: "--muted" },
+                        { label: "Canada", v: 11, color: "--ochre" },
+                        { label: "Sweden", v: 3, color: "--plum" },
+                        { label: "Singapore", v: 3, color: "--plum" },
+                        { label: "Germany", v: 2, color: "--pewter" }
+                    ]
+                },
+                tokscale: {
+                    mix: [
+                        { label: "Cache read", display: "4.1B", pct: 91.7, color: "--plum" },
+                        { label: "Input", display: "329.4M", pct: 7.4, color: "--accent" },
+                        { label: "Output", display: "20.9M", pct: 0.5, color: "--sage" },
+                        { label: "Cache write", display: "11.6M", pct: 0.3, color: "--ochre" },
+                        { label: "Reasoning", display: "8.9M", pct: 0.2, color: "--terracotta" }
+                    ],
+                    topVolume: [
+                        { m: "muse-ember-1.1-free", total: 797.3, cost: 0, free: true, prov: "OpenCode", cacheX: 89.6, ms: 68 },
+                        { m: "muse-spark-1.3-contrib.-free", total: 593.9, cost: 0, free: true, prov: "OpenCode", cacheX: 7.1, ms: 135 },
+                        { m: "gpt-5.4", total: 371.1, cost: 379.14, free: false, prov: "OpenAI (Copilot)", cacheX: 16.9, ms: null },
+                        { m: "ox-alpha-free", total: 306.7, cost: 0, free: true, prov: "OpenCode Go", cacheX: 26.4, ms: 258 },
+                        { m: "deepseek-v4.1-flash-free", total: 281.5, cost: 0, free: true, prov: "OpenCode", cacheX: 24.5, ms: 148 },
+                        { m: "muse-spark-1.2-contrib.-free", total: 233.1, cost: 0, free: true, prov: "OpenCode", cacheX: 21.0, ms: 55 },
+                        { m: "x-preview-f-free", total: 207.4, cost: 0, free: true, prov: "OpenCode", cacheX: 25.9, ms: 342 },
+                        { m: "nemotron-3.5-super-vl (OR)", total: 169.8, cost: 0, free: true, prov: "OpenRouter", cacheX: 3.6, ms: 72 },
+                        { m: "qwen3.6-plus-free", total: 162.9, cost: 0, free: true, prov: "OpenCode", cacheX: 5.9, ms: 240 },
+                        { m: "claude-opus-4-6", total: 156.3, cost: 179.03, free: false, prov: "Anthropic", cacheX: 11.5, ms: null },
+                        { m: "glm-5.2", total: 130.8, cost: 63.51, free: false, prov: "OpenCode Go / Nvidia", cacheX: 4.6, ms: 216 },
+                        { m: "gemini-3.7-flash", total: 129.0, cost: 14.59, free: false, prov: "Google", cacheX: 24.4, ms: null },
+                        { m: "deepseek-v4-flash-free", total: 121.3, cost: 0, free: true, prov: "OpenCode", cacheX: 23.7, ms: 221 },
+                        { m: "gpt-5.5", total: 110.7, cost: 107.39, free: false, prov: "OpenAI (Codex)", cacheX: 13.5, ms: 202 }
+                    ],
+                    costShare: [
+                        { m: "gpt-5.4", cost: 379.14, total: 371.1, perM: 1.02, prov: "OpenAI" },
+                        { m: "claude-opus-4-6", cost: 179.03, total: 156.3, perM: 1.15, prov: "Anthropic" },
+                        { m: "gpt-5.5", cost: 107.39, total: 110.7, perM: 0.97, prov: "OpenAI" },
+                        { m: "claude-opus-4-5", cost: 84.74, total: 65.3, perM: 1.30, prov: "Anthropic" },
+                        { m: "glm-5.2", cost: 63.51, total: 130.8, perM: 0.49, prov: "OpenCode Go / Nvidia" },
+                        { m: "claude-sonnet-4-6", cost: 39.15, total: 57.0, perM: 0.69, prov: "Anthropic" },
+                        { m: "gpt-5.3-codex", cost: 37.32, total: 85.5, perM: 0.44, prov: "OpenAI" },
+                        { m: "claude-haiku-4-5", cost: 21.79, total: 80.0, perM: 0.27, prov: "Anthropic" },
+                        { m: "claude-sonnet-4-5", cost: 16.80, total: 15.1, perM: 1.12, prov: "Anthropic" },
+                        { m: "gemini-3.7-flash", cost: 14.59, total: 129.0, perM: 0.11, prov: "Google" },
+                        { m: "claude-opus-5-5", cost: 12.42, total: 31.6, perM: 0.39, prov: "Anthropic" },
+                        { m: "kimi-k3", cost: 12.00, total: 18.2, perM: 0.66, prov: "OpenCode Go" },
+                        { m: "17 other paid models", cost: 49.91, total: 301.2, perM: null, prov: "Mixed" }
+                    ],
+                    scatter: [
+                        { m: "muse-ember-1.1-free", ms: 68, cacheX: 89.6, total: 797.3, free: true, label: "muse-ember-1.1", dx: 12, dy: 4, anchor: "start" },
+                        { m: "claude-opus-5-5", ms: 43, cacheX: 74.1, total: 31.6, free: false, label: "claude-opus-5-5", dx: 10, dy: 4, anchor: "start" },
+                        { m: "gpt-6-luna", ms: 103, cacheX: 31.0, total: 87.2, free: false, label: "gpt-6-luna", dx: 10, dy: -6, anchor: "start" },
+                        { m: "nemotron-3.5-super-vl-free", ms: 96, cacheX: 26.0, total: 47.7, free: true, label: "" },
+                        { m: "deepseek-v4.1-flash-free", ms: 148, cacheX: 24.5, total: 281.5, free: true, label: "deepseek-v4.1-flash", dx: 10, dy: -8, anchor: "start" },
+                        { m: "muse-spark-1.2-contributor-free", ms: 55, cacheX: 21.0, total: 233.1, free: true, label: "" },
+                        { m: "ox-alpha-free", ms: 258, cacheX: 26.4, total: 306.7, free: true, label: "ox-alpha-free", dx: 10, dy: -6, anchor: "start" },
+                        { m: "x-preview-f-free", ms: 342, cacheX: 25.9, total: 207.4, free: true, label: "x-preview-f", dx: -10, dy: -9, anchor: "end" },
+                        { m: "deepseek-v4-flash-free", ms: 221, cacheX: 23.7, total: 121.3, free: true, label: "" },
+                        { m: "space-bunny-free", ms: 249, cacheX: 16.9, total: 5.5, free: true, label: "" },
+                        { m: "glm-5.3-flash", ms: 338, cacheX: 15.7, total: 44.7, free: false, label: "" },
+                        { m: "gpt-5.5", ms: 202, cacheX: 13.5, total: 110.7, free: false, label: "" },
+                        { m: "glm-5.3", ms: 257, cacheX: 12.6, total: 11.8, free: false, label: "" },
+                        { m: "kimi-k3", ms: 366, cacheX: 10.4, total: 18.2, free: false, label: "" },
+                        { m: "glm-5.3-flash-free", ms: 345, cacheX: 9.2, total: 29.8, free: true, label: "" },
+                        { m: "muse-spark-1.3-contributor-free", ms: 135, cacheX: 7.1, total: 593.9, free: true, label: "muse-spark-1.3", dx: 12, dy: 4, anchor: "start" },
+                        { m: "qwen3.6-plus-free", ms: 240, cacheX: 5.9, total: 162.9, free: true, label: "" },
+                        { m: "glm-5.2", ms: 216, cacheX: 4.6, total: 130.8, free: false, label: "" },
+                        { m: "nvidia/nemotron-3.5-super-vl-free", ms: 72, cacheX: 3.6, total: 169.8, free: true, label: "" },
+                        { m: "codex-auto-review", ms: 161, cacheX: 3.3, total: 1.7, free: false, label: "" }
+                    ]
+                },
+                traffic: {
+                    monthly: [
+                        { k: "25/12", full: "Dec 2025", up: 5.11, down: 112.71, tot: 117.82 },
+                        { k: "26/01", full: "Jan 2026", up: 7.63, down: 174.19, tot: 181.82 },
+                        { k: "26/02", full: "Feb 2026", up: 11.94, down: 139.80, tot: 151.75 },
+                        { k: "26/03", full: "Mar 2026", up: 28.38, down: 238.87, tot: 267.25 },
+                        { k: "26/04", full: "Apr 2026", up: 19.41, down: 255.66, tot: 275.06 },
+                        { k: "26/05", full: "May 2026", up: 11.79, down: 121.92, tot: 133.71 },
+                        { k: "26/06", full: "Jun 2026", up: 13.06, down: 136.59, tot: 149.66 },
+                        { k: "26/07", full: "Jul 2026", up: 5.10, down: 66.50, tot: 71.59 },
+                        { k: "26/08", full: "Aug 2026", up: 18.07, down: 203.17, tot: 221.25 },
+                        { k: "26/09", full: "Sep 2026", up: 22.08, down: 206.12, tot: 228.20 },
+                        { k: "26/10", full: "Oct 2026", up: 11.29, down: 157.22, tot: 168.51 },
+                        { k: "26/11", full: "Nov 2026", up: 7.29, down: 130.59, tot: 137.88 },
+                        { k: "26/12", full: "Dec 2026", up: 25.51, down: 278.94, tot: 304.45 }
+                    ],
+                    quarterly: [
+                        { k: "25 Q4*", full: "2025 Q4 (Dec only)", up: 5.11, down: 112.71, tot: 117.82 },
+                        { k: "26 Q1", full: "2026 Q1", up: 47.96, down: 552.87, tot: 600.82 },
+                        { k: "26 Q2", full: "2026 Q2", up: 44.26, down: 514.17, tot: 558.43 },
+                        { k: "26 Q3", full: "2026 Q3", up: 45.25, down: 475.79, tot: 521.04 },
+                        { k: "26 Q4", full: "2026 Q4", up: 44.09, down: 566.75, tot: 610.84 }
+                    ]
+                },
+                travel: {
+                    trips: [
+                        { date: "2026-12-17", dir: "MUM → NSK", route: "cab", mins: 218, wait: 0, cost: 2763, legs: 1, tag: "cab" },
+                        { date: "2026-12-16", dir: "NSK → MUM", route: "auto → express", mins: 227, wait: 25, cost: 730, legs: 2, tag: "fastest train" },
+                        { date: "2026-11-25", dir: "MUM → NSK", route: "cab", mins: 246, wait: 0, cost: 3853, legs: 1, tag: "cab" },
+                        { date: "2026-11-15", dir: "NSK → MUM", route: "car → express → local → metro", mins: 315, wait: 86, cost: 169, legs: 4, tag: "cheapest" },
+                        { date: "2026-11-06", dir: "MUM → NSK", route: "metro → local → express → car", mins: 300, wait: 82, cost: 269, legs: 4, tag: "incl. ₹70 extras" },
+                        { date: "2026-10-21", dir: "NSK → MUM", route: "car → local → metro", mins: 236, wait: 42, cost: 175, legs: 3, tag: "" },
+                        { date: "2026-10-19", dir: "MUM → NSK", route: "auto → local → express → auto", mins: 390, wait: 46, cost: 290, legs: 4, tag: "" }
+                    ],
+                    modes: [
+                        { label: "cab (2×)", spendPct: 81, timePct: 28, rs: "₹6,616", time: "7h 44m", rate: "₹856/hr" },
+                        { label: "express (4×)", spendPct: 11, timePct: 52, rs: "₹912", time: "14h 12m", rate: "₹64/hr" },
+                        { label: "auto (3×)", spendPct: 5, timePct: 3, rs: "₹396", time: "56m", rate: "₹424/hr" },
+                        { label: "local (4×)", spendPct: 2, timePct: 10, rs: "₹195", time: "2h 39m", rate: "₹74/hr" },
+                        { label: "metro (3×)", spendPct: 1, timePct: 1, rs: "₹60", time: "23m", rate: "₹157/hr" },
+                        { label: "car (3×)", spendPct: 0, timePct: 6, rs: "free", time: "1h 37m", rate: "free" }
+                    ],
+                    hubs: [
+                        { label: "Dadar", stops: 3, avg: 42, min: 25, max: 71, total: 127, role: "Wait + transfer (45% of wait)" },
+                        { label: "Nashik Road", stops: 4, avg: 21, min: 2, max: 50, total: 82, role: "Wait + transfer" },
+                        { label: "Kasara", stops: 1, avg: 34, min: 34, max: 34, total: 34, role: "Mid interchange" },
+                        { label: "Andheri", stops: 3, avg: 10, min: 6, max: 13, total: 30, role: "Walk transfer" },
+                        { label: "Ghatkopar", stops: 1, avg: 8, min: 8, max: 8, total: 8, role: "Arrival egress" }
+                    ]
+                },
+                expense: {
+                    categories: [
+                        { label: "Education", k: 183.027, disp: "₹1.8L", pctAll: 69, color: "--plum" },
+                        { label: "Food & Dining", k: 39.7, disp: "₹39.7k", pctAll: 15, color: "--terracotta" },
+                        { label: "Housing", k: 19.5, disp: "₹19.5k", pctAll: 7, color: "--ochre" },
+                        { label: "Transport & Travel", k: 6.5, disp: "₹6.5k", pctAll: 2, color: "--accent" },
+                        { label: "Subscriptions & Digital", k: 4.4, disp: "₹4.4k", pctAll: 2, color: "--accent-soft" },
+                        { label: "Groceries & Essentials", k: 3.9, disp: "₹3.9k", pctAll: 1, color: "--sage" },
+                        { label: "Bills & Utilities", k: 3.7, disp: "₹3.7k", pctAll: 1, color: "--pewter" },
+                        { label: "Shopping", k: 2.5, disp: "₹2.5k", pctAll: 1, color: "--terracotta-soft" },
+                        { label: "Other groups", k: 0.974, disp: "₹974", pctAll: 0, color: "--muted" }
+                    ]
+                },
+                everyday: {
+                    // Dec 2026 starts on Tuesday (offset 2 from Sun=0)
+                    moodOffset: 2,
+                    moodDays: [
+                        null, null, 1, 0, 3,
+                        2, 1, null, 3, 4, 4, 2,
+                        1, 0, 3, 2, null, 2, 3,
+                        4, 4, 2, 1, 0, 3, null,
+                        1, 2, 3, 4
+                    ],
+                    moodLabels: ["Lvl 1 (low)", "Lvl 2", "Lvl 3", "Lvl 4", "Lvl 5 (high)"],
+                    // Digitized from sleep length screenshot; exact KPIs: 6 days, 7.3h avg, -4.0h deficit
+                    sleep: [
+                        { date: "Dec 25", h: 8.0 },
+                        { date: "Dec 26", h: 5.5 },
+                        { date: "Dec 27", h: 7.2 },
+                        { date: "Dec 28", h: 8.1 },
+                        { date: "Dec 29", h: 7.2 },
+                        { date: "Dec 30", h: 8.0 }
+                    ]
+                },
+                phonebox: {
+                    sources: [
+                        {
+                            id: "sensors",
+                            title: "Host Sensors & Weather",
+                            sub: "CPU · GPU · RAM · Net · AQI",
+                            color: "--accent",
+                            detail: "CPU 8% (Core Ultra 9) · GPU 0% (50°C · 2 W) · RAM 59% (18.6 / 32 GB) · Network 14 KB/s (↑ 19 KB/s · 13 ms) · Nashik 23° Clear, European AQI 59 (Moderate) · Phone battery 87%."
+                        },
+                        {
+                            id: "aw",
+                            title: "ActivityWatch",
+                            sub: "Daily screentime feed",
+                            color: "--terracotta",
+                            detail: "Screentime today: 4h 6m — Streaming 44%, OpenCode 19%, Video 8%, Browsing 6%, other apps 23%."
+                        },
+                        {
+                            id: "tok",
+                            title: "Tokscale",
+                            sub: "Live AI token & spend",
+                            color: "--sage",
+                            detail: "116.4M tokens today · 653M tokens this month · $1.30 today · $3.49/mo."
+                        },
+                        {
+                            id: "custom",
+                            title: "Travel & Expense Hooks",
+                            sub: "Custom dashboard outputs",
+                            color: "--ochre",
+                            detail: "Custom scripts forward summaries from the Mumbai ⇄ Nashik Travel Analytics and Expense Tracker apps into Phonebox pages."
+                        }
+                    ]
+                }
+            };
+
+            /* ---------------- Helpers ---------------- */
+            const revealed = new Set();
+            const state = {
+                activity: "categories",
+                web: "pages",
+                tokscale: "volume",
+                traffic: "monthly",
+                travel: "scatter",
+                expense: "all",
+                everyday: "mood",
+                phoneboxNode: null
+            };
+            const lastW = {};
+            let lastThemeKey = "";
+
+            const CSS = () => getComputedStyle(ROOT);
+            const C = (varName) => CSS().getPropertyValue(varName).trim() || "#71717a";
+
+            function el(tag, attrs = {}, parent = null) {
+                const node = document.createElementNS(NS, tag);
+                for (const [k, v] of Object.entries(attrs)) {
+                    if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+                }
+                if (parent) parent.appendChild(node);
+                return node;
+            }
+
+            function txt(content, attrs = {}, parent = null) {
+                const node = el("text", attrs, parent);
+                node.textContent = content;
+                return node;
+            }
+
+            function htm(tag, cls = "", html = "", parent = null) {
+                const node = document.createElement(tag);
+                if (cls) node.className = cls;
+                if (html) node.innerHTML = html;
+                if (parent) parent.appendChild(node);
+                return node;
+            }
+
+            function setLineLen(path) {
+                try {
+                    const len = Math.ceil(path.getTotalLength());
+                    path.style.setProperty("--len", len);
+                } catch {
+                    path.style.setProperty("--len", 1000);
+                }
+            }
+
+            function getStageWidth(stage) {
+                const rectW = stage.clientWidth || stage.parentElement?.clientWidth || 720;
+                return Math.max(300, Math.min(820, Math.round(rectW)));
+            }
+
+            function trunc(str, max) {
+                return str.length > max ? str.slice(0, max - 1) + "…" : str;
+            }
+
+            /* ---------------- Floating Tooltip ---------------- */
+            const tooltip = document.getElementById("tooltip");
+
+            function showTip(evt, title, rows) {
+                tooltip.innerHTML = "";
+                if (title) {
+                    const t = document.createElement("div");
+                    t.className = "tt-title";
+                    t.textContent = title;
+                    tooltip.appendChild(t);
+                }
+                rows.forEach(([k, v]) => {
+                    const r = document.createElement("div");
+                    r.className = "tt-row";
+                    const ks = document.createElement("span");
+                    ks.textContent = k;
+                    const vs = document.createElement("span");
+                    vs.className = "tt-val";
+                    vs.textContent = v;
+                    r.appendChild(ks);
+                    r.appendChild(vs);
+                    tooltip.appendChild(r);
+                });
+                tooltip.classList.add("show");
+                tooltip.setAttribute("aria-hidden", "false");
+                moveTip(evt);
+            }
+
+            function moveTip(evt) {
+                const pad = 14;
+                const tw = tooltip.offsetWidth || 160;
+                const th = tooltip.offsetHeight || 60;
+                let x = evt.clientX + pad;
+                let y = evt.clientY - th - 10;
+                if (x + tw > window.innerWidth - 8) x = evt.clientX - tw - pad;
+                if (x < 8) x = 8;
+                if (y < 8) y = evt.clientY + pad;
+                if (y + th > window.innerHeight - 8) y = window.innerHeight - th - 8;
+                tooltip.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+            }
+
+            function hideTip() {
+                tooltip.classList.remove("show");
+                tooltip.setAttribute("aria-hidden", "true");
+                tooltip.style.transform = "translate3d(-9999px, -9999px, 0)";
+            }
+
+            /* ---------------- KPI Strip + Count-up ---------------- */
+            function renderKPIs(fig, items) {
+                const wrap = fig.querySelector("[data-kpis]");
+                if (!wrap) return;
+                wrap.innerHTML = "";
+                items.forEach((it, i) => {
+                    const card = htm("div", `kpi ${it.tone || ""}`, "", wrap);
+                    card.style.setProperty("--delay", `${60 + i * 70}ms`);
+                    htm("div", "kpi-label", it.label, card);
+                    const valEl = htm("div", "kpi-val", it.display, card);
+                    if (typeof it.num === "number") {
+                        valEl.dataset.num = String(it.num);
+                        valEl.dataset.prefix = it.prefix || "";
+                        valEl.dataset.suffix = it.suffix || "";
+                        valEl.dataset.dec = String(it.dec ?? 0);
+                        valEl.dataset.commas = it.commas ? "1" : "0";
+                    }
+                    if (it.note) htm("div", "kpi-note", it.note, card);
+                });
+            }
+
+            function animateKPIs(fig) {
+                if (REDUCED_MOTION) return;
+                fig.querySelectorAll(".kpi-val[data-num]").forEach((node) => {
+                    const target = parseFloat(node.dataset.num);
+                    const prefix = node.dataset.prefix || "";
+                    const suffix = node.dataset.suffix || "";
+                    const dec = parseInt(node.dataset.dec || "0", 10);
+                    const commas = node.dataset.commas === "1";
+                    const dur = 680;
+                    const t0 = performance.now();
+                    const fmt = (val) => {
+                        const s = dec > 0 ? val.toFixed(dec) : String(Math.round(val));
+                        if (!commas) return s;
+                        const parts = s.split(".");
+                        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                        return parts.join(".");
+                    };
+                    function step(now) {
+                        const p = Math.min(1, (now - t0) / dur);
+                        const eased = 1 - Math.pow(1 - p, 3);
+                        node.textContent = `${prefix}${fmt(target * eased)}${suffix}`;
+                        if (p < 1) requestAnimationFrame(step);
+                    }
+                    requestAnimationFrame(step);
+                });
+            }
+
+            function setLegend(fig, items) {
+                const leg = fig.querySelector("[data-legend]");
+                if (!leg) return;
+                leg.innerHTML = "";
+                if (!items || !items.length) {
+                    leg.style.display = "none";
+                    return;
+                }
+                leg.style.display = "flex";
+                items.forEach((it) => {
+                    const span = htm("span", "legend-item", "", leg);
+                    const sw = htm("span", `swatch ${it.kind || ""}`, "", span);
+                    if (it.kind === "hollow") {
+                        sw.style.borderColor = C(it.color || "--sage");
+                    } else if (it.kind !== "dashed") {
+                        sw.style.background = C(it.color || "--accent");
+                    }
+                    span.appendChild(document.createTextNode(it.label));
+                });
+            }
+
+            function setNote(fig, text) {
+                const note = fig.querySelector("[data-note]");
+                if (note) note.textContent = text;
+            }
+
+            /* ---------------- Crosshair Scrubber Helper ---------------- */
+            function attachCrosshair(svg, opts) {
+                const { xScale, points, topY, bottomY, onRenderTip, series } = opts;
+                const g = el("g", { class: "crosshair", opacity: 0, "pointer-events": "none" }, svg);
+                el("line", {
+                    x1: 0, x2: 0, y1: topY, y2: bottomY,
+                    stroke: C("--muted"), "stroke-width": 1, "stroke-dasharray": "3 3"
+                }, g);
+                const markers = series.map((s) =>
+                    el("circle", {
+                        r: 4.5, fill: C("--surface"), stroke: C(s.color), "stroke-width": 2
+                    }, g)
+                );
+                const overlay = el("rect", {
+                    x: opts.leftX, y: topY, width: Math.max(10, opts.rightX - opts.leftX),
+                    height: Math.max(10, bottomY - topY), fill: "transparent", style: "cursor: crosshair;"
+                }, svg);
+
+                function findNearest(evt) {
+                    const pt = svg.createSVGPoint();
+                    pt.x = evt.clientX;
+                    pt.y = evt.clientY;
+                    const ctm = svg.getScreenCTM();
+                    if (!ctm) return 0;
+                    const local = pt.matrixTransform(ctm.inverse());
+                    let best = 0;
+                    let bestDist = Infinity;
+                    points.forEach((_, idx) => {
+                        const d = Math.abs(xScale(idx) - local.x);
+                        if (d < bestDist) { bestDist = d; best = idx; }
+                    });
+                    return best;
+                }
+
+                function update(evt) {
+                    const i = findNearest(evt);
+                    const x = xScale(i);
+                    g.setAttribute("opacity", "1");
+                    g.firstChild.setAttribute("x1", x);
+                    g.firstChild.setAttribute("x2", x);
+                    series.forEach((s, si) => {
+                        markers[si].setAttribute("cx", x);
+                        markers[si].setAttribute("cy", s.yAt(i));
+                    });
+                    const { title, rows } = onRenderTip(i);
+                    showTip(evt, title, rows);
+                }
+
+                overlay.addEventListener("pointerenter", update);
+                overlay.addEventListener("pointermove", update);
+                overlay.addEventListener("pointerleave", () => {
+                    g.setAttribute("opacity", "0");
+                    hideTip();
+                });
+            }
+
+            /* ---------------- Reusable Horizontal Bar Renderer ---------------- */
+            function drawHBars(stage, rows, opts = {}) {
+                const W = getStageWidth(stage);
+                const isNarrow = W < 500;
+                const rowH = opts.rowH || (isNarrow ? 30 : 28);
+                const gap = opts.gap || 6;
+                const labelW = opts.labelW || (isNarrow ? 116 : 184);
+                const rightW = opts.rightW || (isNarrow ? 86 : 114);
+                const padTop = opts.padTop || 14;
+                const padBot = opts.padBot || 28;
+                const plotW = Math.max(80, W - labelW - rightW);
+                const H = padTop + rows.length * (rowH + gap) - gap + padBot;
+                const maxV = opts.maxV || Math.max(...rows.map((r) => r.value), 1) * 1.06;
+
+                const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+                const xOf = (v) => labelW + (v / maxV) * plotW;
+
+                // Grid ticks
+                const ticks = opts.ticks || niceTicks(0, maxV, isNarrow ? 3 : 4);
+                ticks.forEach((tv) => {
+                    if (tv > maxV * 1.02) return;
+                    const x = xOf(tv);
+                    el("line", {
+                        x1: x, x2: x, y1: padTop - 4, y2: H - padBot,
+                        stroke: tv === 0 ? C("--ink-2") : C("--grid"),
+                        "stroke-width": tv === 0 ? 1.1 : 1,
+                        class: tv === 0 ? "anim-axis-y" : ""
+                    }, svg);
+                    txt(opts.fmtTick ? opts.fmtTick(tv) : String(tv), {
+                        x, y: H - padBot + 16, "text-anchor": "middle",
+                        fill: C("--muted"), "font-family": "var(--mono)", "font-size": isNarrow ? 9.5 : 10
+                    }, svg);
+                });
+
+                const rowsG = el("g", {}, svg);
+                rows.forEach((r, idx) => {
+                    const y = padTop + idx * (rowH + gap);
+                    const cy = y + rowH / 2;
+                    const bw = Math.max(1.5, xOf(r.value) - labelW);
+                    const bh = rowH - (isNarrow ? 10 : 8);
+                    const by = y + (rowH - bh) / 2;
+                    const g = el("g", { class: "data-row" }, rowsG);
+                    const delay = 40 + idx * 38;
+
+                    // Hit area
+                    el("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }, g);
+
+                    const labelMax = isNarrow ? 16 : 26;
+                    txt(trunc(r.label, labelMax), {
+                        x: labelW - 10, y: r.sub ? cy - 1 : cy + 3.5, "text-anchor": "end",
+                        fill: C("--ink"), "font-family": opts.monoLabels ? "var(--mono)" : "var(--sans)",
+                        "font-size": isNarrow ? 10.2 : 11.2, "font-weight": 500
+                    }, g);
+                    if (r.sub && !isNarrow) {
+                        txt(trunc(r.sub, 28), {
+                            x: labelW - 10, y: cy + 10.5, "text-anchor": "end",
+                            fill: C("--muted"), "font-family": "var(--mono)", "font-size": 9.2
+                        }, g);
+                    }
+
+                    const bar = el("rect", {
+                        x: labelW, y: by, width: bw, height: bh, rx: 1.5,
+                        fill: C(r.color || "--accent"),
+                        class: "anim-bar bar-x"
+                    }, g);
+                    bar.style.transformOrigin = `${labelW}px ${cy}px`;
+                    bar.style.setProperty("--delay", `${delay}ms`);
+
+                    const valText = txt(r.rightLabel, {
+                        x: labelW + bw + 8, y: cy + 3.5, "text-anchor": "start",
+                        fill: C("--ink-2"), "font-family": "var(--mono)",
+                        "font-size": isNarrow ? 9.5 : 10.3, class: "anim-fade"
+                    }, g);
+                    valText.style.setProperty("--delay", `${delay + 180}ms`);
+
+                    g.addEventListener("pointerenter", (e) => {
+                        rowsG.classList.add("has-row-focus");
+                        g.classList.add("is-active");
+                        showTip(e, r.tipTitle || r.label, r.tipRows || [["Value", r.rightLabel]]);
+                    });
+                    g.addEventListener("pointermove", moveTip);
+                    g.addEventListener("pointerleave", () => {
+                        rowsG.classList.remove("has-row-focus");
+                        g.classList.remove("is-active");
+                        hideTip();
+                    });
+                });
+
+                return svg;
+            }
+
+            function niceTicks(min, max, count) {
+                const span = max - min || 1;
+                const raw = span / count;
+                const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+                const norm = raw / pow;
+                const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * pow;
+                const out = [];
+                for (let v = Math.ceil(min / step) * step; v <= max + step * 0.01; v += step) {
+                    out.push(Number(v.toFixed(6)));
+                }
+                return out;
+            }
+
+            /* ---------------- FIG 01: ActivityWatch ---------------- */
+            function renderActivity(fig) {
+                const stage = fig.querySelector("[data-stage]");
+                stage.innerHTML = "";
+                const mode = state.activity;
+                renderKPIs(fig, [
+                    { label: "Active time (2026)", display: "1,815.6h", num: 1815.6, dec: 1, suffix: "h", commas: true, tone: "accent", note: "1,815h 36m 21s total" },
+                    { label: "Productive share", display: "45.4%", num: 45.4, dec: 1, suffix: "%", tone: "sage", note: "Regex-classified time" },
+                    { label: "Net score", display: "+2,820.3", num: 2820.3, dec: 1, prefix: "+", commas: true, tone: "ochre", note: "Work & AI outweigh Media" }
+                ]);
+
+                if (mode === "categories") {
+                    drawHBars(stage, DATA.activity.categories.map((d) => ({
+                        label: d.label,
+                        value: d.h,
+                        color: d.color,
+                        rightLabel: `${d.h.toFixed(1)}h · ${d.pct}%`,
+                        tipRows: [["Exact duration", d.exact], ["Share of 2026", `${d.pct}%`]]
+                    })), {
+                        fmtTick: (v) => `${v}h`,
+                        maxV: 780,
+                        ticks: [0, 200, 400, 600]
+                    });
+                    setLegend(fig, [
+                        { label: "Work / Job", color: "--sage" },
+                        { label: "Media", color: "--terracotta" },
+                        { label: "Browsing", color: "--accent" },
+                        { label: "Desktop", color: "--pewter" },
+                        { label: "Comms", color: "--plum" }
+                    ]);
+                    setNote(fig, "All 9 top-level category groups sum to 1,815h 36m 21s. Top subcategory was Media › Streaming (330h), followed by Work › AI Platforms (185h) and Study (102h).");
+                } else if (mode === "apps") {
+                    drawHBars(stage, DATA.activity.apps.map((d) => ({
+                        label: d.label,
+                        sub: d.note,
+                        value: d.h,
+                        color: d.color,
+                        rightLabel: `${d.h.toFixed(1)}h · ${((d.h / DATA.activity.totalH) * 100).toFixed(1)}%`,
+                        tipRows: [["Exact duration", d.exact], ["Share of laptop time", `${((d.h / DATA.activity.totalH) * 100).toFixed(1)}%`], ["Role", d.note]]
+                    })), {
+                        monoLabels: true,
+                        rowH: 38,
+                        gap: 8,
+                        maxV: 1450,
+                        ticks: [0, 400, 800, 1200],
+                        fmtTick: (v) => `${v}h`
+                    });
+                    setLegend(fig, []);
+                    setNote(fig, "brave.exe accounts for 72.2% of logged time because AI platforms, streaming, messaging, and research all run inside browser tabs. Specific private domains are omitted.");
+                } else {
+                    const W = getStageWidth(stage);
+                    const isNarrow = W < 500;
+                    const rows = DATA.activity.scores;
+                    const rowH = isNarrow ? 25 : 24;
+                    const gap = 5;
+                    const labelW = isNarrow ? 102 : 146;
+                    const rightPad = isNarrow ? 14 : 26;
+                    const plotW = Math.max(120, W - labelW - rightPad);
+                    const minV = -2950;
+                    const maxV = 1850;
+                    const xOf = (v) => labelW + ((v - minV) / (maxV - minV)) * plotW;
+                    const x0 = xOf(0);
+                    const padTop = 14;
+                    const padBot = 28;
+                    const dividerGap = 12;
+                    const H = padTop + rows.length * (rowH + gap) - gap + dividerGap + padBot;
+
+                    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+                    const ticks = isNarrow ? [-2500, -1500, 0, 1500] : [-2500, -1500, -500, 0, 500, 1500];
+
+                    ticks.forEach((tv) => {
+                        const x = xOf(tv);
+                        const isZero = tv === 0;
+                        const axisLine = el("line", {
+                            x1: x, x2: x, y1: padTop - 4, y2: H - padBot,
+                            stroke: isZero ? C("--ink-2") : C("--grid"),
+                            "stroke-width": isZero ? 1.2 : 1,
+                            class: isZero ? "anim-axis-y" : ""
+                        }, svg);
+                        if (isZero) axisLine.style.transformOrigin = `${x}px ${padTop}px`;
+                        txt(tv === 0 ? "0" : (tv > 0 ? `+${tv}` : `${tv}`), {
+                            x, y: H - padBot + 16, "text-anchor": "middle",
+                            fill: C("--muted"), "font-family": "var(--mono)", "font-size": isNarrow ? 9.2 : 9.8
+                        }, svg);
+                    });
+
+                    const rowsG = el("g", {}, svg);
+                    rows.forEach((r, idx) => {
+                        const extraY = r.v < 0 ? dividerGap : 0;
+                        const y = padTop + idx * (rowH + gap) + extraY;
+                        const cy = y + rowH / 2;
+                        const bh = rowH - 7;
+                        const by = y + (rowH - bh) / 2;
+
+                        if (idx === 10) {
+                            el("line", {
+                                x1: labelW, x2: W - rightPad,
+                                y1: y - dividerGap / 2 - gap / 2, y2: y - dividerGap / 2 - gap / 2,
+                                stroke: C("--rule"), "stroke-dasharray": "3 3", "stroke-width": 1
+                            }, svg);
+                        }
+
+                        const g = el("g", { class: "data-row" }, rowsG);
+                        el("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }, g);
+
+                        txt(trunc(r.label, isNarrow ? 14 : 20), {
+                            x: labelW - 10, y: cy + 3.5, "text-anchor": "end",
+                            fill: C("--ink"), "font-family": "var(--sans)",
+                            "font-size": isNarrow ? 10 : 10.8, "font-weight": 500
+                        }, g);
+
+                        const pos = r.v >= 0;
+                        const bx = pos ? x0 : xOf(r.v);
+                        const bw = Math.max(1.5, Math.abs(xOf(r.v) - x0));
+                        const bar = el("rect", {
+                            x: bx, y: by, width: bw, height: bh, rx: 1.5,
+                            fill: C(pos ? "--sage" : "--terracotta"),
+                            class: "anim-bar bar-x"
+                        }, g);
+                        bar.style.transformOrigin = `${x0}px ${cy}px`;
+                        bar.style.setProperty("--delay", `${40 + idx * 32}ms`);
+
+                        const lbl = isNarrow
+                            ? (Math.abs(r.v) >= 1000 ? `${pos ? "+" : "−"}${(Math.abs(r.v) / 1000).toFixed(1)}k` : `${pos ? "+" : "−"}${Math.round(Math.abs(r.v))}`)
+                            : `${pos ? "+" : "−"}${Math.abs(r.v).toFixed(1)}`;
+                        const needFlipLeft = pos && (W - (bx + bw) < (isNarrow ? 34 : 52));
+                        const needFlipRight = !pos && (bx - labelW < (isNarrow ? 34 : 54));
+                        const tx = pos
+                            ? (needFlipLeft ? x0 - 6 : bx + bw + 6)
+                            : (needFlipRight ? x0 + 6 : bx - 6);
+                        const anchor = pos
+                            ? (needFlipLeft ? "end" : "start")
+                            : (needFlipRight ? "start" : "end");
+
+                        const valTxt = txt(lbl, {
+                            x: tx, y: cy + 3.5, "text-anchor": anchor,
+                            fill: C("--ink-2"), "font-family": "var(--mono)",
+                            "font-size": isNarrow ? 9 : 9.8, class: "anim-fade"
+                        }, g);
+                        valTxt.style.setProperty("--delay", `${200 + idx * 32}ms`);
+
+                        g.addEventListener("pointerenter", (e) => {
+                            rowsG.classList.add("has-row-focus");
+                            g.classList.add("is-active");
+                            showTip(e, r.label, [["Category", r.sub], ["Score impact", `${pos ? "+" : "−"}${Math.abs(r.v).toFixed(1)}`]]);
+                        });
+                        g.addEventListener("pointermove", moveTip);
+                        g.addEventListener("pointerleave", () => {
+                            rowsG.classList.remove("has-row-focus");
+                            g.classList.remove("is-active");
+                            hideTip();
+                        });
+                    });
+
+                    setLegend(fig, [
+                        { label: "Top productive weights", color: "--sage" },
+                        { label: "Top distracting weights", color: "--terracotta" }
+                    ]);
+                    setNote(fig, "Showing top 10 productive categories vs. distracting media categories. Streaming (−2,366.2) is nearly balanced by AI Platforms (+1,292.5) and AI-assisted Study (+1,022.2) alone.");
+                }
+            }
+
+            /* ---------------- FIG 02: GoatCounter & Google Analytics ---------------- */
+            function renderWeb(fig) {
+                const stage = fig.querySelector("[data-stage]");
+                stage.innerHTML = "";
+                const mode = state.web;
+                const total = DATA.web.gcTotal;
+
+                renderKPIs(fig, [
+                    { label: "GoatCounter visits", display: "1,075", num: 1075, commas: true, tone: "accent", note: "Apr 14 – Dec 30, 2026" },
+                    { label: "GA4 active users", display: "836", num: 836, tone: "sage", note: "833 new · 2026 YTD" },
+                    { label: "GA4 views & events", display: "3.3k", num: 3.3, dec: 1, suffix: "k", tone: "ochre", note: "10k total events" }
+                ]);
+
+                if (mode === "pages") {
+                    drawHBars(stage, DATA.web.pages.map((d) => ({
+                        label: d.label,
+                        sub: d.sub,
+                        value: d.v,
+                        color: d.label === "/" ? "--accent" : "--sage",
+                        rightLabel: `${d.v} · ${((d.v / total) * 100).toFixed(1)}%`,
+                        tipRows: [["Visits", String(d.v)], ["Share", `${((d.v / total) * 100).toFixed(1)}%`], ["Type", d.sub]]
+                    })), {
+                        rowH: 34, gap: 6, maxV: 740, ticks: [0, 200, 400, 600],
+                        fmtTick: (v) => String(v)
+                    });
+                    setLegend(fig, [
+                        { label: "Portfolio home", color: "--accent" },
+                        { label: "Blog posts", color: "--sage" }
+                    ]);
+                    setNote(fig, "All 6 paths sum exactly to 1,075 GoatCounter visits. In GA4's last 7 days, channels were Direct (14), Organic Social (7), Referral (6), and AI Assistant (2).");
+                } else if (mode === "devices") {
+                    const W = getStageWidth(stage);
+                    const isNarrow = W < 520;
+                    const groups = [
+                        { title: "Operating Systems", items: DATA.web.os },
+                        { title: "Browsers", items: DATA.web.browsers },
+                        { title: "Screen Sizes", items: DATA.web.sizes }
+                    ];
+                    const barH = 16;
+                    const rowGap = 7;
+                    const groupGap = 24;
+                    const labelW = isNarrow ? 98 : 130;
+                    const rightW = isNarrow ? 82 : 96;
+                    const plotW = Math.max(80, W - labelW - rightW);
+
+                    let curY = 20;
+                    groups.forEach((grp) => {
+                        grp._y = curY;
+                        curY += 16 + grp.items.length * (barH + rowGap) - rowGap + groupGap;
+                    });
+                    const H = curY - groupGap + 10;
+                    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+                    const rowsG = el("g", {}, svg);
+                    let animIdx = 0;
+
+                    groups.forEach((grp) => {
+                        txt(grp.title.toUpperCase(), {
+                            x: 0, y: grp._y, fill: C("--muted"),
+                            "font-family": "var(--mono)", "font-size": 9.8, "letter-spacing": "0.09em", "font-weight": 500
+                        }, svg);
+
+                        let y = grp._y + 12;
+                        grp.items.forEach((d) => {
+                            const cy = y + barH / 2;
+                            const pct = (d.v / total) * 100;
+                            const bw = Math.max(1.5, (d.v / total) * plotW);
+                            const g = el("g", { class: "data-row" }, rowsG);
+                            el("rect", { x: 0, y: y - 2, width: W, height: barH + 4, fill: "transparent" }, g);
+
+                            txt(d.label, {
+                                x: labelW - 10, y: cy + 3.5, "text-anchor": "end",
+                                fill: C("--ink"), "font-family": "var(--sans)", "font-size": isNarrow ? 10 : 10.8, "font-weight": 500
+                            }, g);
+
+                            el("rect", {
+                                x: labelW, y: y + 1, width: plotW, height: barH - 2, rx: 1.5,
+                                fill: C("--surface-2")
+                            }, g);
+
+                            const bar = el("rect", {
+                                x: labelW, y: y + 1, width: bw, height: barH - 2, rx: 1.5,
+                                fill: C(d.color), class: "anim-bar bar-x"
+                            }, g);
+                            bar.style.transformOrigin = `${labelW}px ${cy}px`;
+                            bar.style.setProperty("--delay", `${30 + animIdx * 24}ms`);
+
+                            const vt = txt(`${pct >= 1 ? pct.toFixed(0) : pct.toFixed(1)}% · ${d.v}`, {
+                                x: labelW + plotW + 8, y: cy + 3.5, "text-anchor": "start",
+                                fill: C("--ink-2"), "font-family": "var(--mono)", "font-size": isNarrow ? 9.4 : 10, class: "anim-fade"
+                            }, g);
+                            vt.style.setProperty("--delay", `${180 + animIdx * 24}ms`);
+
+                            g.addEventListener("pointerenter", (e) => {
+                                rowsG.classList.add("has-row-focus");
+                                g.classList.add("is-active");
+                                showTip(e, `${grp.title}: ${d.label}`, [["Visits", String(d.v)], ["Share", `${pct.toFixed(1)}%`]]);
+                            });
+                            g.addEventListener("pointermove", moveTip);
+                            g.addEventListener("pointerleave", () => {
+                                rowsG.classList.remove("has-row-focus");
+                                g.classList.remove("is-active");
+                                hideTip();
+                            });
+
+                            y += barH + rowGap;
+                            animIdx++;
+                        });
+                    });
+
+                    setLegend(fig, []);
+                    setNote(fig, "Clearly mobile-first: 63% of visits arrive on phones (55% Android, 8% iOS) and 91% use Chrome. Every group sums to 1,075 visits.");
+                } else if (mode === "referrers") {
+                    drawHBars(stage, DATA.web.referrers.map((d) => ({
+                        label: d.label,
+                        value: d.v,
+                        color: d.color,
+                        rightLabel: `${d.v} · ${((d.v / total) * 100).toFixed(1)}%`,
+                        tipRows: [["Visits", String(d.v)], ["Share", `${((d.v / total) * 100).toFixed(1)}%`]]
+                    })), { maxV: 520, ticks: [0, 150, 300, 450], fmtTick: (v) => String(v) });
+                    setLegend(fig, [
+                        { label: "Instagram (184 combined)", color: "--terracotta" },
+                        { label: "LinkedIn (63 combined)", color: "--accent" },
+                        { label: "Google Search", color: "--sage" }
+                    ]);
+                    setNote(fig, "Instagram (l.instagram.com + ig) sends 184 visits (17.1%), nearly triple LinkedIn (63 visits). 'Other referrers' = 299 remaining visits not expanded in the screenshot.");
+                } else {
+                    drawHBars(stage, DATA.web.geo.map((d) => ({
+                        label: d.label,
+                        value: d.v,
+                        color: d.color,
+                        rightLabel: `${d.v} · ${((d.v / total) * 100).toFixed(1)}%`,
+                        tipRows: [["Visits", String(d.v)], ["Share", `${((d.v / total) * 100).toFixed(1)}%`]]
+                    })), { maxV: 1060, ticks: [0, 250, 500, 750, 1000], fmtTick: (v) => String(v) });
+                    setLegend(fig, []);
+                    setNote(fig, "India accounts for 90% of GoatCounter traffic, followed by the US (7%) and Canada (1%). 98% of visits (1,053) report English as the browser language.");
+                }
+            }
+
+            /* ---------------- FIG 03: Tokscale ---------------- */
+            function renderTokscale(fig) {
+                const stage = fig.querySelector("[data-stage]");
+                const mixWrap = fig.querySelector("[data-mix]");
+                stage.innerHTML = "";
+                const mode = state.tokscale;
+
+                renderKPIs(fig, [
+                    { label: "All-time tokens", display: "4.5B", num: 4.5, dec: 1, suffix: "B", tone: "accent", note: "1,122 sessions · rank #1,965" },
+                    { label: "Implied API cost", display: "$1.01K", num: 1.01, dec: 2, prefix: "$", suffix: "K", tone: "terracotta", note: "CLI rows 1–42: $1,017.79" },
+                    { label: "Cache-read share", display: "91.7%", num: 91.7, dec: 1, suffix: "%", tone: "sage", note: "Free models: 65.7% of volume" }
+                ]);
+
+                // Token mix thin stacked bar
+                mixWrap.innerHTML = "";
+                const mh = htm("div", "mix-head", "<span>Token mix (all-time web snapshot)</span><span>4.5B total</span>", mixWrap);
+                void mh;
+                const mbar = htm("div", "mix-bar", "", mixWrap);
+                const mlabels = htm("div", "mix-labels", "", mixWrap);
+                DATA.tokscale.mix.forEach((seg, i) => {
+                    const s = htm("div", "mix-seg", "", mbar);
+                    s.style.width = `${Math.max(seg.pct, 0.35)}%`;
+                    s.style.background = C(seg.color);
+                    s.style.setProperty("--delay", `${80 + i * 70}ms`);
+                    s.addEventListener("pointerenter", (e) => showTip(e, seg.label, [["Tokens", seg.display], ["Share", `${seg.pct}%`]]));
+                    s.addEventListener("pointermove", moveTip);
+                    s.addEventListener("pointerleave", hideTip);
+
+                    const lbl = htm("span", "", "", mlabels);
+                    const dot = htm("i", "mix-dot", "", lbl);
+                    dot.style.background = C(seg.color);
+                    lbl.appendChild(document.createTextNode(`${seg.label} ${seg.display} (${seg.pct}%)`));
+                });
+
+                if (mode === "volume") {
+                    drawHBars(stage, DATA.tokscale.topVolume.map((d) => ({
+                        label: d.m,
+                        value: d.total,
+                        color: d.free ? "--sage" : "--terracotta",
+                        rightLabel: d.free ? `${d.total.toFixed(1)}M · free` : `${d.total.toFixed(1)}M · $${Math.round(d.cost)}`,
+                        tipRows: [
+                            ["Provider", d.prov],
+                            ["Total tokens", `${d.total.toFixed(1)}M`],
+                            ["Implied cost", d.free ? "$0.00 (free)" : `$${d.cost.toFixed(2)}`],
+                            ["Cache multiplier", `${d.cacheX}×`],
+                            ["Latency (ms/1K)", d.ms !== null ? `${d.ms} ms` : "—"]
+                        ]
+                    })), {
+                        monoLabels: true, rowH: 23, gap: 5, labelW: getStageWidth(stage) < 520 ? 124 : 204,
+                        rightW: getStageWidth(stage) < 520 ? 90 : 112,
+                        maxV: 880, ticks: [0, 200, 400, 600, 800], fmtTick: (v) => `${v}M`
+                    });
+                    setLegend(fig, [
+                        { label: "Free tier models (2.97B / 65.7%)", color: "--sage" },
+                        { label: "Paid API models (1.55B / 34.3%)", color: "--terracotta" }
+                    ]);
+                    setNote(fig, "Top 14 of 78 models from the Tokscale CLI snapshot. Totals reflect the slightly later CLI capture than the morning web sync (e.g. muse-ember-1.1-free: 797.3M vs. 753.5M).");
+                } else if (mode === "cost") {
+                    const totalCost = DATA.tokscale.costShare.reduce((s, d) => s + d.cost, 0);
+                    drawHBars(stage, DATA.tokscale.costShare.map((d) => {
+                        const pct = (d.cost / totalCost) * 100;
+                        return {
+                            label: d.m,
+                            value: d.cost,
+                            color: d.m.includes("other") ? "--pewter" : (d.m.startsWith("gpt") ? "--accent" : (d.m.startsWith("claude") ? "--terracotta" : "--ochre")),
+                            rightLabel: `$${d.cost.toFixed(0)} · ${pct.toFixed(1)}%`,
+                            tipRows: [
+                                ["Provider", d.prov],
+                                ["Implied cost", `$${d.cost.toFixed(2)}`],
+                                ["Cost share", `${pct.toFixed(1)}%`],
+                                ["Tokens", `${d.total.toFixed(1)}M`],
+                                ["Cost / 1M", d.perM !== null ? `$${d.perM.toFixed(2)}` : "Mixed"]
+                            ]
+                        };
+                    }), {
+                        monoLabels: true, rowH: 23, gap: 5, labelW: getStageWidth(stage) < 520 ? 118 : 168,
+                        rightW: getStageWidth(stage) < 520 ? 84 : 104,
+                        maxV: 420, ticks: [0, 100, 200, 300, 400], fmtTick: (v) => `$${v}`
+                    });
+                    setLegend(fig, [
+                        { label: "OpenAI", color: "--accent" },
+                        { label: "Anthropic", color: "--terracotta" },
+                        { label: "OpenCode Go / Google", color: "--ochre" },
+                        { label: "Other paid", color: "--pewter" }
+                    ]);
+                    setNote(fig, "Implied API cost totals $1,017.79 across 29 paid models in CLI rows 1–42 (morning web profile showed $1.01K). Just 3 models — gpt-5.4, claude-opus-4-6, and gpt-5.5 — account for 65.4% of spend.");
+                } else {
+                    const W = getStageWidth(stage);
+                    const isNarrow = W < 520;
+                    const H = isNarrow ? 290 : 340;
+                    const ml = isNarrow ? 44 : 54;
+                    const mr = isNarrow ? 22 : 30;
+                    const mt = 24;
+                    const mb = 44;
+                    const pw = W - ml - mr;
+                    const ph = H - mt - mb;
+                    const xOf = (ms) => ml + (ms / 400) * pw;
+                    const yOf = (cx) => mt + ph - (cx / 100) * ph;
+
+                    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+
+                    // Sweet-spot highlight wash
+                    el("rect", {
+                        x: xOf(0), y: yOf(100), width: xOf(160) - xOf(0), height: yOf(20) - yOf(100),
+                        fill: C("--wash-note"), class: "anim-area"
+                    }, svg);
+                    txt("Fast + high cache", {
+                        x: xOf(8), y: yOf(96), fill: C("--accent"), "font-family": "var(--serif)",
+                        "font-style": "italic", "font-size": isNarrow ? 9.5 : 11, class: "anim-fade"
+                    }, svg);
+
+                    // Grid
+                    [0, 25, 50, 75, 100].forEach((yv) => {
+                        const y = yOf(yv);
+                        el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: yv === 0 ? C("--ink-2") : C("--grid"), "stroke-width": 1 }, svg);
+                        txt(`${yv}×`, { x: ml - 8, y: y + 3.5, "text-anchor": "end", fill: C("--muted"), "font-family": "var(--mono)", "font-size": 9.8 }, svg);
+                    });
+                    [0, 100, 200, 300, 400].forEach((xv) => {
+                        const x = xOf(xv);
+                        el("line", { x1: x, x2: x, y1: mt, y2: H - mb, stroke: xv === 0 ? C("--ink-2") : C("--grid"), "stroke-width": 1 }, svg);
+                        txt(`${xv}ms`, { x, y: H - mb + 16, "text-anchor": "middle", fill: C("--muted"), "font-family": "var(--mono)", "font-size": 9.8 }, svg);
+                    });
+
+                    txt("Latency (ms per 1K tokens — lower is faster)", {
+                        x: ml + pw / 2, y: H - 6, "text-anchor": "middle",
+                        fill: C("--muted"), "font-family": "var(--sans)", "font-size": 10.5
+                    }, svg);
+                    txt("Cache× multiplier", {
+                        x: 13, y: mt + ph / 2, "text-anchor": "middle",
+                        transform: `rotate(-90 13 ${mt + ph / 2})`,
+                        fill: C("--muted"), "font-family": "var(--sans)", "font-size": 10.5
+                    }, svg);
+
+                    const ptsG = el("g", {}, svg);
+                    const sorted = [...DATA.tokscale.scatter].sort((a, b) => b.total - a.total);
+                    sorted.forEach((d, idx) => {
+                        const cx = xOf(d.ms);
+                        const cy = yOf(d.cacheX);
+                        const r = Math.max(4.5, Math.min(isNarrow ? 15 : 21, Math.sqrt(d.total) * (isNarrow ? 0.54 : 0.72)));
+                        const col = C(d.free ? "--sage" : "--accent");
+                        const g = el("g", { class: "focus-item" }, ptsG);
+
+                        if (d.m === "muse-ember-1.1-free") {
+                            el("circle", { cx, cy, r: 5, fill: "none", stroke: col, class: "pulse-ring" }, g);
+                        }
+
+                        const c = el("circle", {
+                            cx, cy, r, fill: col, "fill-opacity": 0.24, stroke: col, "stroke-width": 1.6,
+                            class: "anim-dot"
+                        }, g);
+                        c.style.transformOrigin = `${cx}px ${cy}px`;
+                        c.style.setProperty("--delay", `${60 + idx * 32}ms`);
+
+                        if (d.label && (!isNarrow || ["muse-ember-1.1", "claude-opus-5-5", "muse-spark-1.3"].includes(d.label))) {
+                            const lt = txt(d.label, {
+                                x: cx + (d.dx || 10), y: cy + (d.dy || 4),
+                                "text-anchor": d.anchor || "start",
+                                fill: C("--ink"), "font-family": "var(--serif)", "font-style": "italic",
+                                "font-size": isNarrow ? 9.5 : 10.8,
+                                "paint-order": "stroke", stroke: C("--surface"), "stroke-width": 4.2, "stroke-linejoin": "round",
+                                class: "anim-fade"
+                            }, g);
+                            lt.style.setProperty("--delay", `${280 + idx * 32}ms`);
+                        }
+
+                        g.addEventListener("pointerenter", (e) => {
+                            ptsG.classList.add("has-focus");
+                            g.classList.add("is-active");
+                            showTip(e, d.m, [
+                                ["Tier", d.free ? "Free" : "Paid"],
+                                ["Total tokens", `${d.total.toFixed(1)}M`],
+                                ["Cache×", `${d.cacheX}×`],
+                                ["Latency", `${d.ms} ms / 1K`]
+                            ]);
+                        });
+                        g.addEventListener("pointermove", moveTip);
+                        g.addEventListener("pointerleave", () => {
+                            ptsG.classList.remove("has-focus");
+                            g.classList.remove("is-active");
+                            hideTip();
+                        });
+                    });
+
+                    setLegend(fig, [
+                        { label: "Free model (size = √tokens)", color: "--sage" },
+                        { label: "Paid model", color: "--accent" }
+                    ]);
+                    setNote(fig, "20 measured models (≤400 ms/1K). Excluded outliers for readability: glm-5.1:cloud (494 ms, 0×), qwen3.5:397b-cloud (668 ms, 0×), kimi-k2.6 (1.1 s, 0.1×), and gemini-3.8-flash (16.5 s, 3.6×).");
+                }
+            }
+
+            /* ---------------- FIG 04: TrafficMonitor ---------------- */
+            function renderTraffic(fig) {
+                const stage = fig.querySelector("[data-stage]");
+                stage.innerHTML = "";
+                const mode = state.traffic;
+                const isMonthly = mode === "monthly";
+                const data = isMonthly ? DATA.traffic.monthly : DATA.traffic.quarterly;
+
+                renderKPIs(fig, [
+                    { label: "2026 total traffic", display: "2.24 TB", num: 2.24, dec: 2, suffix: " TB", tone: "accent", note: "+117.8 GB in Dec 2025" },
+                    { label: "Download share", display: "92.1%", num: 92.1, dec: 1, suffix: "%", tone: "sage", note: "2.06 TB down · 181.6 GB up" },
+                    { label: "Peak month", display: "304.5 GB", num: 304.5, dec: 1, suffix: " GB", tone: "ochre", note: "Dec 2026 · 4.25× July low" }
+                ]);
+
+                const W = getStageWidth(stage);
+                const isNarrow = W < 500;
+                const H = isNarrow ? 255 : 290;
+                const ml = isNarrow ? 44 : 52;
+                const mr = 18;
+                const mt = 28;
+                const mb = 36;
+                const pw = W - ml - mr;
+                const ph = H - mt - mb;
+                const maxV = isMonthly ? 350 : 700;
+                const ticks = isMonthly ? [0, 100, 200, 300] : [0, 200, 400, 600];
+                const yOf = (v) => mt + ph - (v / maxV) * ph;
+                const step = pw / data.length;
+                const bw = Math.min(isMonthly ? 36 : 72, step * 0.64);
+
+                const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+
+                ticks.forEach((tv) => {
+                    const y = yOf(tv);
+                    el("line", {
+                        x1: ml, x2: W - mr, y1: y, y2: y,
+                        stroke: tv === 0 ? C("--ink-2") : C("--grid"), "stroke-width": 1
+                    }, svg);
+                    txt(`${tv} GB`, {
+                        x: ml - 7, y: y + 3.5, "text-anchor": "end",
+                        fill: C("--muted"), "font-family": "var(--mono)", "font-size": isNarrow ? 8.8 : 9.6
+                    }, svg);
+                });
+
+                if (isMonthly) {
+                    const avgY = yOf(190.9);
+                    el("line", {
+                        x1: ml, x2: W - mr, y1: avgY, y2: avgY,
+                        stroke: C("--muted"), "stroke-width": 1.1, "stroke-dasharray": "4 4",
+                        class: "anim-dash"
+                    }, svg);
+                    txt("2026 avg: 191 GB", {
+                        x: ml + 6, y: avgY - 6, fill: C("--muted"),
+                        "font-family": "var(--serif)", "font-style": "italic", "font-size": isNarrow ? 9.5 : 10.6,
+                        "paint-order": "stroke", stroke: C("--surface"), "stroke-width": 4,
+                        class: "anim-fade"
+                    }, svg);
+                }
+
+                const barsG = el("g", {}, svg);
+                data.forEach((d, i) => {
+                    const cx = ml + step * (i + 0.5);
+                    const x = cx - bw / 2;
+                    const baseY = yOf(0);
+                    const downH = baseY - yOf(d.down);
+                    const upH = yOf(d.down) - yOf(d.down + d.up);
+                    const g = el("g", { class: "data-row" }, barsG);
+
+                    el("rect", { x: ml + step * i, y: mt, width: step, height: ph + mb, fill: "transparent" }, g);
+
+                    const bDown = el("rect", {
+                        x, y: baseY - downH, width: bw, height: downH, rx: 0,
+                        fill: C(d.k === "26/07" ? "--accent-soft" : "--accent"),
+                        class: "anim-bar bar-y"
+                    }, g);
+                    bDown.style.transformOrigin = `${cx}px ${baseY}px`;
+                    bDown.style.setProperty("--delay", `${40 + i * 32}ms`);
+
+                    const bUp = el("rect", {
+                        x, y: baseY - downH - upH, width: bw, height: Math.max(1.5, upH), rx: 1.5,
+                        fill: C("--ochre"),
+                        class: "anim-bar bar-y"
+                    }, g);
+                    bUp.style.transformOrigin = `${cx}px ${baseY}px`;
+                    bUp.style.setProperty("--delay", `${100 + i * 32}ms`);
+
+                    // Axis label (skip alternating on narrow monthly)
+                    if (!isMonthly || !isNarrow || i % 2 === 0 || i === data.length - 1) {
+                        txt(d.k, {
+                            x: cx, y: H - mb + 17, "text-anchor": "middle",
+                            fill: C("--muted"), "font-family": "var(--mono)", "font-size": isNarrow ? 8.6 : 9.4
+                        }, g);
+                    }
+
+                    if (!isMonthly) {
+                        const tl = txt(`${d.tot.toFixed(1)}`, {
+                            x: cx, y: baseY - downH - upH - 7, "text-anchor": "middle",
+                            fill: C("--ink-2"), "font-family": "var(--mono)", "font-size": isNarrow ? 9.2 : 10,
+                            class: "anim-fade"
+                        }, g);
+                        tl.style.setProperty("--delay", `${280 + i * 32}ms`);
+                    } else if (d.k === "26/07") {
+                        const ann = txt("Jul dip · 71.6", {
+                            x: cx, y: baseY - downH - upH - 8, "text-anchor": "middle",
+                            fill: C("--terracotta"), "font-family": "var(--serif)", "font-style": "italic",
+                            "font-size": isNarrow ? 9.2 : 10.6,
+                            "paint-order": "stroke", stroke: C("--surface"), "stroke-width": 4,
+                            class: "anim-fade"
+                        }, g);
+                        ann.style.setProperty("--delay", "460ms");
+                    } else if (d.k === "26/12") {
+                        const ann = txt("Peak · 304.5", {
+                            x: cx - (isNarrow ? 10 : 4), y: baseY - downH - upH - 8, "text-anchor": isNarrow ? "end" : "end",
+                            fill: C("--ink"), "font-family": "var(--serif)", "font-style": "italic",
+                            "font-size": isNarrow ? 9.2 : 10.6,
+                            "paint-order": "stroke", stroke: C("--surface"), "stroke-width": 4,
+                            class: "anim-fade"
+                        }, g);
+                        ann.style.setProperty("--delay", "520ms");
+                    }
+
+                    g.addEventListener("pointerenter", (e) => {
+                        barsG.classList.add("has-row-focus");
+                        g.classList.add("is-active");
+                        const upPct = ((d.up / d.tot) * 100).toFixed(1);
+                        showTip(e, d.full, [
+                            ["Download", `${d.down.toFixed(2)} GB`],
+                            ["Upload", `${d.up.toFixed(2)} GB (${upPct}%)`],
+                            ["Total", `${d.tot.toFixed(2)} GB`]
+                        ]);
+                    });
+                    g.addEventListener("pointermove", moveTip);
+                    g.addEventListener("pointerleave", () => {
+                        barsG.classList.remove("has-row-focus");
+                        g.classList.remove("is-active");
+                        hideTip();
+                    });
+                });
+
+                setLegend(fig, [
+                    { label: "Download", color: "--accent" },
+                    { label: "Upload", color: "--ochre" },
+                    ...(isMonthly ? [{ label: "2026 monthly avg (191 GB)", kind: "dashed" }] : [])
+                ]);
+                setNote(fig, isMonthly
+                    ? "TrafficMonitor defaults to a logarithmic bar scale, which hides how extreme the July low (71.6 GB) and December peak (304.5 GB) really are."
+                    : "*2025 Q4 contains December 2025 only (117.82 GB). All four 2026 quarters sum exactly to 2,291.13 GB (~2.24 TB).");
+            }
+
+            /* ---------------- FIG 05: Travel Analytics ---------------- */
+            function renderTravel(fig) {
+                const stage = fig.querySelector("[data-stage]");
+                stage.innerHTML = "";
+                const mode = state.travel;
+
+                renderKPIs(fig, [
+                    { label: "Total spend (7 trips)", display: "₹8,249", num: 8249, prefix: "₹", commas: true, tone: "terracotta", note: "Median trip: ₹290 · 19 legs" },
+                    { label: "Avg door-to-door", display: "4h 36m", tone: "accent", note: "85.5% moving · 40m avg wait" },
+                    { label: "Top bottleneck", display: "42m", num: 42, suffix: "m", tone: "ochre", note: "Dadar avg · 45% of all wait" }
+                ]);
+
+                if (mode === "scatter") {
+                    const W = getStageWidth(stage);
+                    const isNarrow = W < 500;
+                    const H = isNarrow ? 275 : 310;
+                    const ml = isNarrow ? 44 : 52;
+                    const mr = 22;
+                    const mt = 24;
+                    const mb = 44;
+                    const pw = W - ml - mr;
+                    const ph = H - mt - mb;
+                    const xMin = 200, xMax = 410;
+                    const yMin = 0, yMax = 4200;
+                    const xOf = (m) => ml + ((m - xMin) / (xMax - xMin)) * pw;
+                    const yOf = (c) => mt + ph - ((c - yMin) / (yMax - yMin)) * ph;
+
+                    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+
+                    // Best-value zone
+                    el("rect", {
+                        x: xOf(200), y: yOf(1000), width: xOf(270) - xOf(200), height: yOf(0) - yOf(1000),
+                        fill: C("--wash-note"), class: "anim-area"
+                    }, svg);
+                    txt("Best value zone", {
+                        x: xOf(206), y: yOf(880), fill: C("--accent"),
+                        "font-family": "var(--serif)", "font-style": "italic", "font-size": isNarrow ? 9.2 : 10.6,
+                        class: "anim-fade"
+                    }, svg);
+
+                    [0, 1000, 2000, 3000, 4000].forEach((yv) => {
+                        const y = yOf(yv);
+                        el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: yv === 0 ? C("--ink-2") : C("--grid"), "stroke-width": 1 }, svg);
+                        txt(yv === 0 ? "₹0" : `₹${yv / 1000}k`, {
+                            x: ml - 8, y: y + 3.5, "text-anchor": "end",
+                            fill: C("--muted"), "font-family": "var(--mono)", "font-size": 9.8
+                        }, svg);
+                    });
+                    [[210, "3h30m"], [270, "4h30m"], [330, "5h30m"], [390, "6h30m"]].forEach(([xv, lbl]) => {
+                        const x = xOf(xv);
+                        el("line", { x1: x, x2: x, y1: mt, y2: H - mb, stroke: C("--grid"), "stroke-width": 1 }, svg);
+                        txt(lbl, { x, y: H - mb + 16, "text-anchor": "middle", fill: C("--muted"), "font-family": "var(--mono)", "font-size": 9.5 }, svg);
+                    });
+
+                    txt("Door-to-door trip duration (faster → left)", {
+                        x: ml + pw / 2, y: H - 6, "text-anchor": "middle", fill: C("--muted"), "font-family": "var(--sans)", "font-size": 10.4
+                    }, svg);
+
+                    const gPts = el("g", {}, svg);
+                    DATA.travel.trips.forEach((t, i) => {
+                        const cx = xOf(t.mins);
+                        const cy = yOf(t.cost);
+                        const isMum = t.dir.startsWith("MUM");
+                        const col = C(isMum ? "--accent" : "--terracotta");
+                        const g = el("g", { class: "focus-item" }, gPts);
+
+                        if (t.cost === 730) {
+                            el("circle", { cx, cy, r: 5, fill: "none", stroke: col, class: "pulse-ring" }, g);
+                        }
+
+                        const dot = el("circle", {
+                            cx, cy, r: t.cost > 2000 ? 7.5 : 6,
+                            fill: t.cost > 2000 || t.cost === 730 ? col : C("--surface"),
+                            stroke: col, "stroke-width": 2, class: "anim-dot"
+                        }, g);
+                        dot.style.transformOrigin = `${cx}px ${cy}px`;
+                        dot.style.setProperty("--delay", `${80 + i * 55}ms`);
+
+                        if (t.cost === 3853) {
+                            txt("Cab · ₹3,853 (4h 06m)", {
+                                x: cx + 11, y: cy + 4, fill: C("--ink"),
+                                "font-family": "var(--serif)", "font-style": "italic", "font-size": isNarrow ? 9.2 : 10.5,
+                                "paint-order": "stroke", stroke: C("--surface"), "stroke-width": 4, class: "anim-fade"
+                            }, g);
+                        } else if (t.cost === 2763) {
+                            txt("Cab · ₹2,763 (3h 38m)", {
+                                x: cx + 11, y: cy + 4, fill: C("--ink"),
+                                "font-family": "var(--serif)", "font-style": "italic", "font-size": isNarrow ? 9.2 : 10.5,
+                                "paint-order": "stroke", stroke: C("--surface"), "stroke-width": 4, class: "anim-fade"
+                            }, g);
+                        } else if (t.cost === 730 && !isNarrow) {
+                            txt("Express · ₹730 (3h 47m)", {
+                                x: cx + 10, y: cy - 8, fill: C("--ink-2"),
+                                "font-family": "var(--serif)", "font-style": "italic", "font-size": 10.3,
+                                "paint-order": "stroke", stroke: C("--surface"), "stroke-width": 4, class: "anim-fade"
+                            }, g);
+                        } else if (t.cost === 169 && !isNarrow) {
+                            txt("Cheapest · ₹169", {
+                                x: cx, y: cy - 12, "text-anchor": "middle", fill: C("--ink-2"),
+                                "font-family": "var(--serif)", "font-style": "italic", "font-size": 10.1,
+                                "paint-order": "stroke", stroke: C("--surface"), "stroke-width": 4, class: "anim-fade"
+                            }, g);
+                        }
+
+                        const hrs = Math.floor(t.mins / 60), rem = t.mins % 60;
+                        g.addEventListener("pointerenter", (e) => {
+                            gPts.classList.add("has-focus");
+                            g.classList.add("is-active");
+                            showTip(e, `${t.date} · ${t.dir}`, [
+                                ["Route", t.route],
+                                ["Door-to-door", `${hrs}h ${String(rem).padStart(2, "0")}m`],
+                                ["Wait time", `${t.wait}m`],
+                                ["Total cost", `₹${t.cost.toLocaleString("en-IN")}`]
+                            ]);
+                        });
+                        g.addEventListener("pointermove", moveTip);
+                        g.addEventListener("pointerleave", () => {
+                            gPts.classList.remove("has-focus");
+                            g.classList.remove("is-active");
+                            hideTip();
+                        });
+                    });
+
+                    setLegend(fig, [
+                        { label: "Mumbai → Nashik (4 trips)", color: "--accent" },
+                        { label: "Nashik → Mumbai (3 trips)", color: "--terracotta" }
+                    ]);
+                    setNote(fig, "Taking the auto → express combo (₹730, 3h 47m) saved ₹2,033–₹3,123 versus a cab while adding just 9 minutes over the fastest drive.");
+                } else if (mode === "modes") {
+                    const W = getStageWidth(stage);
+                    const isNarrow = W < 500;
+                    const rows = DATA.travel.modes;
+                    const rowH = 38;
+                    const gap = 8;
+                    const labelW = isNarrow ? 92 : 114;
+                    const rightW = isNarrow ? 64 : 84;
+                    const plotW = Math.max(90, W - labelW - rightW);
+                    const padTop = 14, padBot = 28;
+                    const H = padTop + rows.length * (rowH + gap) - gap + padBot;
+                    const xOf = (p) => labelW + (p / 95) * plotW;
+
+                    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+                    [0, 20, 40, 60, 80].forEach((tv) => {
+                        const x = xOf(tv);
+                        el("line", { x1: x, x2: x, y1: padTop - 4, y2: H - padBot, stroke: tv === 0 ? C("--ink-2") : C("--grid"), "stroke-width": 1 }, svg);
+                        txt(`${tv}%`, { x, y: H - padBot + 16, "text-anchor": "middle", fill: C("--muted"), "font-family": "var(--mono)", "font-size": 9.5 }, svg);
+                    });
+
+                    const rowsG = el("g", {}, svg);
+                    rows.forEach((d, idx) => {
+                        const y = padTop + idx * (rowH + gap);
+                        const cy = y + rowH / 2;
+                        const g = el("g", { class: "data-row" }, rowsG);
+                        el("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }, g);
+
+                        txt(d.label, {
+                            x: labelW - 10, y: cy + 3.5, "text-anchor": "end",
+                            fill: C("--ink"), "font-family": "var(--mono)", "font-size": isNarrow ? 9.8 : 10.6, "font-weight": 500
+                        }, g);
+
+                        const sw = Math.max(d.spendPct ? 2 : 0, xOf(d.spendPct) - labelW);
+                        const tw = Math.max(2, xOf(d.timePct) - labelW);
+
+                        const b1 = el("rect", { x: labelW, y: y + 6, width: sw, height: 11, rx: 1.5, fill: C("--terracotta"), class: "anim-bar bar-x" }, g);
+                        b1.style.transformOrigin = `${labelW}px ${y + 11.5}px`;
+                        b1.style.setProperty("--delay", `${40 + idx * 45}ms`);
+
+                        const b2 = el("rect", { x: labelW, y: y + 20, width: tw, height: 11, rx: 1.5, fill: C("--accent"), class: "anim-bar bar-x" }, g);
+                        b2.style.transformOrigin = `${labelW}px ${y + 25.5}px`;
+                        b2.style.setProperty("--delay", `${80 + idx * 45}ms`);
+
+                        if (sw > 0 && !isNarrow) {
+                            txt(`${d.spendPct}%`, { x: labelW + sw + 5, y: y + 14.5, fill: C("--terracotta"), "font-family": "var(--mono)", "font-size": 8.8, class: "anim-fade" }, g);
+                        }
+                        if (!isNarrow) {
+                            txt(`${d.timePct}%`, { x: labelW + tw + 5, y: y + 28.5, fill: C("--accent"), "font-family": "var(--mono)", "font-size": 8.8, class: "anim-fade" }, g);
+                        }
+
+                        txt(d.rate, {
+                            x: W - 4, y: cy + 3.5, "text-anchor": "end",
+                            fill: C("--ink-2"), "font-family": "var(--mono)", "font-size": isNarrow ? 9.2 : 10
+                        }, g);
+
+                        g.addEventListener("pointerenter", (e) => {
+                            rowsG.classList.add("has-row-focus");
+                            g.classList.add("is-active");
+                            showTip(e, d.label, [
+                                ["Spend share", `${d.spendPct}% (${d.rs})`],
+                                ["In-mode time", `${d.timePct}% (${d.time})`],
+                                ["Cost / hr", d.rate]
+                            ]);
+                        });
+                        g.addEventListener("pointermove", moveTip);
+                        g.addEventListener("pointerleave", () => {
+                            rowsG.classList.remove("has-row-focus");
+                            g.classList.remove("is-active");
+                            hideTip();
+                        });
+                    });
+
+                    setLegend(fig, [
+                        { label: "Share of fares (₹8,179 excl. ₹70 extras)", color: "--terracotta" },
+                        { label: "Share of moving time (27h 31m)", color: "--accent" }
+                    ]);
+                    setNote(fig, "Express trains carry 52% of moving time for only 11% of spend (₹64/hr), while cabs burn 81% of spend for 28% of moving time (₹856/hr).");
+                } else {
+                    // Hub waits with min-max range whiskers
+                    const W = getStageWidth(stage);
+                    const isNarrow = W < 500;
+                    const rows = DATA.travel.hubs;
+                    const rowH = 38;
+                    const gap = 8;
+                    const labelW = isNarrow ? 96 : 124;
+                    const rightW = isNarrow ? 88 : 114;
+                    const plotW = Math.max(80, W - labelW - rightW);
+                    const padTop = 18, padBot = 30;
+                    const H = padTop + rows.length * (rowH + gap) - gap + padBot;
+                    const xOf = (m) => labelW + (m / 85) * plotW;
+
+                    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+                    [0, 20, 40, 60, 80].forEach((tv) => {
+                        const x = xOf(tv);
+                        el("line", { x1: x, x2: x, y1: padTop - 4, y2: H - padBot, stroke: tv === 0 ? C("--ink-2") : C("--grid"), "stroke-width": 1 }, svg);
+                        txt(`${tv}m`, { x, y: H - padBot + 16, "text-anchor": "middle", fill: C("--muted"), "font-family": "var(--mono)", "font-size": 9.5 }, svg);
+                    });
+
+                    const rowsG = el("g", {}, svg);
+                    rows.forEach((d, idx) => {
+                        const y = padTop + idx * (rowH + gap);
+                        const cy = y + rowH / 2;
+                        const g = el("g", { class: "data-row" }, rowsG);
+                        el("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }, g);
+
+                        txt(d.label, {
+                            x: labelW - 10, y: isNarrow ? cy + 3.5 : cy - 1, "text-anchor": "end",
+                            fill: C("--ink"), "font-family": "var(--sans)", "font-size": isNarrow ? 10.2 : 11.2, "font-weight": 500
+                        }, g);
+                        if (!isNarrow) {
+                            txt(`${d.stops} stop${d.stops > 1 ? "s" : ""}`, {
+                                x: labelW - 10, y: cy + 10.5, "text-anchor": "end",
+                                fill: C("--muted"), "font-family": "var(--mono)", "font-size": 9.2
+                            }, g);
+                        }
+
+                        // Whisker (min–max range)
+                        if (d.max > d.min) {
+                            const lx = xOf(d.min), rx = xOf(d.max);
+                            el("line", { x1: lx, x2: rx, y1: cy, y2: cy, stroke: C("--muted"), "stroke-width": 1.6, class: "anim-fade" }, g);
+                            el("line", { x1: lx, x2: lx, y1: cy - 5, y2: cy + 5, stroke: C("--muted"), "stroke-width": 1.4, class: "anim-fade" }, g);
+                            el("line", { x1: rx, x2: rx, y1: cy - 5, y2: cy + 5, stroke: C("--muted"), "stroke-width": 1.4, class: "anim-fade" }, g);
+                        }
+
+                        // Avg wait dot
+                        const cx = xOf(d.avg);
+                        const col = C(d.avg >= 30 ? "--terracotta" : "--accent");
+                        const dot = el("circle", { cx, cy, r: 6, fill: col, stroke: C("--surface"), "stroke-width": 1.8, class: "anim-dot" }, g);
+                        dot.style.transformOrigin = `${cx}px ${cy}px`;
+                        dot.style.setProperty("--delay", `${80 + idx * 55}ms`);
+
+                        const totTxt = d.total >= 60 ? `${Math.floor(d.total / 60)}h ${String(d.total % 60).padStart(2, "0")}m` : `${d.total}m`;
+                        txt(`${d.avg}m · ${totTxt}`, {
+                            x: labelW + plotW + 8, y: cy + 3.5, "text-anchor": "start",
+                            fill: C("--ink-2"), "font-family": "var(--mono)", "font-size": isNarrow ? 9.1 : 10
+                        }, g);
+
+                        g.addEventListener("pointerenter", (e) => {
+                            rowsG.classList.add("has-row-focus");
+                            g.classList.add("is-active");
+                            showTip(e, d.label, [
+                                ["Role", d.role],
+                                ["Stops", String(d.stops)],
+                                ["Avg wait", `${d.avg}m`],
+                                ["Range", d.max > d.min ? `${d.min}m – ${d.max}m` : "Single stop"],
+                                ["Cumulative wait", totTxt]
+                            ]);
+                        });
+                        g.addEventListener("pointermove", moveTip);
+                        g.addEventListener("pointerleave", () => {
+                            rowsG.classList.remove("has-row-focus");
+                            g.classList.remove("is-active");
+                            hideTip();
+                        });
+                    });
+
+                    setLegend(fig, [
+                        { label: "Avg wait ≥ 30m (bottleneck)", color: "--terracotta" },
+                        { label: "Avg wait < 30m", color: "--accent" },
+                        { label: "Min–max wait range", kind: "dashed" }
+                    ]);
+                    setNote(fig, "Cumulative waiting time across all 7 trips is 4h 41m. Dadar alone causes 2h 07m (45% of all transfer wait time).");
+                }
+            }
+
+            /* ---------------- FIG 06: Expense Tracker ---------------- */
+            function renderExpense(fig) {
+                const stage = fig.querySelector("[data-stage]");
+                stage.innerHTML = "";
+                const isAll = state.expense === "all";
+                const list = isAll ? DATA.expense.categories : DATA.expense.categories.filter((d) => d.label !== "Education");
+                const sumEveryday = list.reduce((s, d) => s + d.k, 0);
+
+                if (isAll) {
+                    renderKPIs(fig, [
+                        { label: "Total spent (all-time)", display: "₹2.65L", num: 2.65, dec: 2, prefix: "₹", suffix: "L", tone: "plum", note: "162 expenses · 111 active days" },
+                        { label: "Median transaction", display: "₹200", num: 200, prefix: "₹", tone: "accent", note: "Monday holds 72.8% of spend" },
+                        { label: "Inflow kept", display: "43.0%", num: 43.0, dec: 1, suffix: "%", tone: "sage", note: "Weekends: just 5.6% of spend" }
+                    ]);
+                    drawHBars(stage, list.map((d) => ({
+                        label: d.label,
+                        value: d.k,
+                        color: d.color,
+                        rightLabel: `${d.disp} · ${d.pctAll}%`,
+                        tipRows: [["Approx. spend", d.disp], ["Share of total", `${d.pctAll}%`]]
+                    })), {
+                        maxV: 205, ticks: [0, 50, 100, 150, 200], fmtTick: (v) => `₹${v}k`,
+                        labelW: getStageWidth(stage) < 500 ? 116 : 168
+                    });
+                    setLegend(fig, []);
+                    setNote(fig, "One annual education payment dominates total spend (₹1.83L subcategory / 69.2%). Category figures reflect rounded dashboard labels; bank digits, balances, and merchant names are omitted.");
+                } else {
+                    renderKPIs(fig, [
+                        { label: "Everyday spend", display: "₹81.2k", num: 81.2, dec: 1, prefix: "₹", suffix: "k", tone: "terracotta", note: "Excluding Education group" },
+                        { label: "Food & Dining share", display: "48.9%", num: 48.9, dec: 1, suffix: "%", tone: "ochre", note: "₹39.7k of everyday spend" },
+                        { label: "All-time daily avg", display: "₹728.65", num: 728.65, dec: 2, prefix: "₹", tone: "accent", note: "363 days counted" }
+                    ]);
+                    drawHBars(stage, list.map((d) => {
+                        const pct = (d.k / sumEveryday) * 100;
+                        return {
+                            label: d.label,
+                            value: d.k,
+                            color: d.color,
+                            rightLabel: `${d.disp} · ${pct.toFixed(1)}%`,
+                            tipRows: [["Approx. spend", d.disp], ["Share excl. Education", `${pct.toFixed(1)}%`]]
+                        };
+                    }), {
+                        maxV: 46, ticks: [0, 10, 20, 30, 40], fmtTick: (v) => `₹${v}k`,
+                        labelW: getStageWidth(stage) < 500 ? 116 : 168
+                    });
+                    setLegend(fig, []);
+                    setNote(fig, "Removing the annual Education payment flips the picture: Food & Dining (48.9%) and Housing (24.0%) make up nearly three-quarters of day-to-day living costs.");
+                }
+            }
+
+            /* ---------------- FIG 07: Everyday Mood & Sleep ---------------- */
+            let moodFilter = null;
+
+            function renderEveryday(fig) {
+                const stage = fig.querySelector("[data-stage]");
+                const mode = state.everyday;
+
+                renderKPIs(fig, [
+                    { label: "Mood days logged", display: "25 / 30", tone: "sage", note: "December 2026 (Dec 1–30)" },
+                    { label: "Perfect habit days", display: "58", num: 58, tone: "accent", note: "3 habits due today" },
+                    { label: "Avg sleep (6 days)", display: "7.3h", num: 7.3, dec: 1, suffix: "h", tone: "ochre", note: "−4.0h deficit vs. 8.0h ideal" }
+                ]);
+
+                if (mode === "mood") {
+                    // In-place morphing when mood grid already exists
+                    let wrap = stage.querySelector(".mood-wrap");
+                    if (!wrap) {
+                        stage.innerHTML = "";
+                        wrap = htm("div", "mood-wrap", "", stage);
+                        const dow = htm("div", "mood-dow", "", wrap);
+                        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach((d) => htm("span", "", d, dow));
+                        const grid = htm("div", "mood-grid", "", wrap);
+
+                        for (let p = 0; p < DATA.everyday.moodOffset; p++) {
+                            htm("div", "cell pad", "", grid);
+                        }
+                        DATA.everyday.moodDays.forEach((lvl, i) => {
+                            const day = i + 1;
+                            const isToday = day === 30;
+                            const cls = `cell${lvl === null ? " empty" : ""}${isToday ? " today" : ""}`;
+                            const cell = htm("div", cls, "", grid);
+                            cell.dataset.lvl = lvl === null ? "none" : String(lvl);
+                            cell.style.setProperty("--delay", `${20 + i * 18}ms`);
+                            htm("span", "cell-num", String(day), cell);
+                            htm("span", "cell-tag", lvl === null ? "—" : `L${lvl + 1}`, cell);
+
+                            cell.addEventListener("pointerenter", (e) => {
+                                showTip(e, `Dec ${day}, 2026${isToday ? " (today)" : ""}`, [
+                                    ["Rating", lvl === null ? "Unlogged" : DATA.everyday.moodLabels[lvl]],
+                                    ...(day === 4 || day === 14 || day === 24 ? [["Pattern", "Rebounded to Lvl 4 next day"]] : [])
+                                ]);
+                            });
+                            cell.addEventListener("pointermove", moveTip);
+                            cell.addEventListener("pointerleave", hideTip);
+                        });
+
+                        // Distribution filter pills
+                        const counts = [0, 0, 0, 0, 0];
+                        let unlogged = 0;
+                        DATA.everyday.moodDays.forEach((l) => (l === null ? unlogged++ : counts[l]++));
+                        const dist = htm("div", "mood-dist", "", wrap);
+                        const items = [
+                            ...counts.map((c, l) => ({ key: String(l), label: `L${l + 1}`, count: c, varName: `--mood-${l}` })),
+                            { key: "none", label: "Unlogged", count: unlogged, varName: null }
+                        ];
+                        items.forEach((it) => {
+                            const btn = htm("span", "item", "", dist);
+                            btn.dataset.key = it.key;
+                            const sq = htm("span", "sq", "", btn);
+                            sq.dataset.var = it.varName || "";
+                            btn.appendChild(document.createTextNode(`${it.label}: ${it.count}d`));
+                            btn.addEventListener("click", () => {
+                                moodFilter = moodFilter === it.key ? null : it.key;
+                                grid.classList.toggle("has-filter", moodFilter !== null);
+                                grid.querySelectorAll(".cell:not(.pad)").forEach((c) => {
+                                    c.classList.toggle("match", moodFilter !== null && c.dataset.lvl === moodFilter);
+                                });
+                            });
+                        });
+                    }
+
+                    // Color cells in-place for smooth theme morphing
+                    wrap.querySelectorAll(".cell:not(.pad)").forEach((cell) => {
+                        const lvl = cell.dataset.lvl;
+                        if (lvl === "none") {
+                            cell.style.backgroundColor = "transparent";
+                            cell.style.color = C("--muted");
+                        } else {
+                            cell.style.backgroundColor = C(`--mood-${lvl}`);
+                            cell.style.color = C(`--mood-${lvl}-ink`);
+                        }
+                    });
+                    wrap.querySelectorAll(".mood-dist .sq").forEach((sq) => {
+                        if (sq.dataset.var) {
+                            sq.style.backgroundColor = C(sq.dataset.var);
+                            sq.style.borderStyle = "solid";
+                        } else {
+                            sq.style.backgroundColor = "transparent";
+                            sq.style.borderStyle = "dashed";
+                        }
+                    });
+
+                    setLegend(fig, []);
+                    setNote(fig, "Click any level count below the calendar to highlight those days. Notice the odd rhythm: all three Level 1 dips (Dec 4, 14, 24) rebounded to Level 4 the very next day.");
+                } else {
+                    stage.innerHTML = "";
+                    const pts = DATA.everyday.sleep;
+                    const W = getStageWidth(stage);
+                    const isNarrow = W < 500;
+                    const H = isNarrow ? 260 : 295;
+                    const ml = isNarrow ? 44 : 52;
+                    const mr = isNarrow ? 28 : 96;
+                    const mt = 24;
+                    const mb = 36;
+                    const pw = W - ml - mr;
+                    const ph = H - mt - mb;
+                    const yMin = 5.0, yMax = 8.6;
+                    const xOf = (i) => ml + (i / (pts.length - 1)) * pw;
+                    const yOf = (h) => mt + ph - ((h - yMin) / (yMax - yMin)) * ph;
+
+                    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+                    const defs = el("defs", {}, svg);
+                    const grad = el("linearGradient", { id: "grad-sleep-area", x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
+                    el("stop", { offset: "0%", "stop-color": C("--sage"), "stop-opacity": 0.24 }, grad);
+                    el("stop", { offset: "100%", "stop-color": C("--sage"), "stop-opacity": 0.01 }, grad);
+
+                    [5.5, 6.5, 7.5, 8.5].forEach((yv) => {
+                        const y = yOf(yv);
+                        el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: C("--grid"), "stroke-width": 1 }, svg);
+                        txt(`${yv.toFixed(1)}h`, { x: ml - 8, y: y + 3.5, "text-anchor": "end", fill: C("--muted"), "font-family": "var(--mono)", "font-size": 9.6 }, svg);
+                    });
+
+                    // 8.0h ideal target dashed line
+                    const yTarget = yOf(8.0);
+                    el("line", {
+                        x1: ml, x2: W - mr, y1: yTarget, y2: yTarget,
+                        stroke: C("--muted"), "stroke-width": 1.1, "stroke-dasharray": "4 4", class: "anim-dash"
+                    }, svg);
+                    if (!isNarrow) {
+                        txt("8.0h ideal", {
+                            x: W - mr + 8, y: yTarget + 3.5, fill: C("--muted"),
+                            "font-family": "var(--mono)", "font-size": 9.5, class: "anim-fade"
+                        }, svg);
+                    }
+
+                    // Compute cumulative avg
+                    let runSum = 0;
+                    const cum = pts.map((p, i) => {
+                        runSum += p.h;
+                        return runSum / (i + 1);
+                    });
+
+                    const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(p.h).toFixed(1)}`).join(" ");
+                    const areaD = `${lineD} L${xOf(pts.length - 1).toFixed(1)},${yOf(yMin).toFixed(1)} L${xOf(0).toFixed(1)},${yOf(yMin).toFixed(1)} Z`;
+                    const cumD = cum.map((v, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+
+                    el("path", { d: areaD, fill: "url(#grad-sleep-area)", class: "anim-area" }, svg);
+                    const pDaily = el("path", { d: lineD, fill: "none", stroke: C("--sage"), "stroke-width": 2.2, class: "anim-line" }, svg);
+                    setLineLen(pDaily);
+                    const pCum = el("path", { d: cumD, fill: "none", stroke: C("--ochre"), "stroke-width": 1.9, class: "anim-line" }, svg);
+                    pCum.style.setProperty("--delay", "220ms");
+                    setLineLen(pCum);
+
+                    // End label on desktop
+                    if (!isNarrow) {
+                        const lastCumY = yOf(cum[cum.length - 1]);
+                        txt(`Avg ${cum[cum.length - 1].toFixed(1)}h`, {
+                            x: W - mr + 8, y: lastCumY + 4, fill: C("--ochre"),
+                            "font-family": "var(--mono)", "font-size": 9.8, class: "anim-fade"
+                        }, svg);
+                    }
+
+                    // Dots & x-labels
+                    pts.forEach((p, i) => {
+                        const cx = xOf(i), cy = yOf(p.h);
+                        if (i === 1) {
+                            el("circle", { cx, cy, r: 5, fill: "none", stroke: C("--terracotta"), class: "pulse-ring" }, svg);
+                            txt("~5.5h dip", {
+                                x: cx + 12, y: cy + 4, fill: C("--terracotta"),
+                                "font-family": "var(--serif)", "font-style": "italic", "font-size": 10.6,
+                                "paint-order": "stroke", stroke: C("--surface"), "stroke-width": 4, class: "anim-fade"
+                            }, svg);
+                        }
+                        const dot = el("circle", {
+                            cx, cy, r: i === 1 ? 5 : 4.2,
+                            fill: i === 1 ? C("--terracotta") : C("--surface"),
+                            stroke: i === 1 ? C("--terracotta") : C("--sage"),
+                            "stroke-width": 2, class: "anim-dot"
+                        }, svg);
+                        dot.style.transformOrigin = `${cx}px ${cy}px`;
+                        dot.style.setProperty("--delay", `${160 + i * 110}ms`);
+
+                        const cd = el("circle", {
+                            cx, cy: yOf(cum[i]), r: 3, fill: C("--ochre"), class: "anim-dot"
+                        }, svg);
+                        cd.style.transformOrigin = `${cx}px ${yOf(cum[i])}px`;
+                        cd.style.setProperty("--delay", `${300 + i * 100}ms`);
+
+                        txt(p.date, {
+                            x: cx, y: H - mb + 17, "text-anchor": "middle",
+                            fill: C("--muted"), "font-family": "var(--mono)", "font-size": isNarrow ? 8.8 : 9.6
+                        }, svg);
+                    });
+
+                    attachCrosshair(svg, {
+                        xScale: xOf,
+                        points: pts,
+                        leftX: ml,
+                        rightX: W - mr,
+                        topY: mt,
+                        bottomY: H - mb,
+                        series: [
+                            { color: "--sage", yAt: (i) => yOf(pts[i].h) },
+                            { color: "--ochre", yAt: (i) => yOf(cum[i]) }
+                        ],
+                        onRenderTip: (i) => ({
+                            title: `${pts[i].date} (stop date)`,
+                            rows: [
+                                ["Sleep length (est.)", `${pts[i].h.toFixed(1)}h`],
+                                ["Cumulative avg", `${cum[i].toFixed(2)}h`],
+                                ["vs. 8.0h ideal", `${(pts[i].h - 8.0 >= 0 ? "+" : "")}${(pts[i].h - 8.0).toFixed(1)}h`]
+                            ]
+                        })
+                    });
+
+                    setLegend(fig, [
+                        { label: "Daily sleep (hours)", kind: "hollow", color: "--sage" },
+                        { label: "Cumulative moving avg", kind: "line", color: "--ochre" },
+                        { label: "8.0h ideal target", kind: "dashed" }
+                    ]);
+                    setNote(fig, "KPIs (6 days, 7.3h average, −4.0h deficit) are exact from the Sleep Tracker. Individual daily point heights are digitized from the graph screenshot.");
+                }
+            }
+
+            /* ---------------- FIG 08: Phonebox Telemetry Diagram ---------------- */
+            function renderPhonebox(fig) {
+                const stage = fig.querySelector("[data-stage]");
+                const detail = fig.querySelector("[data-detail]");
+                stage.innerHTML = "";
+                const W = getStageWidth(stage);
+                const isNarrow = W < 560;
+                const sources = DATA.phonebox.sources;
+
+                const H = isNarrow ? 430 : 275;
+                const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, stage);
+
+                const cardRects = [];
+                let phoneX, phoneY, phoneW, phoneH;
+
+                if (!isNarrow) {
+                    const cw = Math.min(220, W * 0.31);
+                    const ch = 48;
+                    const cgap = 14;
+                    const startY = (H - (sources.length * ch + (sources.length - 1) * cgap)) / 2;
+                    sources.forEach((s, i) => cardRects.push({ x: 8, y: startY + i * (ch + cgap), w: cw, h: ch, s }));
+
+                    phoneW = Math.min(370, W * 0.49);
+                    phoneH = 224;
+                    phoneX = W - phoneW - 8;
+                    phoneY = (H - phoneH) / 2;
+                } else {
+                    const cw = (W - 18) / 2;
+                    const ch = 50;
+                    sources.forEach((s, i) => {
+                        const col = i % 2, row = Math.floor(i / 2);
+                        cardRects.push({ x: 4 + col * (cw + 10), y: 10 + row * (ch + 10), w: cw, h: ch, s });
+                    });
+                    phoneW = W - 8;
+                    phoneH = 236;
+                    phoneX = 4;
+                    phoneY = 166;
+                }
+
+                const activeId = state.phoneboxNode;
+                const updateDetail = (id) => {
+                    const found = sources.find((x) => x.id === id);
+                    if (!found) {
+                        detail.innerHTML = "<strong>Selected feed</strong><span>Hover or click a module to inspect its live metrics at 20:37 IST, Dec 30, 2026.</span>";
+                        return;
+                    }
+                    detail.innerHTML = `<strong>${found.title}</strong><span>${found.detail}</span>`;
+                };
+                updateDetail(activeId);
+
+                // Connector wires
+                const wiresG = el("g", {}, svg);
+                cardRects.forEach((cr, i) => {
+                    const col = C(cr.s.color);
+                    let d;
+                    if (!isNarrow) {
+                        const x1 = cr.x + cr.w, y1 = cr.y + cr.h / 2;
+                        const x2 = phoneX, y2 = phoneY + 46 + i * 44;
+                        const mx = (x1 + x2) / 2;
+                        d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+                    } else {
+                        const x1 = cr.x + cr.w / 2, y1 = cr.y + cr.h;
+                        const x2 = phoneX + ((i + 0.5) / 4) * phoneW, y2 = phoneY;
+                        const my = (y1 + y2) / 2;
+                        d = `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;
+                    }
+                    const p = el("path", {
+                        d, fill: "none",
+                        stroke: activeId && activeId !== cr.s.id ? C("--rule") : col,
+                        "stroke-width": activeId === cr.s.id ? 2.4 : 1.5,
+                        "stroke-opacity": activeId && activeId !== cr.s.id ? 0.55 : 0.9,
+                        class: "anim-line"
+                    }, wiresG);
+                    p.style.setProperty("--delay", `${120 + i * 70}ms`);
+                    setLineLen(p);
+                });
+
+                // Source cards
+                cardRects.forEach((cr, i) => {
+                    const col = C(cr.s.color);
+                    const isAct = activeId === cr.s.id;
+                    const g = el("g", { style: "cursor:pointer;", class: "anim-fade" }, svg);
+                    g.style.setProperty("--delay", `${40 + i * 60}ms`);
+
+                    el("rect", {
+                        x: cr.x, y: cr.y, width: cr.w, height: cr.h, rx: 5,
+                        fill: isAct ? C("--surface-2") : C("--bg"),
+                        stroke: isAct ? col : C("--rule"),
+                        "stroke-width": isAct ? 1.8 : 1
+                    }, g);
+                    el("rect", { x: cr.x, y: cr.y + 8, width: 3, height: cr.h - 16, rx: 1.5, fill: col }, g);
+                    txt(trunc(cr.s.title, isNarrow ? 20 : 26), {
+                        x: cr.x + 12, y: cr.y + 20, fill: C("--ink"),
+                        "font-family": "var(--sans)", "font-size": isNarrow ? 10.2 : 11, "font-weight": 600
+                    }, g);
+                    txt(trunc(cr.s.sub, isNarrow ? 22 : 28), {
+                        x: cr.x + 12, y: cr.y + 35, fill: C("--muted"),
+                        "font-family": "var(--mono)", "font-size": isNarrow ? 8.2 : 9
+                    }, g);
+
+                    const activate = () => {
+                        state.phoneboxNode = cr.s.id;
+                        renderPhonebox(fig);
+                        fig.classList.add("instant");
+                        fig.classList.add("is-visible");
+                        requestAnimationFrame(() => fig.classList.remove("instant"));
+                    };
+                    g.addEventListener("pointerenter", () => updateDetail(cr.s.id));
+                    g.addEventListener("click", activate);
+                });
+
+                // Horizontal Android Phone Frame schematic
+                const phG = el("g", { class: "anim-fade" }, svg);
+                phG.style.setProperty("--delay", "220ms");
+                el("rect", {
+                    x: phoneX, y: phoneY, width: phoneW, height: phoneH, rx: 12,
+                    fill: C("--bg"), stroke: C("--ink-2"), "stroke-width": 1.6
+                }, phG);
+                el("rect", {
+                    x: phoneX + 9, y: phoneY + 9, width: phoneW - 18, height: phoneH - 18, rx: 7,
+                    fill: C("--surface"), stroke: C("--rule"), "stroke-width": 1
+                }, phG);
+
+                const sx = phoneX + 20;
+                const sw = phoneW - 40;
+                const sy = phoneY + 24;
+
+                // Status line
+                txt("PRASAD_PC · Wi-Fi · 87%", { x: sx, y: sy, fill: C("--sage"), "font-family": "var(--mono)", "font-size": 8.8 }, phG);
+                txt("23° Clear · Nashik · AQI 59", { x: sx + sw, y: sy, "text-anchor": "end", fill: C("--muted"), "font-family": "var(--mono)", "font-size": 8.3 }, phG);
+
+                // Clock
+                txt("20:37", { x: sx, y: sy + 36, fill: C("--ink"), "font-family": "var(--serif)", "font-size": 31, "font-weight": 500 }, phG);
+                txt("Wed 30 Dec 2026", { x: sx + 82, y: sy + 28, fill: C("--muted"), "font-family": "var(--sans)", "font-size": 9.8 }, phG);
+                txt("Nothing playing · Phone 87%", { x: sx + 82, y: sy + 40, fill: C("--ink-2"), "font-family": "var(--mono)", "font-size": 8.2 }, phG);
+
+                // 4 sensor mini-tiles
+                const tiles = [
+                    { k: "CPU", v: "8%", s: "Ultra 9", col: "--accent" },
+                    { k: "GPU", v: "0%", s: "50°C · 2W", col: "--sage" },
+                    { k: "RAM", v: "59%", s: "18.6/32 GB", col: "--plum" },
+                    { k: "NET", v: "14 KB/s", s: "↑19 · 13ms", col: "--ochre" }
+                ];
+                const tgap = 7;
+                const tw = (sw - tgap * 3) / 4;
+                const ty = sy + 52;
+                tiles.forEach((t, idx) => {
+                    const tx = sx + idx * (tw + tgap);
+                    el("rect", {
+                        x: tx, y: ty, width: tw, height: 48, rx: 4,
+                        fill: C("--bg"), stroke: activeId === "sensors" ? C("--accent") : C("--rule"), "stroke-width": activeId === "sensors" ? 1.4 : 1
+                    }, phG);
+                    txt(t.k, { x: tx + 7, y: ty + 14, fill: C(t.col), "font-family": "var(--mono)", "font-size": 7.8, "font-weight": 500 }, phG);
+                    txt(t.v, { x: tx + 7, y: ty + 31, fill: C("--ink"), "font-family": "var(--mono)", "font-size": isNarrow ? 9.5 : 11, "font-weight": 500 }, phG);
+                    txt(t.s, { x: tx + 7, y: ty + 42, fill: C("--muted"), "font-family": "var(--mono)", "font-size": 6.9 }, phG);
+                });
+
+                // Screentime mini bar
+                const bY = ty + 62;
+                el("rect", {
+                    x: sx, y: bY, width: sw, height: 42, rx: 4,
+                    fill: C("--bg"), stroke: activeId === "aw" ? C("--terracotta") : C("--rule"), "stroke-width": activeId === "aw" ? 1.4 : 1
+                }, phG);
+                txt("SCREENTIME TODAY", { x: sx + 8, y: bY + 13, fill: C("--terracotta"), "font-family": "var(--mono)", "font-size": 7.6 }, phG);
+                txt("4h 6m", { x: sx + sw - 8, y: bY + 13, "text-anchor": "end", fill: C("--ink"), "font-family": "var(--mono)", "font-size": 8.8, "font-weight": 500 }, phG);
+                const barParts = [
+                    { p: 0.44, c: "--terracotta" },
+                    { p: 0.19, c: "--plum" },
+                    { p: 0.08, c: "--ochre" },
+                    { p: 0.06, c: "--accent" },
+                    { p: 0.23, c: "--rule" }
+                ];
+                let curX = sx + 8;
+                const innerBW = sw - 16;
+                barParts.forEach((bp) => {
+                    const w = innerBW * bp.p;
+                    el("rect", { x: curX, y: bY + 20, width: Math.max(1, w - 1), height: 6, rx: 1, fill: C(bp.c) }, phG);
+                    curX += w;
+                });
+                txt("Streaming 44% · OpenCode 19% · Video 8% · Browsing 6%", {
+                    x: sx + 8, y: bY + 36, fill: C("--muted"), "font-family": "var(--mono)", "font-size": 6.9
+                }, phG);
+
+                // Tokscale readout
+                const tokY = bY + 50;
+                el("rect", {
+                    x: sx, y: tokY, width: sw, height: 34, rx: 4,
+                    fill: C("--bg"), stroke: activeId === "tok" ? C("--sage") : C("--rule"), "stroke-width": activeId === "tok" ? 1.4 : 1
+                }, phG);
+                txt("AI TOKENS", { x: sx + 8, y: tokY + 12, fill: C("--sage"), "font-family": "var(--mono)", "font-size": 7.6 }, phG);
+                txt("$1.30 today · $3.49/mo", { x: sx + sw - 8, y: tokY + 12, "text-anchor": "end", fill: C("--muted"), "font-family": "var(--mono)", "font-size": 7.4 }, phG);
+                txt("116.4M today  ·  653M month", { x: sx + 8, y: tokY + 26, fill: C("--ink"), "font-family": "var(--mono)", "font-size": 9.8, "font-weight": 500 }, phG);
+            }
+
+            /* ---------------- Registry & Orchestration ---------------- */
+            const RENDERERS = {
+                activity: renderActivity,
+                web: renderWeb,
+                tokscale: renderTokscale,
+                traffic: renderTraffic,
+                travel: renderTravel,
+                expense: renderExpense,
+                everyday: renderEveryday,
+                phonebox: renderPhonebox
+            };
+
+            function getActiveFigures() {
+                if (FIG_PARAM && RENDERERS[FIG_PARAM]) {
+                    const target = document.getElementById(`fig-${FIG_PARAM}`);
+                    return target ? [target] : [];
+                }
+                return Array.from(document.querySelectorAll(".fig"));
+            }
+
+            function renderFig(id, opts = {}) {
+                const fig = document.getElementById(`fig-${id}`);
+                const fn = RENDERERS[id];
+                if (!fig || !fn) return;
+                if (opts.instant) fig.classList.add("instant");
+                const stage = fig.querySelector("[data-stage]");
+                if (stage) lastW[id] = getStageWidth(stage);
+                fn(fig);
+                if (opts.instant) {
+                    void fig.offsetWidth;
+                    fig.classList.remove("instant");
+                }
+                sendHeight();
+            }
+
+            function replayFig(fig) {
+                const id = fig.id.replace("fig-", "");
+                hideTip();
+                fig.classList.remove("is-visible");
+                if (id === "everyday" && state.everyday === "mood") {
+                    // Rebuild once on explicit replay to replay cell bloom
+                    const stage = fig.querySelector("[data-stage]");
+                    if (stage) stage.innerHTML = "";
+                }
+                renderFig(id);
+                void fig.offsetWidth;
+                requestAnimationFrame(() => {
+                    fig.classList.add("is-visible");
+                    revealed.add(id);
+                    animateKPIs(fig);
+                });
+            }
+
+            function revealFig(fig) {
+                const id = fig.id.replace("fig-", "");
+                if (revealed.has(id)) return;
+                revealed.add(id);
+                fig.classList.add("is-visible");
+                animateKPIs(fig);
+            }
+
+            /* ---------------- Parent Theme Sync & Height Messaging ---------------- */
+            function readThemeKey() {
+                const attr = ROOT.getAttribute("data-theme") || "";
+                const dark = attr === "dark" || ROOT.classList.contains("dark");
+                return dark ? "dark" : "light";
+            }
+
+            function applyTheme(isDark, syncBtn = true) {
+                const next = isDark ? "dark" : "light";
+                if (next === lastThemeKey) return;
+                lastThemeKey = next;
+                ROOT.setAttribute("data-theme", next);
+                ROOT.classList.toggle("dark", isDark);
+
+                const btn = document.getElementById("themeToggle");
+                if (btn && syncBtn) btn.textContent = isDark ? "☀ Light Mode" : "☾ Dark Mode";
+
+                // Recolor instantly without restarting animations on revealed figures
+                getActiveFigures().forEach((fig) => {
+                    const id = fig.id.replace("fig-", "");
+                    const wasRevealed = revealed.has(id);
+                    if (wasRevealed) fig.classList.add("instant");
+                    renderFig(id);
+                    if (wasRevealed) {
+                        void fig.offsetWidth;
+                        fig.classList.remove("instant");
+                    }
+                });
+            }
+
+            function detectParentDark() {
+                try {
+                    const pd = window.parent && window.parent.document;
+                    if (!pd || pd === document) return null;
+                    const html = pd.documentElement;
+                    const body = pd.body;
+                    const isDark =
+                        html.getAttribute("data-theme") === "dark" ||
+                        html.classList.contains("dark") ||
+                        (body && (body.getAttribute("data-theme") === "dark" || body.classList.contains("dark")));
+                    return isDark;
+                } catch {
+                    return null;
+                }
+            }
+
+            function sendHeight() {
+                if (!FIG_PARAM) return;
+                try {
+                    window.parent.postMessage({
+                        type: "zm-resize",
+                        fig: FIG_PARAM,
+                        height: Math.ceil(document.body.scrollHeight)
+                    }, "*");
+                } catch { /* ignore cross-origin restrictions */ }
+            }
+
+            /* ---------------- Wire Embed Mode, Controls & Replay ---------------- */
+            if (FIG_PARAM && RENDERERS[FIG_PARAM]) {
+                ROOT.classList.add("embed-mode");
+                document.querySelectorAll(".fig").forEach((fig) => {
+                    if (fig.id !== `fig-${FIG_PARAM}`) {
+                        fig.style.display = "none";
+                    } else {
+                        fig.style.margin = "0";
+                    }
+                });
+            }
+
+            // Inject replay button into each .caption .src once
+            getActiveFigures().forEach((fig) => {
+                const src = fig.querySelector(".caption .src");
+                if (src && !src.querySelector(".replay-btn")) {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "replay-btn";
+                    btn.textContent = "↺ replay";
+                    btn.addEventListener("click", () => replayFig(fig));
+                    src.appendChild(btn);
+                }
+
+                // Wire segmented tab controls
+                const figKey = fig.id.replace("fig-", "");
+                fig.querySelectorAll(".seg button").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        if (btn.classList.contains("active")) return;
+                        fig.querySelectorAll(".seg button").forEach((b) => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        state[figKey] = btn.dataset.mode;
+                        fig.classList.add("fast-anim");
+                        if (figKey === "everyday" && state[figKey] === "mood") {
+                            const st = fig.querySelector("[data-stage]");
+                            if (st) st.innerHTML = "";
+                        }
+                        replayFig(fig);
+                    });
+                });
+            });
+
+            // Initial theme detection
+            const parentDark = detectParentDark();
+            if (parentDark !== null) {
+                lastThemeKey = parentDark ? "dark" : "light";
+                ROOT.setAttribute("data-theme", lastThemeKey);
+                ROOT.classList.toggle("dark", parentDark);
+            } else {
+                lastThemeKey = readThemeKey();
+            }
+
+            const toggleBtn = document.getElementById("themeToggle");
+            if (toggleBtn) {
+                toggleBtn.textContent = lastThemeKey === "dark" ? "☀ Light Mode" : "☾ Dark Mode";
+                toggleBtn.addEventListener("click", () => applyTheme(lastThemeKey !== "dark"));
+            }
+
+            // Initial draw (active figure only in embed mode)
+            getActiveFigures().forEach((fig) => renderFig(fig.id.replace("fig-", "")));
+
+            // Single MutationObserver on local <html>
+            const localMO = new MutationObserver(() => {
+                const key = readThemeKey();
+                if (key !== lastThemeKey) applyTheme(key === "dark");
+            });
+            localMO.observe(ROOT, { attributes: true, attributeFilter: ["data-theme", "class"] });
+
+            // Single MutationObserver on parent document (same-origin)
+            try {
+                const pd = window.parent && window.parent.document;
+                if (pd && pd !== document) {
+                    const parentMO = new MutationObserver(() => {
+                        const d = detectParentDark();
+                        if (d !== null) applyTheme(d);
+                    });
+                    parentMO.observe(pd.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+                    if (pd.body) parentMO.observe(pd.body, { attributes: true, attributeFilter: ["data-theme", "class"] });
+                }
+            } catch { /* cross-origin standalone preview */ }
+
+            /* ---------------- Lazy-Load Safe Scroll Reveal ---------------- */
+            if (REDUCED_MOTION) {
+                getActiveFigures().forEach(revealFig);
+            } else if (FIG_PARAM && RENDERERS[FIG_PARAM]) {
+                const fig = document.getElementById(`fig-${FIG_PARAM}`);
+                let settled = false;
+                const trigger = () => {
+                    if (settled || !fig) return;
+                    settled = true;
+                    setTimeout(() => revealFig(fig), 150);
+                };
+
+                try {
+                    const pWin = window.parent;
+                    const frame = window.frameElement;
+                    if (pWin && pWin !== window && frame) {
+                        const pIO = new pWin.IntersectionObserver((entries) => {
+                            if (entries.some((e) => e.isIntersecting)) {
+                                trigger();
+                                pIO.disconnect();
+                                pWin.removeEventListener("scroll", checkFallback);
+                                pWin.removeEventListener("resize", checkFallback);
+                            }
+                        }, { threshold: 0.42, rootMargin: "0px 0px -6% 0px" });
+                        pIO.observe(frame);
+
+                        const checkFallback = () => {
+                            if (settled) return;
+                            const r = frame.getBoundingClientRect();
+                            const visPx = Math.min(r.bottom, pWin.innerHeight) - Math.max(r.top, 0);
+                            const needed = Math.min(r.height * 0.42, pWin.innerHeight * 0.5, 250);
+                            if (visPx >= needed) {
+                                trigger();
+                                pIO.disconnect();
+                                pWin.removeEventListener("scroll", checkFallback);
+                                pWin.removeEventListener("resize", checkFallback);
+                            }
+                        };
+                        pWin.addEventListener("scroll", checkFallback, { passive: true });
+                        pWin.addEventListener("resize", checkFallback, { passive: true });
+                        checkFallback();
+                    } else {
+                        setTimeout(trigger, 160);
+                    }
+                } catch {
+                    const io = new IntersectionObserver((entries) => {
+                        if (entries.some((e) => e.isIntersecting)) {
+                            trigger();
+                            io.disconnect();
+                        }
+                    }, { threshold: 0.2 });
+                    if (fig) io.observe(fig);
+                }
+            } else {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const elFig = entry.target;
+                            setTimeout(() => revealFig(elFig), 120);
+                            io.unobserve(elFig);
+                        }
+                    });
+                }, { threshold: [0.2, 0.38], rootMargin: "0px 0px -8% 0px" });
+                getActiveFigures().forEach((fig) => io.observe(fig));
+            }
+
+            /* ---------------- ResizeObserver & Fonts Ready ---------------- */
+            if (typeof ResizeObserver !== "undefined") {
+                const ro = new ResizeObserver((entries) => {
+                    entries.forEach((entry) => {
+                        const fig = entry.target;
+                        const id = fig.id.replace("fig-", "");
+                        const stage = fig.querySelector("[data-stage]");
+                        if (!stage) return;
+                        const nextW = getStageWidth(stage);
+                        if (lastW[id] && Math.abs(nextW - lastW[id]) > 24) {
+                            renderFig(id, { instant: revealed.has(id) });
+                        } else {
+                            sendHeight();
+                        }
+                    });
+                });
+                getActiveFigures().forEach((fig) => ro.observe(fig));
+            }
+
+            window.addEventListener("resize", sendHeight, { passive: true });
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    getActiveFigures().forEach((fig) => {
+                        const id = fig.id.replace("fig-", "");
+                        if (!revealed.has(id)) renderFig(id);
+                    });
+                    sendHeight();
+                });
+            }
+            setTimeout(sendHeight, 120);
+        })();
+    </script>
+</body>
+
+</html>
