@@ -6,7 +6,7 @@
     <description>100% human written thoughts on tech, data, building things, and whatever else catches my attention. No AI content. No fluff. Just honest writing.</description>
     <language>en-us</language>
     <ttl>60</ttl>
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0530</lastBuildDate>
     <managingEditor>prasadgade4405@gmail.com (Prasad Gade)</managingEditor>
     <webMaster>prasadgade4405@gmail.com (Prasad Gade)</webMaster>
     <atom:link href="https://prasadgade.dev/blogs/rss.xml" rel="self" type="application/rss+xml" />
@@ -15,6 +15,17 @@
       <title>Prasad Gade — Blog</title>
       <link>https://prasadgade.dev/?tab=blogs</link>
     </image>
+
+    <item>
+      <title>Everything I Track (and the Stack Behind It)</title>
+      <link>https://prasadgade.dev/blogs/everything-i-track-and-the-stack-behind-it/</link>
+      <guid isPermaLink="true">https://prasadgade.dev/blogs/everything-i-track-and-the-stack-behind-it/</guid>
+      <description>In our day-to-day life, we knowingly or unknowingly create terabytes or even petabytes of data points. I just love recording, visualizing, and analyzing them. This is a showcase of all such analytics, tech scripts, and caveats that I use. If you know me, you are already aware that I am always glued to my computer screen, and if you know me a bit better, you...</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0530</pubDate>
+      <author>prasadgade4405@gmail.com (Prasad Gade)</author>
+      <category>Technical</category>
+      <enclosure url="https://prasadgade.dev/blogs/assets/everything-i-track-(and-the-stack-behind-it).png" type="image/png" length="4590936" />
+    </item>
 
     <item>
       <title>How Civilizations Forget Things They Never Stopped Repeating</title>

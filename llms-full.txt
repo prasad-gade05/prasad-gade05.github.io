@@ -285,6 +285,13 @@ Blog pipeline:
 
 ### Published Posts
 
+#### Everything I Track (and the Stack Behind It)
+- URL: https://prasadgade.dev/blogs/everything-i-track-and-the-stack-behind-it/
+- Date: December 31, 2026
+- Category: Technical
+- Read time: 5 min
+- Summary: In our day-to-day life, we knowingly or unknowingly create terabytes or even petabytes of data points. I just love recording, visualizing, and analyzing them. This is a showcase of all such analytics, tech scripts, and caveats that I use. If you know me, you are already aware that I am always glued to my computer screen, and if you know me a bit better, you...
+
 #### How Civilizations Forget Things They Never Stopped Repeating
 - URL: https://prasadgade.dev/blogs/how-civilizations-forget-things-they-never-stopped-repeating/
 - Date: December 20, 2026

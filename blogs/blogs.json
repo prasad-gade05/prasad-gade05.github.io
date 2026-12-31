@@ -1,5 +1,17 @@
 [
   {
+    "slug": "everything-i-track-and-the-stack-behind-it",
+    "title": "Everything I Track (and the Stack Behind It)",
+    "date": "2026-12-31",
+    "thumbnail": "/blogs/assets/everything-i-track-(and-the-stack-behind-it).png",
+    "categories": [
+      "Technical"
+    ],
+    "excerpt": "In our day-to-day life, we knowingly or unknowingly create terabytes or even petabytes of data points. I just love recording, visualizing, and analyzing them. This is a showcase of all such...",
+    "readTime": 5,
+    "url": "/blogs/everything-i-track-and-the-stack-behind-it/"
+  },
+  {
     "slug": "how-civilizations-forget-things-they-never-stopped-repeating",
     "title": "How Civilizations Forget Things They Never Stopped Repeating",
     "date": "2026-12-20",
