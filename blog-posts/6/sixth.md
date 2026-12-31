@@ -70,9 +70,9 @@ Tracks all of my investments, fetches live interest rates in the markets, live s
 
 Each built because no app was available for my specific requirements. Best part of building my own apps is that **I own my data**. Habit tracker built to track everyday habits and see how consistent I am, attendance tracker to calculate how many lectures I can bunk in the future to maintain minimum attendance criteria, and nutrition tracker to track nutrients in each of my meals.
 
-### Everyday App & Sleep Tracker
+### [Everyday App](https://github.com/prasad-gade05/everyday_tracker)
 
-**Everyday app:** A consolidated app that incorporates the habit tracker, mood tracker — basically an app which lets you log your every day and rate how it went, basically a little everyday log. **Sleep tracker:** a simple app that tracks my sleep.
+**Everyday app:** A consolidated app that incorporates the habit tracker, mood tracker, and sleep tracker — basically an app which lets you log your every day and rate how it went, basically a little everyday log.
 
 <iframe src="/embeds/personal-analytics-stack/charts.html?fig=everyday" style="width:100%;height:630px;border:0;display:block;overflow:hidden;" loading="lazy" title="Everyday Mood Calendar and Sleep Length"></iframe>
 
