@@ -8,6 +8,7 @@ import {
   Globe,
   BarChart3,
   Satellite,
+  CalendarCheck,
 } from "lucide-react";
 
 export const projectIcons = {
@@ -25,6 +26,7 @@ export const projectIcons = {
   "UPI Analytics": BarChart3,
   "Orbital Commons": Satellite,
   SewerSignal: Shield,
+  "Everyday Tracker": CalendarCheck,
 };
 
 export const projects = [
@@ -162,6 +164,16 @@ export const projects = [
     tech: ["TypeScript", "Web Audio", "Canvas"],
     github: "https://github.com/prasad-gade05/audio_visualizer_app",
     demo: "https://prasadgade.dev/audio_visualizer_app/",
+  },
+  {
+    title: "Everyday Tracker",
+    subtitle: "3-in-1 Offline Habits, Mood & Sleep Tracker",
+    category: "Mobile",
+    stats: "100% Offline",
+    description:
+      "Offline Android tracker combining habits, mood, and sleep with streaks, analytics, reminders, and JSON backup — stored locally only, with no accounts, internet permission, or ads.",
+    tech: ["Kotlin", "Jetpack Compose", "Room SQLite", "DataStore", "AlarmManager"],
+    github: "https://github.com/prasad-gade05/everyday_tracker",
   },
   {
     title: "Attendance Tracker",
